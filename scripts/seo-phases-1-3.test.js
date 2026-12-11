@@ -8,7 +8,7 @@ import { staticArticleSeo } from '../src/data/articleSeo.js'
 import { careArticles, getArticlePath } from '../src/data/careArticles.js'
 import { mediaArticles } from '../src/data/mediaArticles.js'
 import { seoContentPages } from '../src/data/seoContentPages.js'
-import { clinicAddress } from '../src/siteContact.js'
+import { clinicAddress, mapsPlaceUrl } from '../src/siteContact.js'
 import { searchArticles } from '../src/data/searchArticles.js'
 import { homepageFaqs, homepageSummary } from '../src/data/homepageSearch.js'
 
@@ -52,6 +52,9 @@ test('initial homepage has truthful maintenance metadata and links the same exis
   assert.match(html, /datetime="2026-11-03"/)
   assert.ok(clinic.sameAs.includes('https://www.facebook.com/cardiospecial/'))
   assert.ok(clinic.sameAs.includes('https://zh.wikipedia.org/wiki/專心動物醫院'))
+  assert.ok(clinic.sameAs.includes(mapsPlaceUrl))
+  assert.equal(clinic.hasMap, mapsPlaceUrl)
+  assert.ok(html.includes(`href="${mapsPlaceUrl}"`))
 })
 
 test('subscribers can discover both real XML feeds from initial homepage and article HTML', () => {
