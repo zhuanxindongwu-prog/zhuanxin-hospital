@@ -1,276 +1,210 @@
 <template>
   <main class="care-library">
     <section class="library-masthead">
-      <div class="container masthead-layout">
-        <div class="masthead-copy">
-          <p class="eyebrow">專心動物醫院・照護指南</p>
-          <h1>專心犬貓心臟病照護秘笈</h1>
-          <p class="masthead-lead">
-            依照毛孩的症狀、檢查需求與疾病階段，找到由專心動物醫院整理的照護資訊。
-          </p>
-        </div>
-
-        <p class="trust-line">
-          <i class="bi bi-shield-check" aria-hidden="true"></i>
-          <span>內容由專心動物醫院醫療團隊審閱</span>
-          <time v-if="latestArticle?.date" :datetime="latestArticle.date">
-            更新日期 {{ formatDate(latestArticle.date) }}
-          </time>
-        </p>
-      </div>
-    </section>
-
-    <section class="library-tools" aria-label="照護指南搜尋與分類">
-      <div class="container tools-layout">
-        <label class="search-field">
-          <i class="bi bi-search" aria-hidden="true"></i>
-          <span class="visually-hidden">搜尋照護指南</span>
-          <input
-            v-model.trim="query"
-            type="search"
-            placeholder="搜尋症狀、疾病或檢查，例如：咳嗽、MMVD、心臟超音波"
-          />
-        </label>
-
-        <nav class="category-nav" aria-label="照護指南分類">
-          <button
-            v-for="category in categories"
-            :key="category"
-            type="button"
-            :class="{ active: selectedCategory === category }"
-            :aria-pressed="selectedCategory === category"
-            @click="selectedCategory = category"
-          >
-            {{ category }}
-          </button>
+      <div class="container">
+        <h1>專心犬貓心臟病照護秘笈</h1>
+        <p class="masthead-lead">{{ articleDirectoryIntro }}</p>
+        <nav class="audience-nav" aria-label="選擇閱讀內容">
+          <a href="#owner-care"><i class="bi bi-house-heart" aria-hidden="true"></i> 飼主照護速查</a>
+          <a href="#professional-reading"><i class="bi bi-journal-text" aria-hidden="true"></i> 專業文章</a>
         </nav>
       </div>
     </section>
 
-    <section v-if="latestArticle" class="editorial-overview" aria-labelledby="latest-article-heading">
-      <div class="container editorial-layout">
-        <div class="latest-story">
-          <p class="section-kicker">最新文章</p>
-          <RouterLink :to="latestArticle.link" class="editorial-feature">
-            <div class="feature-media">
-              <img
-                :src="latestArticle.image"
-                :alt="latestArticle.title"
-                width="720"
-                height="480"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </div>
-            <div class="feature-copy">
-              <div class="article-meta">
-                <span>{{ latestArticle.category }}</span>
-                <time v-if="latestArticle.date" :datetime="latestArticle.date">
-                  {{ formatDate(latestArticle.date) }}
-                </time>
-              </div>
-              <h2 id="latest-article-heading">{{ latestArticle.title }}</h2>
-              <p>{{ latestArticle.description }}</p>
-              <span class="text-link">閱讀文章 <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </div>
-          </RouterLink>
-        </div>
-
-        <aside class="monthly-focus" aria-labelledby="monthly-focus-heading">
-          <p id="monthly-focus-heading" class="section-kicker">本月重點</p>
-          <RouterLink v-for="(article, index) in monthlyFocus" :key="article.link" :to="article.link">
-            <div class="focus-image">
-              <img
-                :src="article.image"
-                :alt="article.title"
-                width="180"
-                height="120"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="focus-copy">
-              <h3>{{ article.title }}</h3>
-              <div class="article-meta">
-                <span>{{ article.category }}</span>
-                <time v-if="article.date" :datetime="article.date">{{ formatDate(article.date) }}</time>
-              </div>
-            </div>
-            <span class="focus-number" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
-          </RouterLink>
+    <section id="owner-care" class="owner-care" aria-labelledby="owner-care-heading">
+      <div class="container">
+        <h2 id="owner-care-heading">飼主照護速查</h2>
+        <aside class="emergency-note" aria-labelledby="emergency-note-heading">
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+          <div>
+            <h3 id="emergency-note-heading">{{ emergencyCare.title }}</h3>
+            <p>{{ emergencyCare.description }}</p>
+          </div>
+          <a :href="emergencyCare.link">{{ emergencyCare.linkLabel }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </aside>
-      </div>
-    </section>
 
-    <section class="reading-path-section" aria-labelledby="reading-paths-heading">
-      <div class="container reading-paths">
-        <header>
-          <p class="section-kicker">Browse by need</p>
-          <h2 id="reading-paths-heading">依照需求閱讀</h2>
-        </header>
-
-        <button
-          v-for="path in readingPaths"
-          :key="path.category"
-          type="button"
-          class="reading-path"
-          @click="selectReadingPath(path.category)"
-        >
-          <i :class="path.icon" aria-hidden="true"></i>
-          <span>
-            <strong>{{ path.title }}</strong>
-            <small>{{ path.description }}</small>
-          </span>
-          <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i>
-        </button>
-      </div>
-    </section>
-
-    <section id="article-library" class="guide-section" aria-labelledby="article-library-heading">
-      <div class="container">
-        <header class="section-heading">
-          <div>
-            <p class="section-kicker">Care Guides</p>
-            <h2 id="article-library-heading" tabindex="-1">
-              {{ selectedCategory === '全部' ? '照護文章' : selectedCategory }}
-            </h2>
-          </div>
-          <p>共 {{ filteredArticles.length }} 篇照護內容</p>
-        </header>
-
-        <div v-if="filteredArticles.length" class="article-list">
-          <RouterLink v-for="article in filteredArticles" :key="article.link" :to="article.link" class="article-row">
-            <div class="article-thumb">
-              <img
-                :src="article.image"
-                :alt="article.title"
-                width="300"
-                height="200"
-                loading="lazy"
-                decoding="async"
-              />
+        <div class="quick-care-grid">
+          <details v-for="topic in quickCareAnswers" :key="topic.link" class="quick-care-card">
+            <summary>
+              <i :class="['bi', topic.icon, 'quick-care-icon']" aria-hidden="true"></i>
+              <span><strong>{{ topic.title }}</strong><small>{{ topic.hint }}</small></span>
+              <i class="bi bi-chevron-down quick-care-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="quick-care-answer">
+              <p>{{ topic.answer }}</p>
+              <RouterLink :to="topic.link">{{ topic.linkLabel }} <i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
+              <p class="quick-care-source">參考 <a :href="topic.source.url">{{ topic.source.name }}</a></p>
             </div>
-            <div class="article-row-copy">
-              <div class="article-meta">
-                <span>{{ article.category }}</span>
-                <time v-if="article.date" :datetime="article.date">{{ formatDate(article.date) }}</time>
+          </details>
+        </div>
+
+        <div class="owner-care-groups">
+          <details v-for="group in ownerCareGroups" :key="group.title" class="owner-care-group">
+            <summary>{{ group.title }} <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+            <ul>
+              <li v-for="article in group.cards" :key="article.link">
+                <RouterLink :to="article.link">{{ article.title }} <i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="professional-reading" class="professional-library" aria-labelledby="professional-heading">
+      <div class="container professional-intro">
+        <h2 id="professional-heading">專業文章</h2>
+        <p>深入閱讀疾病分期、檢查判讀、治療證據、臨床案例與媒體專題。</p>
+      </div>
+
+      <section class="library-tools" aria-label="專業文章搜尋與分類">
+        <div class="container tools-layout">
+          <label class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <span class="visually-hidden">搜尋專業文章</span>
+            <input
+              v-model.trim="query"
+              type="search"
+              placeholder="搜尋專業文章，例如 MMVD、心臟超音波"
+            />
+          </label>
+
+          <nav class="category-nav" aria-label="專業文章分類">
+            <button
+              v-for="category in categories"
+              :key="category"
+              type="button"
+              :class="{ active: selectedCategory === category }"
+              :aria-pressed="selectedCategory === category"
+              @click="selectedCategory = category"
+            >
+              {{ category }}
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <section v-if="latestArticle && !query && selectedCategory === '全部'" class="editorial-overview" aria-labelledby="latest-article-heading">
+        <div class="container editorial-layout">
+          <div class="latest-story">
+            <p class="section-kicker">最新文章</p>
+            <RouterLink :to="latestArticle.link" class="editorial-feature">
+              <div class="feature-media">
+                <img
+                  :src="latestArticle.image"
+                  :alt="latestArticle.title"
+                  width="720"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <h3>{{ article.title }}</h3>
-              <p>{{ article.description }}</p>
-            </div>
-            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-          </RouterLink>
-        </div>
-
-        <div v-else class="empty-state">
-          <h3>找不到符合的照護內容</h3>
-          <p>請嘗試其他關鍵字，或選擇不同分類。</p>
-          <button type="button" @click="resetFilters">清除搜尋條件</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="media-section" aria-labelledby="media-heading">
-      <div class="container">
-        <header class="section-heading media-heading">
-          <div>
-            <p class="section-kicker">Media Coverage</p>
-            <h2 id="media-heading">媒體報導與人物專題</h2>
-          </div>
-          <p>保留可查核的公開來源，延伸閱讀專科醫療、居家監測與真實案例。</p>
-        </header>
-
-        <div class="media-list">
-          <RouterLink
-            v-for="article in sortedMediaArticles"
-            :key="article.slug"
-            :to="`/articles/media/${article.slug}`"
-          >
-            <div class="media-image">
-              <img
-                :src="article.image"
-                :alt="article.title"
-                width="300"
-                height="200"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="media-copy">
-              <div class="article-meta">
-                <span>{{ article.category }}</span>
-                <time :datetime="article.date">{{ formatDate(article.date) }}</time>
+              <div class="feature-copy">
+                <div class="article-meta">
+                  <span>{{ latestArticle.category }}</span>
+                  <time v-if="latestArticle.date" :datetime="latestArticle.date">
+                    {{ formatDate(latestArticle.date) }}
+                  </time>
+                </div>
+                <h3 id="latest-article-heading">{{ latestArticle.title }}</h3>
+                <p>{{ latestArticle.description }}</p>
+                <span class="text-link">閱讀文章 <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
               </div>
-              <h3>{{ article.title }}</h3>
-              <p>{{ article.description }}</p>
-            </div>
-            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-          </RouterLink>
+            </RouterLink>
+          </div>
+
+          <aside class="monthly-focus" aria-labelledby="monthly-focus-heading">
+            <p id="monthly-focus-heading" class="section-kicker">延伸閱讀</p>
+            <RouterLink v-for="article in monthlyFocus" :key="article.link" :to="article.link">
+              <div class="focus-image">
+                <img
+                  :src="article.image"
+                  :alt="article.title"
+                  width="180"
+                  height="120"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="focus-copy">
+                <h4>{{ article.title }}</h4>
+                <div class="article-meta">
+                  <span>{{ article.category }}</span>
+                  <time v-if="article.date" :datetime="article.date">{{ formatDate(article.date) }}</time>
+                </div>
+              </div>
+            </RouterLink>
+          </aside>
         </div>
-      </div>
+      </section>
+
+      <section id="article-library" class="guide-section" aria-labelledby="article-library-heading">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <h3 id="article-library-heading">
+                {{ selectedCategory === '全部' ? '全部專業文章' : selectedCategory }}
+              </h3>
+            </div>
+            <p role="status">共 {{ filteredArticles.length }} 篇</p>
+          </header>
+
+          <div v-if="filteredArticles.length" class="article-list">
+            <RouterLink v-for="article in filteredArticles" :key="article.link" :to="article.link" class="article-row">
+              <div class="article-thumb">
+                <img
+                  :src="article.image"
+                  :alt="article.title"
+                  width="300"
+                  height="200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="article-row-copy">
+                <div class="article-meta">
+                  <span>{{ article.category }}</span>
+                  <time v-if="article.date" :datetime="article.date">{{ formatDate(article.date) }}</time>
+                </div>
+                <h4>{{ article.title }}</h4>
+                <p>{{ article.description }}</p>
+              </div>
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </RouterLink>
+          </div>
+
+          <div v-else class="empty-state">
+            <h4>找不到符合的專業文章</h4>
+            <p>請嘗試其他關鍵字，或選擇不同分類。</p>
+            <button type="button" @click="resetFilters">清除搜尋條件</button>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 </template>
 
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { careGuideCards, sortedMediaEntries, editorialArticleCards } from '../data/articleCatalog'
+import { articleDirectoryIntro, emergencyCare, quickCareAnswers, ownerCareGroups, professionalArticles } from '../data/articleDirectory.js'
 
 const query = ref('')
 const selectedCategory = ref('全部')
 
-const categories = ['全部', '常見警訊', '心臟檢查', '心律不整', '心臟疾病', '貓咪心臟疾病', '治療與照護', '居家監測', '真實案例']
-
-const readingPaths = [
-  {
-    category: '常見警訊',
-    title: '症狀與警訊',
-    description: '咳嗽、喘氣、昏倒與活動力改變',
-    icon: 'bi bi-stethoscope'
-  },
-  {
-    category: '心臟疾病',
-    title: '疾病與治療',
-    description: '疾病分期、風險與治療選擇',
-    icon: 'bi bi-heart-pulse'
-  },
-  {
-    category: '心臟檢查',
-    title: '檢查與監測',
-    description: '超音波、心電圖與影像檢查',
-    icon: 'bi bi-activity'
-  },
-  {
-    category: '居家監測',
-    title: '居家照護指南',
-    description: '用藥、飲食、活動與健康趨勢',
-    icon: 'bi bi-house-heart'
-  }
-]
-
-const allCareArticles = computed(() => careGuideCards)
-const sortedMediaArticles = computed(() => sortedMediaEntries)
-const latestArticle = computed(() => editorialArticleCards[0] || null)
-const monthlyFocus = computed(() => editorialArticleCards.slice(1, 4))
+const categories = ['全部', ...new Set(professionalArticles.map(article => article.category))]
+const latestArticle = professionalArticles[0]
+const monthlyFocus = professionalArticles.slice(1, 4)
 
 const filteredArticles = computed(() => {
   const keyword = query.value.toLocaleLowerCase('zh-TW')
 
-  return allCareArticles.value.filter((article) => {
+  return professionalArticles.filter((article) => {
     const matchesCategory = selectedCategory.value === '全部' || article.category === selectedCategory.value
     const searchable = `${article.title} ${article.category} ${article.description}`.toLocaleLowerCase('zh-TW')
     return matchesCategory && (!keyword || searchable.includes(keyword))
   })
 })
-
-const selectReadingPath = async (category) => {
-  selectedCategory.value = category
-  query.value = ''
-  await nextTick()
-  document.getElementById('article-library')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  document.getElementById('article-library-heading')?.focus({ preventScroll: true })
-}
 
 const resetFilters = () => {
   query.value = ''
@@ -303,65 +237,281 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 }
 
 .library-masthead {
-  padding: 2.65rem 0 2rem;
+  padding: 2rem 0 1.35rem;
   border-bottom: 1px solid var(--line);
-}
-
-.masthead-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 3rem;
-  align-items: end;
-}
-
-.masthead-copy {
-  max-width: 760px;
-}
-
-.eyebrow,
-.section-kicker {
-  margin: 0 0 0.55rem;
-  color: var(--brand-secondary);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
 }
 
 .library-masthead h1 {
   margin: 0;
-  font-size: clamp(2.45rem, 5vw, 3.65rem);
+  font-size: clamp(1.85rem, 5vw, 3.1rem);
   font-weight: 900;
-  line-height: 1.08;
+  line-height: 1.15;
 }
 
-.masthead-lead {
-  max-width: 700px;
-  margin: 0.85rem 0 0;
+.masthead-lead,
+.professional-intro p {
+  margin: 0.6rem 0 0;
   color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.75;
+  line-height: 1.65;
 }
 
-.trust-line {
-  display: grid;
-  grid-template-columns: 20px auto;
-  gap: 0.2rem 0.65rem;
+.audience-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.audience-nav a,
+.emergency-note a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
   align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--brand-secondary-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.audience-nav a:first-child {
+  background: var(--brand-secondary-dark);
+  color: white;
+}
+
+.audience-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.owner-care,
+.professional-library,
+.guide-section {
+  scroll-margin-top: 98px;
+}
+
+.owner-care {
+  padding: 1.5rem 0 2rem;
+  background: #f4f7f3;
+}
+
+.owner-care h2,
+.professional-intro h2 {
   margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 900;
+}
+
+.emergency-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem 0.95rem;
+  margin: 0.8rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #efc9bf;
+  border-left: 4px solid #ae4933;
+  border-radius: 8px;
+  background: #fff5f0;
+  color: #722b1e;
+}
+
+.emergency-note > i {
+  align-self: start;
+  font-size: 1.15rem;
+}
+
+.emergency-note h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.emergency-note p {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.emergency-note a {
+  border-color: #efc9bf;
+  color: inherit;
+}
+
+.emergency-note a:hover {
+  background: #fbe6dd;
+}
+
+.quick-care-grid,
+.owner-care-groups {
+  display: grid;
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.quick-care-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.owner-care-groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.65rem;
+}
+
+.quick-care-card,
+.owner-care-group {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.quick-care-card summary,
+.owner-care-group summary {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.quick-care-card summary::-webkit-details-marker,
+.owner-care-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.quick-care-card summary {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 72px;
+}
+
+.quick-care-card summary:hover,
+.owner-care-group summary:hover {
+  background: var(--brand-primary-soft);
+  border-radius: 7px;
+}
+
+.quick-care-card[open] .quick-care-chevron,
+.owner-care-group[open] summary > i {
+  transform: rotate(180deg);
+}
+
+.quick-care-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-secondary-dark);
+  font-size: 1.1rem;
+}
+
+.quick-care-card summary strong,
+.quick-care-card summary small {
+  display: block;
+}
+
+.quick-care-card summary strong {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.quick-care-card summary small {
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.quick-care-answer {
+  padding: 0.15rem 0.9rem 0.75rem;
+  line-height: 1.65;
+}
+
+.quick-care-answer p {
+  margin: 0;
+}
+
+.quick-care-answer > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--brand-secondary-dark);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.quick-care-source {
   color: var(--muted);
   font-size: 0.78rem;
-  line-height: 1.5;
 }
 
-.trust-line i {
-  grid-row: 1 / span 2;
-  color: var(--brand-primary-dark);
-  font-size: 1.05rem;
+.quick-care-source a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.trust-line time {
-  grid-column: 2;
+.owner-care-group summary {
+  grid-template-columns: 1fr auto;
+  min-height: 48px;
+  color: var(--brand-secondary-dark);
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.owner-care-group ul {
+  margin: 0;
+  padding: 0 0.9rem 0.25rem;
+  list-style: none;
+}
+
+.owner-care-group li {
+  border-top: 1px solid var(--line);
+}
+
+.owner-care-group li a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.42rem 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.owner-care-group li a:hover {
+  color: var(--brand-secondary-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.professional-library {
+  border-top: 1px solid var(--line);
+}
+
+.professional-intro {
+  padding-top: 1.5rem;
+  padding-bottom: 0.9rem;
+}
+
+.section-kicker {
+  margin: 0 0 0.55rem;
+  color: var(--brand-secondary);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.care-library :is(a, button, summary):focus-visible,
+.search-field:focus-within {
+  outline: 2px solid var(--brand-secondary-dark);
+  outline-offset: 3px;
 }
 
 .library-tools {
@@ -372,7 +522,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 .tools-layout {
   display: grid;
   grid-template-columns: minmax(320px, 0.75fr) minmax(0, 1.25fr);
-  gap: 2rem;
+  gap: 1rem;
   align-items: center;
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -404,19 +554,16 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 
 .category-nav {
   display: flex;
-  gap: 0.2rem;
-  justify-content: flex-end;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.category-nav::-webkit-scrollbar {
-  display: none;
 }
 
 .category-nav button {
   flex: 0 0 auto;
-  padding: 0.58rem 0.72rem;
+  min-height: 44px;
+  padding: 0.52rem 0.65rem;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -457,8 +604,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 
 .feature-media,
 .focus-image,
-.article-thumb,
-.media-image {
+.article-thumb {
   overflow: hidden;
   border-radius: 8px;
   background: var(--brand-primary-soft);
@@ -470,8 +616,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 
 .feature-media img,
 .focus-image img,
-.article-thumb img,
-.media-image img {
+.article-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -480,8 +625,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 
 .editorial-feature:hover img,
 .monthly-focus a:hover img,
-.article-row:hover img,
-.media-list a:hover img {
+.article-row:hover img {
   transform: scale(1.025);
 }
 
@@ -500,7 +644,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   font-weight: 900;
 }
 
-.feature-copy h2 {
+.feature-copy h3 {
   margin: 0.65rem 0 0;
   font-size: clamp(1.45rem, 2.6vw, 2rem);
   font-weight: 900;
@@ -530,7 +674,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
 
 .monthly-focus a {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) 28px;
+  grid-template-columns: 104px minmax(0, 1fr);
   gap: 0.85rem;
   align-items: center;
   padding: 0.8rem 0;
@@ -541,7 +685,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   aspect-ratio: 3 / 2;
 }
 
-.focus-copy h3 {
+.focus-copy h4 {
   display: -webkit-box;
   overflow: hidden;
   margin: 0 0 0.5rem;
@@ -552,88 +696,8 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   -webkit-line-clamp: 2;
 }
 
-.focus-number {
-  align-self: start;
-  color: rgba(105, 150, 74, 0.58);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.reading-path-section {
-  padding: 0.2rem 0 2rem;
-}
-
-.reading-paths {
-  display: grid;
-  grid-template-columns: 175px repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.reading-paths header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1.1rem 1rem 1.1rem 0;
-}
-
-.reading-paths header h2 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 900;
-}
-
-.reading-path {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 18px;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 1.1rem;
-  border: 0;
-  border-left: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  text-align: left;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.reading-path:hover,
-.reading-path:focus-visible {
-  background: var(--brand-primary-soft);
-  color: var(--brand-secondary-dark);
-}
-
-.reading-path>i:first-child {
-  color: var(--brand-secondary);
-  font-size: 1.3rem;
-}
-
-.reading-path strong,
-.reading-path small {
-  display: block;
-}
-
-.reading-path strong {
-  font-size: 0.87rem;
-  font-weight: 900;
-}
-
-.reading-path small {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.45;
-}
-
-.path-arrow {
-  color: var(--brand-primary-dark);
-  font-size: 0.8rem;
-}
-
-.guide-section,
-.media-section {
+.guide-section {
   padding: 2rem 0 3.6rem;
-  scroll-margin-top: 1rem;
 }
 
 .section-heading {
@@ -646,7 +710,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   border-bottom: 1px solid var(--line);
 }
 
-.section-heading h2 {
+.section-heading h3 {
   margin: 0;
   font-size: clamp(1.7rem, 3vw, 2.35rem);
   font-weight: 900;
@@ -660,15 +724,13 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   line-height: 1.6;
 }
 
-.article-list,
-.media-list {
+.article-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 2.5rem;
 }
 
-.article-row,
-.media-list a {
+.article-row {
   position: relative;
   display: grid;
   grid-template-columns: 142px minmax(0, 1fr) 20px;
@@ -679,13 +741,11 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   border-bottom: 1px solid var(--line);
 }
 
-.article-thumb,
-.media-image {
+.article-thumb {
   aspect-ratio: 3 / 2;
 }
 
-.article-row-copy h3,
-.media-copy h3 {
+.article-row-copy h4 {
   display: -webkit-box;
   overflow: hidden;
   margin: 0.45rem 0 0;
@@ -696,8 +756,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   -webkit-line-clamp: 2;
 }
 
-.article-row-copy p,
-.media-copy p {
+.article-row-copy p {
   display: -webkit-box;
   overflow: hidden;
   margin: 0.45rem 0 0;
@@ -708,8 +767,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   -webkit-line-clamp: 2;
 }
 
-.article-row>i,
-.media-list>a>i {
+.article-row>i {
   color: var(--brand-secondary);
   font-size: 0.9rem;
 }
@@ -719,7 +777,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   text-align: center;
 }
 
-.empty-state h3 {
+.empty-state h4 {
   margin: 0;
   font-size: 1.3rem;
 }
@@ -739,23 +797,10 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
   font-weight: 900;
 }
 
-.media-section {
-  border-top: 1px solid var(--line);
-  background: #f7f9f6;
-}
-
-.media-heading {
-  margin-bottom: 0.55rem;
-}
-
 @media (max-width: 1100px) {
   .tools-layout,
   .editorial-layout {
     grid-template-columns: 1fr;
-  }
-
-  .category-nav {
-    justify-content: flex-start;
   }
 
   .monthly-focus {
@@ -767,7 +812,7 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
     border-left: 0;
   }
 
-  .monthly-focus>.section-kicker {
+  .monthly-focus > .section-kicker {
     grid-column: 1 / -1;
     margin: 0;
   }
@@ -776,101 +821,71 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
     grid-template-columns: 84px minmax(0, 1fr);
     align-items: start;
   }
-
-  .focus-number {
-    display: none;
-  }
-
-  .reading-paths {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .reading-paths header {
-    grid-column: 1 / -1;
-    padding: 1rem 0;
-  }
-
-  .reading-path:nth-of-type(odd) {
-    border-left: 0;
-  }
 }
 
 @media (max-width: 780px) {
-  .masthead-layout {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-
-  .trust-line {
-    justify-self: start;
-  }
-
-  .editorial-feature {
+  .quick-care-grid,
+  .editorial-feature,
+  .monthly-focus,
+  .article-list {
     grid-template-columns: 1fr;
   }
 
-  .feature-copy h2 {
-    font-size: 1.5rem;
+  .emergency-note {
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
-  .monthly-focus {
-    grid-template-columns: 1fr;
-  }
-
-  .article-list,
-  .media-list {
-    grid-template-columns: 1fr;
+  .emergency-note a {
+    grid-column: 2;
   }
 
   .section-heading {
     align-items: start;
-    flex-direction: column;
     gap: 0.65rem;
-  }
-
-  .section-heading>p {
-    margin: 0;
   }
 }
 
 @media (max-width: 520px) {
   .library-masthead {
-    padding: 1.7rem 0 1.45rem;
-  }
-
-  .library-masthead h1 {
-    font-size: 2.35rem;
+    padding: 1.15rem 0 1rem;
   }
 
   .masthead-lead {
-    font-size: 0.92rem;
-    line-height: 1.65;
+    font-size: 0.9rem;
+  }
+
+  .owner-care {
+    padding: 0.95rem 0 1.25rem;
+  }
+
+  .emergency-note {
+    padding: 0.65rem 0.72rem;
+  }
+
+  .emergency-note p {
+    font-size: 0.86rem;
+  }
+
+  .quick-care-card summary {
+    min-height: 59px;
+    padding: 0.45rem 0.72rem;
+  }
+
+  .owner-care-groups {
+    grid-template-columns: 1fr;
   }
 
   .tools-layout {
-    gap: 0.65rem;
-    padding-top: 0.65rem;
-    padding-bottom: 0.65rem;
-  }
-
-  .search-field {
-    min-height: 46px;
+    gap: 0.45rem;
   }
 
   .category-nav {
-    margin-right: calc(var(--bs-gutter-x) * -0.5);
-    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    flex-wrap: nowrap;
+    padding: 4px;
   }
 
   .editorial-overview {
-    padding: 1.7rem 0 1.4rem;
-  }
-
-  .feature-copy p {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    padding: 1.4rem 0;
   }
 
   .monthly-focus a {
@@ -878,48 +893,23 @@ const formatDate = (date) => date?.replaceAll('-', '.') || ''
     padding: 0.75rem 0;
   }
 
-  .reading-path-section {
-    padding-bottom: 1.4rem;
+  .guide-section {
+    padding: 1.15rem 0 3rem;
   }
 
-  .reading-paths {
-    grid-template-columns: 1fr;
-  }
-
-  .reading-path {
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-
-  .reading-paths header {
-    padding-bottom: 0.85rem;
-  }
-
-  .guide-section,
-  .media-section {
-    padding: 1.6rem 0 3rem;
-  }
-
-  .article-row,
-  .media-list a {
-    grid-template-columns: 108px minmax(0, 1fr) 16px;
+  .article-row {
+    grid-template-columns: 100px minmax(0, 1fr) 16px;
     gap: 0.75rem;
-    min-height: 118px;
-    padding: 0.9rem 0;
+    min-height: 108px;
+    padding: 0.8rem 0;
   }
 
-  .article-row-copy h3,
-  .media-copy h3 {
+  .article-row-copy h4 {
     font-size: 0.94rem;
   }
 
-  .article-row-copy p,
-  .media-copy p {
+  .article-row-copy p {
     display: none;
-  }
-
-  .article-meta {
-    font-size: 0.68rem;
   }
 }
 </style>

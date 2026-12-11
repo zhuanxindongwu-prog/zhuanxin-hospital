@@ -5,6 +5,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { staticArticleSeo } from '../src/data/articleSeo.js'
+import { editorialArticleCards } from '../src/data/articleCatalog.js'
 import { careArticles, getArticlePath } from '../src/data/careArticles.js'
 import { mediaArticles } from '../src/data/mediaArticles.js'
 import { seoContentPages } from '../src/data/seoContentPages.js'
@@ -155,6 +156,29 @@ test('homepage initial HTML lets visitors reach services, the team, and articles
     assert.ok(main.includes(`href="${route}"`), `homepage is missing ${route}`)
   }
   assert.match(main, /href="tel:0223633016"/)
+})
+
+test('article index offers urgent owner answers before professional reading and keeps every article reachable', () => {
+  const main = readMain(read(routeHtmlPath('/articles')))
+  const ownerStart = main.indexOf('id="owner-care"')
+  const professionalStart = main.indexOf('id="professional-reading"')
+  assert.ok(ownerStart >= 0 && professionalStart > ownerStart)
+  assert.ok(main.includes('href="#owner-care"'))
+  assert.ok(main.includes('href="#professional-reading"'))
+
+  const ownerCare = main.slice(ownerStart, professionalStart)
+  assert.match(ownerCare, /立即就近急診/)
+  assert.match(ownerCare, /怎麼數呼吸？/)
+  assert.match(ownerCare, /怎麼量心跳？/)
+  assert.match(ownerCare, /可能是肺積水嗎？/)
+  assert.ok(ownerCare.includes('href="/guides/breathing-difficulty"'))
+  assert.ok(ownerCare.includes('href="/articles/dog-heart-disease-activity-assessment"'))
+  assert.ok(!ownerCare.includes('href="/articles/dog-mmvd-b1-b2-staging-treatment-evidence"'))
+  assert.ok(main.slice(professionalStart).includes('href="/articles/dog-mmvd-b1-b2-staging-treatment-evidence"'))
+
+  for (const { link } of editorialArticleCards) {
+    assert.ok(main.includes(`href="${link}"`), `article index is missing ${link}`)
+  }
 })
 
 test('restored articles are discoverable in initial HTML and have canonical pages and sitemap entries', () => {

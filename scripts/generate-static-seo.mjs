@@ -7,7 +7,8 @@ import { mediaArticles } from '../src/data/mediaArticles.js'
 import { productSeo } from '../src/data/productSeo.js'
 import { doctors } from '../src/data/doctors.js'
 import { seoContentPages } from '../src/data/seoContentPages.js'
-import { careGuideCards, mediaArticleCards, homepageArticleCards } from '../src/data/articleCatalog.js'
+import { homepageArticleCards } from '../src/data/articleCatalog.js'
+import { articleDirectoryIntro, emergencyCare, quickCareAnswers, ownerCareGroups, professionalArticles } from '../src/data/articleDirectory.js'
 import { extractVueStaticContent } from './extract-vue-static-content.mjs'
 import { renderHomepage, homepageStyles } from './render-homepage.mjs'
 import { searchArticles, getSearchArticle, getArticleOverviewItems, getArticleOutline, createReferenceSchema, createArticleDirectorySchema } from '../src/data/searchArticles.js'
@@ -662,20 +663,33 @@ const routes = [
   },
   {
     path: '/articles',
-    lastmod: '2026-09-22',
+    lastmod: '2026-12-11',
     title: '專心犬貓心臟病照護秘笈｜症狀、檢查與居家照護｜專心動物醫院',
-    description: '專心動物醫院犬貓心臟病照護秘笈，依常見警訊、心臟檢查、心臟疾病、治療與居家監測分類，協助飼主掌握症狀與就醫時機。',
+    description: '犬貓睡眠呼吸數、安靜時心跳、肺積水警訊與日常照護速查。收錄心臟病分期、檢查、治療與病例專業文章。',
     image: defaultImage,
     body: {
       h1: '專心犬貓心臟病照護秘笈',
-      paragraphs: ['整理犬貓心臟疾病、腫瘤照護、PetVoice 居家生理監測與醫療觀點。'],
+      paragraphs: [articleDirectoryIntro],
       content: [
-        ...[...new Set(careGuideCards.map((card) => card.category))].flatMap((category) => [
-          { tag: 'h2', text: category },
-          ...cardContent(careGuideCards.filter((card) => card.category === category))
+        { tag: 'p', href: '#owner-care', text: '飼主照護速查' },
+        { tag: 'p', href: '#professional-reading', text: '專業文章' },
+        { tag: 'h2', id: 'owner-care', text: '飼主照護速查' },
+        { tag: 'h3', text: emergencyCare.title },
+        { tag: 'p', text: emergencyCare.description },
+        { tag: 'p', href: emergencyCare.link, text: emergencyCare.linkLabel },
+        ...quickCareAnswers.flatMap(topic => [
+          { tag: 'h3', text: topic.title },
+          { tag: 'p', text: topic.answer },
+          { tag: 'p', href: topic.link, text: topic.linkLabel },
+          { tag: 'p', href: topic.source.url, text: `參考 ${topic.source.name}` }
         ]),
-        { tag: 'h2', text: '媒體報導' },
-        ...cardContent(mediaArticleCards)
+        ...ownerCareGroups.flatMap(group => [
+          { tag: 'h3', text: group.title },
+          ...group.cards.map(card => ({ tag: 'p', href: card.link, text: card.title }))
+        ]),
+        { tag: 'h2', id: 'professional-reading', text: '專業文章' },
+        { tag: 'p', id: 'article-library', text: '深入閱讀疾病分期、檢查判讀、治療證據、臨床案例與媒體專題。' },
+        ...cardContent(professionalArticles)
       ],
       links: [{ href: '/', text: '返回首頁' }]
     },

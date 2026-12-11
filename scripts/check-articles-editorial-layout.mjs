@@ -6,13 +6,15 @@ const source = await readFile(new URL('../src/components/articles.vue', import.m
 const requiredMarkers = [
   'class="editorial-feature"',
   'class="monthly-focus"',
-  'reading-paths',
+  'id="owner-care"',
+  'class="quick-care-card"',
+  'id="professional-reading"',
   'id="article-library"',
   'latestArticle',
   'monthlyFocus',
-  'allCareArticles',
+  'professionalArticles',
   'aria-pressed',
-  'selectReadingPath'
+  'filteredArticles'
 ]
 
 for (const marker of requiredMarkers) {
