@@ -7,6 +7,7 @@ import { hospitalIdentityLinks, clinicWeeklyHours } from '../../data/siteIdentit
 import { articleFeedLinks } from '../../data/articleFeeds.js'
 import { phoneNumber, phoneHref, clinicAddress, mapsDirectionsUrl, lineAddFriendUrl, lineQrImage, lineOfficialId } from '../../siteContact.js'
 import { createLineAddFriendClickHandler } from '../../lineNavigation.js'
+import MobileContactBar from '../MobileContactBar.vue'
 
 defineProps({ preview: { type: Boolean, default: false } })
 
@@ -89,7 +90,10 @@ const featuredArticle = homepageArticleCards[0]
           <p class="hero-description">牠是你的家人，也是我們在乎的生命。<br class="desktop-break" />從專科診療到日常照護，專心陪伴每一段旅程。</p>
           <p class="hero-summary">{{ homepageSummary }}</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="/doctor-schedule">查看本月門診班表 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="hero-primary-actions">
+              <a class="button button-dark" href="/doctor-schedule">查看本月門診班表 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a class="button button-care" href="/articles#owner-care">飼主照護速查 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
             <a class="text-link" href="#doctors">認識醫療團隊 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="hero-note"><i class="bi bi-geo-alt" aria-hidden="true"></i><span>台北・仁愛路一段 47 號<span class="hero-note-divider">｜</span><a :href="phoneHref">{{ phoneNumber }}</a></span></div>
@@ -193,6 +197,7 @@ const featuredArticle = homepageArticleCards[0]
       </nav>
       <p class="wrap footer-maintenance"><span>首頁資訊整理與網站維護：<a href="#about" rel="author">{{ homepageMaintainer }}</a></span><span>首頁資訊更新：<time :datetime="homepageSearchUpdatedDate">{{ homepageSearchUpdatedDate }}</time></span></p>
     </footer>
+    <MobileContactBar />
   </div>
 </template>
 

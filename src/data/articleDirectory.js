@@ -1,11 +1,12 @@
 import { editorialArticleCards } from './articleCatalog.js'
+import { emergencyMapsUrl } from '../siteContact.js'
 
 export const articleDirectoryIntro = '先查呼吸、心跳與就醫警訊，也可以深入閱讀疾病分期、檢查與治療。'
 
 export const emergencyCare = {
   title: '這些情況請立即就近急診',
   description: '呼吸明顯費力、喘到無法躺下、舌頭或牙齦發紫，或突然昏倒時，請停止居家量測，直接就醫。',
-  link: 'https://www.google.com/maps/search/?api=1&query=%E5%8B%95%E7%89%A9%E6%80%A5%E8%A8%BA',
+  link: emergencyMapsUrl,
   linkLabel: '查找附近動物急診'
 }
 

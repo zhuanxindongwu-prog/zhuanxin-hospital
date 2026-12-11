@@ -68,6 +68,9 @@ h1 { font: 600 clamp(18px, 1.6vw, 22px)/1.5 var(--serif); letter-spacing: .08em;
 .hero-description { font-size: 16px; color: var(--muted); line-height: 2.1; margin-top: 26px; letter-spacing: .015em; }
 .hero-summary { font-size: 14px; line-height: 1.95; color: var(--muted); margin-top: 20px; padding-left: 16px; border-left: 2px solid var(--line); overflow-wrap: anywhere; }
 .hero-actions { margin-top: 34px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; }
+.hero-primary-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button-care { border: 1px solid var(--forest); color: var(--forest); background: #e8ede0; }
+.button-care:hover { background: #dce6d2; }
 .hero-note { margin-top: 46px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .hero-note-divider { padding-inline: 10px; }
 .hero-note a:hover { text-decoration: underline; }
@@ -289,7 +292,7 @@ h1 { font: 600 clamp(18px, 1.6vw, 22px)/1.5 var(--serif); letter-spacing: .08em;
   .hero .eyebrow { margin-bottom: 19px; font-size: 11px; letter-spacing: .1em; }
   .hero-message { font-size: clamp(39px, 8.7vw, 62px); line-height: 1.5; letter-spacing: .01em; }
   .hero-description { margin-top: 19px; font-size: 14px; line-height: 2; }
-  .hero-actions { gap: 14px 22px; margin-top: 26px; }
+  .hero-actions { gap: 0 18px; margin-top: 26px; }
   .hero .button { min-height: 52px; font-size: 12px; gap: 22px; padding-inline: 18px; }
   .hero .text-link { font-size: 12px; gap: 12px; }
   .hero-note { margin-top: 22px; font-size: 11px; }
@@ -364,11 +367,26 @@ h1 { font: 600 clamp(18px, 1.6vw, 22px)/1.5 var(--serif); letter-spacing: .08em;
   .footer-inner p { order: 3; width: 100%; margin: 0; }
   .footer-inner > a:last-child { margin-left: auto; }
 }
+@media (max-width: 599px) {
+  .hero-primary-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-primary-actions .button { gap: 6px; padding-inline: 10px; }
+  .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+}
 @media (max-width: 360px) {
   .header-book { display: none; }
   .menu-toggle { margin-left: auto; }
   h1 { font-size: 36px; }
+  .hero-copy { padding-top: 28px; }
+  .hero-message { line-height: 1.35; }
+  .hero-description { margin-top: 13px; line-height: 1.8; }
+  .hero-summary { margin-top: 14px; line-height: 1.7; }
+  .hero-actions { margin-top: 18px; }
   .hero-note { font-size: 10px; }
+  .hero-primary-actions .button i { display: none; }
   .portrait-caption-en { display: none; }
   .doctor-heading { flex-direction: column; }
   .side-story { grid-template-columns: 90px 1fr; gap: 14px; }

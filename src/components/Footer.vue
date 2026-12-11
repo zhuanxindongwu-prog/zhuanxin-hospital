@@ -124,7 +124,8 @@
       </div>
     </div>
 
-    <div v-if="!hideMobileCta" class="mobile-bottom-cta" :role="variant === 'editorial' ? 'navigation' : undefined" :aria-label="variant === 'editorial' ? '行動聯絡工具' : undefined">
+    <MobileContactBar v-if="!hideMobileCta && variant === 'editorial'" />
+    <div v-else-if="!hideMobileCta" class="mobile-bottom-cta">
       <a :href="phoneHref">電話</a>
       <a
         :href="lineAddFriendUrl"
@@ -143,6 +144,7 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import MobileContactBar from './MobileContactBar.vue'
 import { articleFeedLinks } from '../data/articleFeeds.js'
 import { createLineAddFriendClickHandler } from '../lineNavigation'
 import {

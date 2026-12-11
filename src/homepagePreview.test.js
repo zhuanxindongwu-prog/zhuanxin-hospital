@@ -92,6 +92,13 @@ test('homepage preview keeps appointment, contact, and existing specialty destin
   for (const href of ['/doctor-schedule', '/services/veterinary-cardiology', '/services/echocardiography', '/services/veterinary-oncology', '/articles', '/petvoice', 'tel:0223633016']) {
     assert(html.includes(`href="${href}"`), `Missing destination: ${href}`)
   }
+  const heroActions = liveHtml.match(/<div class="hero-actions"[^>]*>[\s\S]*?<div class="hero-note"/)?.[0]
+  assert.ok(heroActions?.includes('href="/doctor-schedule"'))
+  assert.ok(heroActions.includes('href="/articles#owner-care"'))
+  assert.ok(heroActions.includes('飼主照護速查'))
+  const mobileActions = liveHtml.match(/<nav[^>]*aria-label="行動聯絡工具"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+  assert.ok(mobileActions?.includes('找急診'))
+  assert.match(mobileActions, /google\.com\/maps\/search\/\?api=1&amp;query=%E5%8B%95%E7%89%A9%E6%80%A5%E8%A8%BA/)
 })
 
 test('homepage LINE action says contact only because the site does not offer online appointment booking', () => {
