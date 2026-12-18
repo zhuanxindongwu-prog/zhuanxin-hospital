@@ -5,6 +5,8 @@ import { resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const source = readFileSync(resolve(root, 'src/components/OHTrust.vue'), 'utf8')
 
+const stylesheet = readFileSync(resolve(root, 'src/components/ohtrust.css'), 'utf8')
+
 const requiredSnippets = [
   'id="evidence-dossier"',
   'id="reports"',
@@ -57,8 +59,8 @@ const forbiddenSnippets = [
 ]
 
 const requiredVisualContracts = [
-  '--lw-green: #69964a',
-  '--lw-teal: #006b70',
+  '--lw-sea: #dcece8',
+  '--lw-teal: #237b80',
   '.evidence-dossier-layout',
   'position: sticky',
   '.report-meta-grid',
@@ -91,7 +93,7 @@ const missingSnippets = requiredSnippets.filter((snippet) => !source.includes(sn
 const missingReportMetadata = requiredReportMetadata.filter((snippet) => !source.includes(snippet))
 const missingFindings = requiredFindings.filter((snippet) => !source.includes(snippet))
 const remainingSnippets = forbiddenSnippets.filter((snippet) => source.includes(snippet))
-const missingVisualContracts = requiredVisualContracts.filter((snippet) => !source.includes(snippet))
+const missingVisualContracts = requiredVisualContracts.filter((snippet) => !stylesheet.includes(snippet))
 const reportsArray = source.match(/const reports = \[(?<body>[\s\S]*?)\n\]/)?.groups.body ?? ''
 const reportRoutes = Array.from(
   reportsArray.matchAll(/\blink\s*:\s*(?<quote>["'])(?<route>\/reports\/[^"']+\.pdf)\k<quote>/g),

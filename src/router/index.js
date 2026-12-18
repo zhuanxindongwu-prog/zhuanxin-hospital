@@ -157,6 +157,22 @@ const routes = [
     }
   },
   {
+    path: '/articles/frontline-health-observers',
+    name: 'frontlineHealthObserversArticle',
+    component: () => import('../components/MediaArticle.vue'),
+    meta: {
+      articleSlug: 'frontline-health-observers'
+    }
+  },
+  {
+    path: '/articles/high-risk-pet-grooming-safety',
+    name: 'highRiskPetGroomingSafetyArticle',
+    component: () => import('../components/MediaArticle.vue'),
+    meta: {
+      articleSlug: 'high-risk-pet-grooming-safety'
+    }
+  },
+  {
     path: '/articles/media/:slug',
     name: 'mediaArticle',
     component: () => import('../components/MediaArticle.vue')

@@ -1,215 +1,298 @@
 <template>
-  <main id="main-content" class="ohtrust-page">
-    <a class="skip-product-link" href="#daily-use">跳至產品使用說明</a>
-
-    <section id="product-overview" class="lifestyle-hero" aria-labelledby="product-title">
-      <picture class="hero-photograph">
-        <source media="(max-width: 767px)" srcset="/imgs/likewater/hero-home-960.webp" />
-        <img src="/imgs/likewater/hero-home-1920.webp"
-          srcset="/imgs/likewater/hero-home-960.webp 960w, /imgs/likewater/hero-home-1920.webp 1920w"
-          sizes="100vw" width="2880" height="1620" fetchpriority="high" decoding="async"
-          alt="LikeWater 居家清潔情境示意：清潔空的外出籠，瓶身放在桌面，毛孩在遠處休息" />
-      </picture>
-      <div class="hero-content page-width">
-        <div class="hero-copy">
-          <h1 id="product-title" class="product-name">賴瓦特 LikeWater<span class="visually-hidden"> 寵物專用全效清潔防護液</span></h1>
-          <p class="hero-heading">把用心，<br />留在牠的日常。</p>
-          <p class="hero-description">寵物專用的環境清潔防護液，<br class="desktop-break" />
-            用在生活空間、寵物用品與日常接觸表面，<br class="desktop-break" />
-            幫助維持清潔與清新。</p>
-          <RouterLink to="/#contact" class="product-button">詢問產品使用 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink>
-          <a href="#daily-use" class="explore-link">往下，走進牠的日常 <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
-        </div>
+  <div class="ohtrust-page" :style="{ '--lw-anchor-offset': `${storyOffset + 6}px` }">
+    <a class="skip-product-link" href="#main-content">跳至主要內容</a>
+    <header ref="pageHeader" class="lw-header">
+      <div class="lw-header-inner">
+        <RouterLink to="/" class="lw-wordmark" aria-label="專心動物醫院首頁">專心動物醫院</RouterLink>
+        <nav aria-label="賴瓦特頁面導覽">
+          <a href="#story">品牌故事</a>
+          <a href="#evidence-dossier">安心實證</a>
+          <a href="#daily-use">日常照護</a>
+          <a href="#product-detail">產品資訊</a>
+        </nav>
       </div>
-      <span class="scene-caption">產品使用情境示意</span>
-    </section>
+    </header>
 
-    <section id="daily-use" class="daily-chapter page-width" aria-labelledby="daily-title">
-      <div class="daily-copy">
-        <h2 id="daily-title">清潔生活，<br />也照顧每一份親近。</h2>
-        <p>LikeWater 可用於犬貓生活環境的常接觸表面、外出與日常用品清潔，並作為異味管理的輔助選擇。</p>
-        <p class="use-caption">生活空間・外出用品・日常接觸表面</p>
-      </div>
-      <div class="daily-photographs">
-        <figure>
-          <img src="/imgs/likewater/bottle-still-life-1080.webp"
-            srcset="/imgs/likewater/bottle-still-life-600.webp 600w, /imgs/likewater/bottle-still-life-1080.webp 1080w"
-            sizes="(max-width: 767px) 48vw, 29vw" width="1080" height="1440"
-            loading="lazy" decoding="async" alt="LikeWater 瓶身與亞麻清潔布的產品情境示意" />
-          <figcaption>把清潔，放進日常。</figcaption>
+    <main id="main-content" tabindex="-1">
+      <section id="product-overview" class="hero" aria-labelledby="product-title">
+        <figure class="hero-photo" data-photo-tone="hero">
+          <img src="/imgs/likewater/v19/hero.webp" srcset="/imgs/likewater/v19/hero-640.webp 640w, /imgs/likewater/v19/hero.webp 1280w"
+            sizes="(max-width: 767px) 100vw, min(58vw, clamp(590px, 93svh - 67px, 820px))" width="1280" height="1926" fetchpriority="high" decoding="async"
+            alt="媽媽抱著貴賓犬，手持賴瓦特與清潔毛巾" />
         </figure>
-        <figure>
-          <img src="/imgs/likewater/pet-space-1080.webp"
-            srcset="/imgs/likewater/pet-space-600.webp 600w, /imgs/likewater/pet-space-1080.webp 1080w"
-            sizes="(max-width: 767px) 48vw, 29vw" width="1080" height="1440"
-            loading="lazy" decoding="async" alt="日常用品清潔情境示意：空的寵物睡墊與外出籠" />
-          <figcaption>從牠熟悉的生活空間開始。</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="everyday-scenes" ref="storyElement" class="everyday-story" :class="{ 'is-scroll-enhanced': scrollEnhanced }"
-      :style="{ '--story-progress': storyProgress }" aria-labelledby="story-title">
-      <div class="story-intro page-width">
-        <p class="section-kicker">日常，從不同的角落展開</p>
-        <h2 id="story-title">牠的每一天，<br />值得多一點用心。</h2>
-        <p>從常接觸的桌面，到一起出門的外出籠。<br class="desktop-break" />讓清潔，成為生活裡自然的小事。</p>
-        <a href="#product-detail" class="text-link story-skip">直接看產品細節 <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
-      </div>
-      <div class="story-layout page-width">
-        <div class="story-track">
-          <article v-for="(scene, index) in everydayScenes" :id="scene.id" :key="scene.id"
-            class="story-step" :class="{ 'is-active': activeScene === index }">
-            <div class="story-step-copy">
-              <p class="scene-eyebrow"><span>{{ scene.number }}</span> {{ scene.label }}</p>
-              <h3>{{ scene.title[0] }}<br />{{ scene.title[1] }}</h3>
-              <p class="scene-description">{{ scene.description }}</p>
-              <p class="scene-note">{{ scene.note }}</p>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <h1 id="product-title">賴瓦特 <span>LikeWater</span></h1>
+            <p class="hero-slogan">把用心，<br />留在牠的日常。</p>
+            <p class="hero-description">犬貓生活空間與用品的清潔護理液。</p>
+            <div class="button-row">
+              <RouterLink to="/#contact" class="product-button">詢問產品使用 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink>
+              <a href="#story" class="text-link">往下看品牌故事 <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
             </div>
-            <figure class="story-inline-photo">
-              <img :src="scene.imageLarge" :srcset="`${scene.imageSmall} 600w, ${scene.imageLarge} 1200w`"
-                sizes="(max-width: 899px) 100vw, 1px" width="1200" height="1500" loading="lazy" decoding="async" :alt="scene.alt" />
-              <figcaption>產品使用情境示意</figcaption>
-            </figure>
-          </article>
+          </div>
         </div>
-        <div class="story-stage">
-          <figure v-for="(scene, index) in everydayScenes" :key="scene.id" class="story-frame"
-            :class="{ 'is-active': activeScene === index }" :aria-hidden="activeScene !== index">
-            <img :src="scene.imageLarge" :srcset="`${scene.imageSmall} 600w, ${scene.imageLarge} 1200w`"
-              sizes="(min-width: 900px) 54vw, 1px" width="1200" height="1500" loading="lazy" decoding="async" :alt="scene.alt" />
-          </figure>
-          <div class="story-stage-caption" aria-hidden="true"><span>{{ everydayScenes[activeScene].number }} / 03</span><span>{{ everydayScenes[activeScene].label }}</span><span>產品使用情境示意</span></div>
-          <div class="story-progress" aria-hidden="true"><span></span></div>
+      </section>
+      <div class="brand-ribbon">
+        <p>生活空間・外出用品・日常接觸表面</p>
+        <a href="#daily-use" class="text-link">看日常照護 <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      </div>
+
+      <section id="evidence-dossier" class="report-section" aria-labelledby="report-title">
+        <span id="reports" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="evidence-dossier-layout">
+          <aside class="evidence-summary">
+            <p class="section-kicker">原始檢測報告</p>
+            <h2 id="report-title">六份原始報告</h2>
+            <p>共六份原始報告，包含五份生物相容性評估與一份 SGS 抗菌測試。結果限於各自載明的試驗條件、樣品、模型與觀察時間。</p>
+            <a href="#use-and-limits" class="text-link">閱讀報告的適用範圍 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </aside>
+          <div class="report-records">
+            <p class="report-guide">展開查看方法與結果，或直接開啟完整 PDF。</p>
+            <article v-for="report in reports" :key="report.reportNumber" class="report-record">
+              <details class="report-details">
+                <summary>
+                  <span class="report-sequence">{{ report.sequence }}</span>
+                  <span class="report-heading"><strong>{{ report.name }}</strong><span>{{ report.englishName }}</span></span>
+                  <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                </summary>
+                <div class="report-content">
+                  <dl class="report-meta-grid">
+                    <div><dt>報告編號</dt><dd>{{ report.reportNumber }}</dd></div>
+                    <div><dt>標準</dt><dd>{{ report.standard }}</dd></div>
+                    <div><dt>模型與方法</dt><dd>{{ report.model }}</dd></div>
+                  </dl>
+                  <div class="report-result"><strong>報告結果</strong><p>{{ report.finding }}</p></div>
+                </div>
+              </details>
+              <a :href="report.link" class="report-link" target="_blank" rel="noopener noreferrer"
+                :aria-label="`開啟 ${report.name}（${report.englishName}）PDF 報告`">開啟 PDF <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="evidence-interlude page-width" aria-labelledby="evidence-intro-title">
-      <h2 id="evidence-intro-title">日常照護，也有依據可查。</h2>
-      <div>
-        <p>五份生物相容性評估與一份 SGS 抗菌測試報告。</p>
-        <a href="#evidence-dossier" class="text-link">查看六份原始 PDF <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        <p class="evidence-footnote">結果限於各報告載明的樣品與試驗條件。</p>
-      </div>
-    </section>
+      <section id="science" class="science" aria-labelledby="science-title">
+        <div class="lw-wrap">
+          <div class="split lab-intro">
+            <div>
+              <p class="section-kicker">TWO YEARS OF CARE</p>
+              <h2 id="science-title">兩年的研發<br />從日常需求到實驗室檢測</h2>
+              <p>五份生物相容性評估與一份 SGS 抗菌測試，附上試驗方法、結果與原始報告。</p>
+            </div>
+            <figure class="photo bottle-photo"><img src="/imgs/likewater/v19/bottle.webp" width="900" height="1352"
+              loading="lazy" decoding="async" alt="賴瓦特清潔護理液的正面瓶身" /></figure>
+          </div>
 
-    <section id="product-detail" class="detail-chapter" aria-labelledby="detail-title">
-      <picture class="detail-photograph">
-        <img src="/imgs/likewater/label-detail-1920.webp"
-          srcset="/imgs/likewater/label-detail-960.webp 960w, /imgs/likewater/label-detail-1920.webp 1920w"
-          sizes="100vw" width="2880" height="1080" loading="lazy" decoding="async"
-          alt="LikeWater 黃藍犬貓圖案瓶身的包裝細節示意" />
-      </picture>
-      <div class="detail-content page-width">
-        <div class="detail-copy">
-          <h2 id="detail-title">使用時請保持環境通風，<br />並避免接觸眼睛、鼻子或口部。</h2>
-          <p>依產品說明使用，並避免直接噴入動物的眼睛、鼻子或口腔。</p>
-          <a href="#use-and-limits" class="text-link">了解使用與限制 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <ul class="proof-list">
+            <li><strong>細胞毒性</strong><span>體外細胞反應評估</span></li>
+            <li><strong>皮內刺激</strong><span>觀察紅斑與水腫反應</span></li>
+            <li><strong>皮膚致敏</strong><span>評估試驗模型的皮膚反應</span></li>
+          </ul>
+          <p class="note">生物相容性試驗各有特定樣品、模型與觀察時間，使用仍須依產品標示。</p>
+
+          <div class="split lab-results">
+            <div>
+              <p class="section-kicker">LABORATORY EVIDENCE</p>
+              <p class="lab-value" aria-hidden="true">&gt;99.9%</p>
+              <h3>SGS 抗菌試驗</h3>
+              <p>送測樣品在實驗室作用 30 分鐘後，以下三種試驗菌的減菌率均超過 99.9%。</p>
+              <table class="lab-table">
+                <thead><tr><th scope="col">SGS 檢測項目</th><th scope="col">減菌率</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">大腸桿菌</th><td>&gt;99.9%</td></tr>
+                  <tr><th scope="row">克雷白氏肺炎菌</th><td>&gt;99.9%</td></tr>
+                  <tr><th scope="row">綠膿桿菌</th><td>&gt;99.9%</td></tr>
+                  <tr><th scope="row">金黃色葡萄球菌</th><td>98.0%</td></tr>
+                </tbody>
+              </table>
+              <p class="note">SGS 報告 PUG26900885，結果限於送測樣品與試驗條件。</p>
+              <a href="#evidence-dossier" class="text-link">查閱六份原始 PDF <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+            </div>
+            <figure class="photo"><img src="/imgs/likewater/v19/cat-bottles.webp" width="1200" height="800"
+              loading="lazy" decoding="async" alt="貓咪躺在三瓶賴瓦特清潔護理液旁邊" /></figure>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="evidence-dossier" class="report-section page-width" aria-labelledby="report-title">
-      <span id="reports" class="legacy-anchor" aria-hidden="true"></span>
-      <div class="evidence-dossier-layout">
-        <aside class="evidence-summary">
-          <p class="section-kicker">檢測與資料</p>
-          <h2 id="report-title">每一份依據，<br />都看得見。</h2>
-          <p>共六份原始報告，包含五份生物相容性評估與一份 SGS 抗菌測試。結果限於各自載明的試驗條件、樣品、模型與觀察時間。</p>
-          <a href="#use-and-limits" class="text-link">閱讀報告的適用範圍 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </aside>
-        <div class="report-records">
-          <p class="report-guide">展開查看方法與結果，或直接開啟完整 PDF。</p>
-          <article v-for="report in reports" :key="report.reportNumber" class="report-record">
-            <details class="report-details">
-              <summary>
-                <span class="report-sequence">{{ report.sequence }}</span>
-                <span class="report-heading"><h3>{{ report.name }}</h3><span>{{ report.englishName }}</span></span>
-                <i class="bi bi-plus-lg" aria-hidden="true"></i>
-              </summary>
-              <div class="report-content">
-                <dl class="report-meta-grid">
-                  <div><dt>報告編號</dt><dd>{{ report.reportNumber }}</dd></div>
-                  <div><dt>標準</dt><dd>{{ report.standard }}</dd></div>
-                  <div><dt>模型與方法</dt><dd>{{ report.model }}</dd></div>
-                </dl>
-                <div class="report-result"><strong>報告結果</strong><p>{{ report.finding }}</p></div>
+      <section id="story" class="lw-wrap origin" aria-labelledby="story-title">
+        <div class="split">
+          <div>
+            <p class="section-kicker">BAOBU · THE BEGINNING</p>
+            <p class="story-number" aria-hidden="true">15 <span>個月</span></p>
+            <h2 id="story-title">15 個月，<br />媽媽的溫柔堅持</h2>
+            <p>患有心臟病的寶晡，洗澡時容易因激動而昏倒。從等待心臟手術到術後恢復，整整一年又三個月沒有洗過澡。</p>
+            <p>媽媽希望寶晡能在熟悉的家裡，乾乾淨淨、舒舒服服地生活。這個心願，成為賴瓦特的起點。</p>
+          </div>
+          <div class="origin-photos">
+            <figure class="photo" data-photo-tone="warm"><img src="/imgs/likewater/v19/baobu-play.webp" width="1200" height="800"
+              loading="lazy" decoding="async" alt="媽媽陪寶晡與 Bui 兒在沙發上玩玩具" /></figure>
+            <figure class="photo origin-portrait"><img src="/imgs/likewater/v19/baobu-portrait.webp" width="880" height="1320"
+              loading="lazy" decoding="async" alt="陽光下微笑的寶晡，身旁有賴瓦特與清潔毛巾" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="everyday-scenes" ref="storySection" class="story-section" :class="{ 'is-scroll-enhanced': scrollEnhanced }"
+        :style="{ '--story-progress': storyProgress, '--story-offset': `${storyOffset}px` }" aria-labelledby="story-scenes-title">
+        <div class="lw-wrap">
+          <div class="story-intro">
+            <div>
+              <p class="section-kicker">牠們的日常</p>
+              <h2 id="story-scenes-title">陪伴牠的每一天</h2>
+            </div>
+            <a href="#daily-use" class="text-link">直接看使用方式 <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <div class="story-layout">
+            <div class="story-track">
+              <article v-for="(scene, index) in storyScenes" :id="scene.id" :key="scene.id" class="story-step"
+                :class="{ 'is-active': activeScene === index }">
+                <span v-if="scene.id === 'environment'" id="scene-carrier" class="legacy-anchor" aria-hidden="true"></span>
+                <div class="story-step-copy">
+                  <h3>{{ scene.title }}</h3>
+                  <p>{{ scene.description }}</p>
+                  <p class="scene-note">{{ scene.note }}</p>
+                </div>
+                <figure class="story-inline-photo photo" :data-photo-tone="scene.photoTone">
+                  <img :src="scene.image" :width="scene.width" :height="scene.height" :alt="scene.alt"
+                    loading="lazy" decoding="async" />
+                </figure>
+              </article>
+            </div>
+            <div v-if="scrollEnhanced" class="story-stage" aria-hidden="true">
+              <figure v-for="(scene, index) in storyScenes" :key="scene.id" class="story-frame" :data-photo-tone="scene.photoTone"
+                :class="{ 'is-active': activeScene === index }">
+                <img :src="scene.image" :width="scene.width" :height="scene.height" alt="" decoding="async" loading="lazy" />
+              </figure>
+              <div class="story-stage-caption">
+                <span>{{ activeScene + 1 }} / {{ storyScenes.length }}</span>
+                <span>{{ storyScenes[activeScene].name }}</span>
               </div>
+              <div class="story-progress"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="daily-use" class="daily" aria-labelledby="daily-title">
+        <div class="lw-wrap">
+          <p class="section-kicker">EVERYDAY MOMENTS</p>
+          <h2 id="daily-title">愛玩，就盡情玩吧！</h2>
+          <div class="staggered-photos">
+            <figure>
+              <div class="photo"><img src="/imgs/likewater/v19/cat-bottles.webp" width="1200" height="800"
+                loading="lazy" decoding="async" alt="貓咪在沙發上休息，旁邊擺著賴瓦特清潔護理液" /></div>
+              <figcaption><h3>貓咪也有自己的潔癖</h3><p>清潔睡墊與日常用品時，保持環境通風。</p></figcaption>
+            </figure>
+            <figure>
+              <div class="photo stroller-photo" data-photo-tone="warm"><img src="/imgs/likewater/v19/stroller.webp" width="1000" height="1500"
+                loading="lazy" decoding="async" alt="長毛臘腸犬坐在外出推車裡，旁邊放著賴瓦特與毛巾" /></div>
+              <figcaption><h3>把快樂帶回家</h3><p>散步回家後，擦拭毛孩常用的外出用品。</p></figcaption>
+            </figure>
+          </div>
+          <span id="scene-pet-space" class="legacy-anchor" aria-hidden="true"></span>
+          <div id="use-and-limits" class="care-note">
+            <h3>使用與注意事項</h3>
+            <p>請依產品標示使用，避免直接朝眼、口、鼻噴灑。術後、患有皮膚病或心肺疾病的毛孩，請先向獸醫師確認適合的照護方式。</p>
+            <details class="boundary-details">
+              <summary>檢測結果的適用範圍 <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <div class="evidence-boundary-grid">
+                <div><h4>報告可以支持</h4><ul><li v-for="claim in supportedClaims" :key="claim">{{ claim }}</li></ul></div>
+                <div><h4>報告不能代表</h4><ul><li v-for="claim in unsupportedClaims" :key="claim">{{ claim }}</li></ul></div>
+              </div>
+              <p class="note">頁面摘要如與原始資料不同，以原始 PDF 報告為準。</p>
             </details>
-            <a :href="report.link" class="report-link" target="_blank" rel="noopener noreferrer"
-              :aria-label="`開啟 ${report.name}（${report.englishName}）PDF 報告`">開啟 PDF <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="use-and-limits" class="use-section" aria-labelledby="use-title">
-      <div class="page-width">
-        <div class="use-heading"><p class="section-kicker">了解資料，也了解使用方式</p><h2 id="use-title">照護，需要看見全貌。</h2></div>
-        <div class="evidence-boundary-grid">
-          <div><h3>報告可以支持</h3><ul><li v-for="claim in supportedClaims" :key="claim">{{ claim }}</li></ul></div>
-          <div><h3>報告不能代表</h3><ul><li v-for="claim in unsupportedClaims" :key="claim">{{ claim }}</li></ul></div>
-        </div>
-        <p class="source-note">頁面摘要如與原始 PDF 報告不同，以原始 PDF 報告為準。</p>
-        <div class="professional-notes">
-          <div>
-            <h3>產品定位</h3>
-            <p>LikeWater 較適合定位為<strong>環境清潔、抗菌除臭與日常照護輔助產品</strong>。這六份報告僅反映各自記錄的試驗條件；實際使用仍須依產品說明進行。</p>
-          </div>
-          <div>
-            <h3>專業使用提醒</h3>
-            <ul>
-              <li>可作為環境與氣味管理輔助，不可取代醫療級消毒。</li>
-              <li>抗菌或抗病毒實驗多屬實驗室條件，不等於臨床治療效果。</li>
-              <li>貓、幼齡動物、呼吸道疾病或心肺功能不佳個體，使用氣霧產品仍建議保持通風。</li>
-              <li>若動物已有皮膚病、咳嗽、喘鳴或感染問題，仍應由獸醫師診斷治療。</li>
-            </ul>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="breathing-chapter" aria-labelledby="breathing-title">
-      <picture class="breathing-photograph">
-        <img src="/imgs/likewater/home-breathing-room-1920.webp"
-          srcset="/imgs/likewater/home-breathing-room-960.webp 960w, /imgs/likewater/home-breathing-room-1920.webp 1920w"
-          sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async"
-          alt="通風居家情境示意：自然光穿過窗簾，狗狗在遠離產品的地毯上休息，沒有噴灑動作" />
-      </picture>
-      <div class="breathing-content page-width">
-        <div><p class="section-kicker">清潔之外，也別忘了通風</p>
-          <h2 id="breathing-title">把空間留給生活。<br />把陪伴留給牠。</h2>
-          <p>日常清潔、環境通風，<br />和依產品說明使用，一樣重要。</p>
-          <a href="#product-faq" class="text-link">還有想了解的事？ <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      <section id="scene-surfaces" class="fresh" aria-labelledby="fresh-title">
+        <figure class="photo"><img src="/imgs/likewater/v19/spray.webp" width="1200" height="799"
+          loading="lazy" decoding="async" alt="賴瓦特瓶身和噴頭的特寫" /></figure>
+        <div class="fresh-copy">
+          <p class="section-kicker">FRESH EVERY DAY</p>
+          <h2 id="fresh-title">清潔・除臭<br />把清新留在日常</h2>
+          <p>從睡墊、推車到常接觸的生活用品，依產品標示擦拭，讓整理毛孩的生活空間更方便。</p>
         </div>
-      </div>
-      <span class="scene-caption">居家情境示意</span>
-    </section>
+      </section>
 
-    <section id="product-faq" class="faq-section page-width" aria-labelledby="faq-title">
-      <div class="faq-heading"><p class="section-kicker">關於 LikeWater</p><h2 id="faq-title">你可能也想知道。</h2></div>
-      <div class="faq-list">
-        <details v-for="item in faqs" :key="item.question" class="faq-item">
-          <summary>{{ item.question }}<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>{{ item.answer }}</p>
-        </details>
-      </div>
-    </section>
+      <section class="family" aria-labelledby="family-title">
+        <div class="lw-wrap">
+          <p class="section-kicker">BAOBU &amp; BUI</p>
+          <h2 id="family-title">兩顆心，<br />依然為幸福跳動</h2>
+          <p>兩個孩子都曾經歷開心手術。午後的陽光、沙發上的玩耍、媽媽的懷抱，都是格外珍惜的幸福。</p>
+        </div>
+        <figure class="photo family-photo" data-photo-tone="warm"><img src="/imgs/likewater/v19/family.webp" width="1600" height="1064"
+          loading="lazy" decoding="async" alt="媽媽與寶晡、Bui 兒一起在沙發上玩耍" /></figure>
+        <p class="verse">願每一個平凡的今天，都有你們在。</p>
+      </section>
 
-    <section class="contact-chapter" aria-labelledby="contact-title">
-      <div class="page-width contact-layout">
-        <div><p class="section-kicker">專心，陪你一起照護</p><h2 id="contact-title">讓日常照護，<br />多一份理解。</h2></div>
+      <section id="product-detail" class="lw-wrap split product" aria-labelledby="detail-title">
+        <figure class="photo bottle-photo"><img src="/imgs/likewater/v19/bottle.webp" width="900" height="1352"
+          loading="lazy" decoding="async" alt="320 毫升的賴瓦特清潔護理液" /></figure>
         <div>
-          <p>LikeWater 可作為日常環境清潔與氣味管理的輔助工具，搭配正確通風、環境清潔與獸醫師專業評估，讓照護更完整。</p>
-          <RouterLink to="/#contact" class="product-button">詢問產品使用方式 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink>
-          <RouterLink to="/products" class="all-products-link">查看所有照護產品 <i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
+          <p class="section-kicker">LIKE WATER</p>
+          <h2 id="detail-title">賴瓦特 清潔護理液</h2>
+          <p class="product-spec">犬貓日常環境清潔｜320 mL</p>
+          <p class="product-price">NT$1,680</p>
+          <p>適用於生活空間、外出用品與適合擦拭的日常接觸表面，作為清潔及異味管理的輔助。</p>
+          <div class="button-row">
+            <RouterLink to="/#contact" class="product-button">購買洽詢 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink>
+            <a href="#use-and-limits" class="text-link">使用說明</a>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
-</template>
+      </section>
 
+      <section id="product-faq" class="lw-wrap faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">你可能想知道</h2>
+        <div class="faq-list">
+          <details v-for="item in faqs" :key="item.question" class="faq-item">
+            <summary>{{ item.question }} <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lw-footer">
+      <p class="section-kicker">LIKE WATER × 專心動物醫院</p>
+      <p class="footer-title">專心用心，守護每一顆心。</p>
+      <div class="button-row">
+        <RouterLink to="/#contact" class="product-button">詢問產品使用 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink>
+        <RouterLink to="/products" class="text-link">查看所有照護產品</RouterLink>
+        <RouterLink to="/" class="text-link">回專心動物醫院</RouterLink>
+      </div>
+    </footer>
+
+    <svg class="photo-tone-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="likewater-photo-hero" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 .294 .555 .788 1" />
+            <feFuncG type="table" tableValues="0 .278 .536 .773 1" />
+            <feFuncB type="table" tableValues="0 .266 .520 .762 1" />
+          </feComponentTransfer>
+          <feConvolveMatrix order="3" kernelMatrix="0 -.07 0 -.07 1.28 -.07 0 -.07 0" preserveAlpha="true" />
+        </filter>
+        <filter id="likewater-photo-warm" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 .271 .520 .764 1" />
+            <feFuncG type="table" tableValues="0 .285 .544 .782 1" />
+            <feFuncB type="table" tableValues="0 .294 .548 .792 1" />
+          </feComponentTransfer>
+          <feConvolveMatrix order="3" kernelMatrix="0 -.07 0 -.07 1.28 -.07 0 -.07 0" preserveAlpha="true" />
+        </filter>
+        <filter id="likewater-photo-neutral" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 .280 .536 .771 1" />
+            <feFuncG type="table" tableValues="0 .280 .536 .771 1" />
+            <feFuncB type="table" tableValues="0 .280 .536 .771 1" />
+          </feComponentTransfer>
+          <feConvolveMatrix order="3" kernelMatrix="0 -.07 0 -.07 1.28 -.07 0 -.07 0" preserveAlpha="true" />
+        </filter>
+      </defs>
+    </svg>
+  </div>
+</template>
 
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
@@ -217,83 +300,115 @@ import { productSeo } from '../data/productSeo'
 
 const faqs = productSeo['/ohtrust'].faqs
 
-const everydayScenes = [
+const storyScenes = [
   {
-    id: 'scene-surfaces', number: '01', label: '日常接觸面',
-    title: ['從常碰到的地方，', '開始照顧。'],
-    description: '桌面與生活空間的常接觸表面，是日常清潔可以留意的地方。依產品說明，安排適合自己生活的清潔節奏。',
-    note: '先確認表面材質與產品說明，再進行清潔。',
-    imageSmall: '/imgs/likewater/touch-surfaces-600.webp', imageLarge: '/imgs/likewater/touch-surfaces-1200.webp',
-    alt: '日常接觸面清潔情境示意：以布擦拭空的木桌，LikeWater 瓶身放在一旁',
+    id: 'puffy',
+    name: 'Puffy',
+    photoTone: 'warm',
+    title: 'Puffy，這次換我照顧你',
+    description: '其實，一直是 Puffy 在支持著我、照顧著我。我想把世界上最好的都給她，如同她一直為我做的那樣。',
+    note: '說好了，我們要一直幸福。',
+    image: '/imgs/likewater/v19/puffy-high-five.webp',
+    width: 1600,
+    height: 1066,
+    alt: 'Puffy 在沙發旁和媽媽擊掌'
   },
   {
-    id: 'scene-carrier', number: '02', label: '一起出門的用品',
-    title: ['每一次出門，', '也有用心的準備。'],
-    description: '熟悉的外出籠，陪牠一起看世界。清潔時先讓毛孩離開，再依產品說明整理日常用品。',
-    note: '情境示意為空籠清潔，請勿朝動物噴灑。',
-    imageSmall: '/imgs/likewater/carrier-care-600.webp', imageLarge: '/imgs/likewater/carrier-care-1200.webp',
-    alt: '外出用品清潔情境示意：以布擦拭空外出籠內部，瓶身直立在旁，沒有動物或噴霧',
+    id: 'tian',
+    name: '田小朋友',
+    photoTone: 'warm',
+    title: '田小朋友，今天也要舒服一點',
+    description: '心臟手術後半年，田小朋友又接受了白內障手術。需要格外細心的日子裡，輕柔的擦拭，是媽媽給牠的溫柔呵護。',
+    note: '特殊病況與術後照護，請先詢問獸醫師。',
+    image: '/imgs/likewater/v19/tian-ear.webp',
+    width: 1600,
+    height: 1067,
+    alt: '田小朋友在媽媽的懷抱裡接受耳廓外側清潔'
   },
   {
-    id: 'scene-pet-space', number: '03', label: '熟悉的生活角落',
-    title: ['回到熟悉的角落，', '繼續每一天。'],
-    description: '從用品整理到環境與氣味管理，把清潔放進生活。LikeWater 是日常照護的輔助，搭配環境通風與規律清潔使用。',
-    note: '用品材質與清潔方式，仍以各自的使用說明為準。',
-    imageSmall: '/imgs/likewater/pet-space-600.webp', imageLarge: '/imgs/likewater/pet-space-1080.webp',
-    alt: '生活角落情境示意：窗邊的空寵物睡墊與外出籠，搭配自然光與綠色植栽',
-  },
+    id: 'environment',
+    name: '大大',
+    title: '15 歲的大大，依然喜歡出門',
+    description: '2026 年初，大大接受了心臟手術。等待手術的日子裡，保持外出箱、推車和睡墊乾淨，是家人照顧牠的一部分。',
+    note: '清潔箱內時，先讓毛孩離開，待表面乾燥後再使用。',
+    image: '/imgs/likewater/v19/dada.webp',
+    width: 880,
+    height: 1320,
+    alt: '大大在熟悉的透明外出籠裡休息'
+  }
 ]
 
-const storyElement = ref(null)
+const pageHeader = ref(null)
+const storySection = ref(null)
 const activeScene = ref(0)
 const storyProgress = ref(0)
+const storyOffset = ref(67)
 const scrollEnhanced = ref(false)
 let animationFrame = 0
 let motionQuery
+let storyTrack
+let storySteps
+let headerObserver
 
 function updateStory() {
   animationFrame = 0
-  const story = storyElement.value
-  if (!story || !scrollEnhanced.value) return
-  const steps = Array.from(story.querySelectorAll('.story-step'))
-  const viewportCenter = (window.innerHeight + 88) / 2
+  if (!scrollEnhanced.value || !storyTrack) return
+
+  const track = storyTrack.getBoundingClientRect()
+  const viewportHeight = window.innerHeight - storyOffset.value
+  const viewportCenter = storyOffset.value + viewportHeight / 2
+  const travel = Math.max(1, track.height - viewportHeight)
+  storyProgress.value = Math.min(1, Math.max(0, (storyOffset.value - track.top) / travel))
+
   let nearest = 0
   let nearestDistance = Infinity
-  for (const [index, step] of steps.entries()) {
+  for (const [index, step] of storySteps.entries()) {
     const bounds = step.getBoundingClientRect()
     const distance = Math.abs(bounds.top + bounds.height / 2 - viewportCenter)
-    if (distance < nearestDistance) { nearest = index; nearestDistance = distance }
+    if (distance < nearestDistance) {
+      nearest = index
+      nearestDistance = distance
+    }
   }
   activeScene.value = nearest
-  const track = story.querySelector('.story-track').getBoundingClientRect()
-  const travel = Math.max(1, track.height - (window.innerHeight - 88))
-  storyProgress.value = Math.min(1, Math.max(0, (88 - track.top) / travel))
 }
 
 function scheduleStoryUpdate() {
-  if (scrollEnhanced.value && !animationFrame) animationFrame = window.requestAnimationFrame(updateStory)
+  if (scrollEnhanced.value && !animationFrame) animationFrame = requestAnimationFrame(updateStory)
+}
+
+function measureStoryOffset() {
+  storyOffset.value = Math.ceil(pageHeader.value.getBoundingClientRect().height + 12)
+  scheduleStoryUpdate()
 }
 
 function syncMotionMode() {
   scrollEnhanced.value = motionQuery.matches
-  if (scrollEnhanced.value) scheduleStoryUpdate()
+  measureStoryOffset()
 }
 
 onMounted(() => {
-  motionQuery = window.matchMedia('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)')
+  storyTrack = storySection.value.querySelector('.story-track')
+  storySteps = Array.from(storyTrack.children)
+  motionQuery = matchMedia('(min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)')
   syncMotionMode()
   motionQuery.addEventListener('change', syncMotionMode)
   window.addEventListener('scroll', scheduleStoryUpdate, { passive: true })
-  window.addEventListener('resize', scheduleStoryUpdate, { passive: true })
+  window.addEventListener('resize', measureStoryOffset, { passive: true })
+
+  if (typeof ResizeObserver !== 'undefined') {
+    headerObserver = new ResizeObserver(measureStoryOffset)
+    headerObserver.observe(pageHeader.value)
+  }
 })
 
 onUnmounted(() => {
-  window.cancelAnimationFrame(animationFrame)
+  cancelAnimationFrame(animationFrame)
+  headerObserver?.disconnect()
   motionQuery?.removeEventListener('change', syncMotionMode)
   window.removeEventListener('scroll', scheduleStoryUpdate)
-  window.removeEventListener('resize', scheduleStoryUpdate)
+  window.removeEventListener('resize', measureStoryOffset)
 })
-
 
 const reports = [
     {
@@ -371,253 +486,4 @@ const unsupportedClaims = [
 ]
 </script>
 
-<style scoped>
-.ohtrust-page {
-  --lw-green: #69964a;
-  --lw-teal: #006b70;
-  --lw-ink: #252725;
-  --lw-muted: #5d625c;
-  --lw-forest: #233f35;
-  --lw-line: #d8d9d3;
-  --lw-paper: #f5f3ee;
-  --lw-white: #fff;
-  padding-top: 88px;
-  background: var(--lw-white);
-  color: var(--lw-ink);
-  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  text-align: left;
-}
-.ohtrust-page, .ohtrust-page * { box-sizing: border-box; }
-.ohtrust-page :is(h1,h2,h3,p,dl,dd,figure,ul) { margin: 0; }
-.ohtrust-page :is(a,summary) { -webkit-tap-highlight-color: transparent; }
-.ohtrust-page :is(section, .legacy-anchor) { scroll-margin-top: 108px; }
-.page-width { width: calc(100% - 112px); max-width: 1328px; margin-inline: auto; }
-.ohtrust-page h2 { font-size: clamp(30px,3.3vw,48px); line-height: 1.4; font-weight: 750; letter-spacing: -.04em; text-wrap: balance; }
-.ohtrust-page h3 { font-size: 21px; line-height: 1.5; font-weight: 700; }
-.ohtrust-page p, .ohtrust-page li { font-size: 17px; line-height: 1.95; }
-.ohtrust-page a { color: var(--lw-forest); text-underline-offset: 5px; }
-.ohtrust-page a, .ohtrust-page summary { touch-action: manipulation; }
-.skip-product-link { position: absolute; top: 96px; left: 20px; z-index: 10; padding: 12px 20px; background: var(--lw-white); transform: translateY(-180px); }
-.skip-product-link:focus { transform: translateY(0); }
-.lifestyle-hero { position: relative; min-height: 620px; height: min(56.25vw,900px); background: #eee8df; }
-.hero-photograph { position: absolute; inset: 0; }
-.hero-photograph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero-content { position: relative; height: 100%; display: flex; align-items: center; }
-.hero-copy { width: 46%; padding-bottom: 20px; }
-.ohtrust-page .product-name { margin-bottom: 25px; font-size: 28px; line-height: 1.4; font-weight: 650; letter-spacing: -.025em; }
-.ohtrust-page .hero-heading { font-size: clamp(44px,5.6vw,86px); line-height: 1.3; font-weight: 800; letter-spacing: -.065em; }
-.ohtrust-page .hero-description { margin-top: 24px; line-height: 1.85; font-size: clamp(16px,1.45vw,21px); }
-.product-button { display: inline-flex; gap: 20px; align-items: center; justify-content: center; min-height: 52px; margin-top: 34px; padding: 14px 24px; border-radius: 5px; background: var(--lw-forest); color: var(--lw-white) !important; font-size: 16px; font-weight: 650; text-decoration: none; transition: background-color .2s, transform .2s; }
-.product-button:hover { background: #355446; transform: translateY(-2px); }
-.explore-link { display: flex; align-items: center; gap: 14px; width: max-content; min-height: 44px; margin-top: 24px; font-size: 13px; text-decoration: none; }
-.scene-caption { position: absolute; right: 20px; bottom: 12px; padding: 3px 8px; background: rgba(255,255,255,.9); color: #4c514b; font-size: 11px; letter-spacing: .05em; }
-.daily-chapter { display: grid; grid-template-columns: .8fr 1.5fr; gap: 56px; align-items: center; padding-top: 48px; padding-bottom: 56px; }
-.daily-copy > p { margin-top: 26px; max-width: 28em; font-size: 20px; }
-.ohtrust-page .use-caption { position: relative; margin-top: 50px; padding-top: 26px; font-size: 18px; }
-.use-caption::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; border-top: 2px solid var(--lw-forest); }
-.daily-photographs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.daily-photographs figure { min-width: 0; }
-.daily-photographs img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
-.daily-photographs figcaption { padding-top: 10px; font-size: 12px; line-height: 1.6; color: var(--lw-muted); }
-.everyday-story { background: var(--lw-paper); padding-block: 110px 0; }
-.story-intro { position: relative; padding-bottom: 70px; }
-.ohtrust-page .story-intro h2 { font-size: clamp(38px,5vw,72px); line-height: 1.25; letter-spacing: -.055em; }
-.story-intro > p:not(.section-kicker) { margin-top: 28px; color: var(--lw-muted); font-size: 19px; }
-.story-skip { margin-top: 24px; font-size: 14px; }
-.story-step { padding-block: 40px 60px; scroll-margin-top: 112px; }
-.story-step-copy { max-width: 38em; }
-.ohtrust-page .scene-eyebrow { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; font-size: 13px; font-weight: 600; letter-spacing: .05em; color: var(--lw-forest); }
-.scene-eyebrow > span { font-size: 14px; font-variant-numeric: tabular-nums; }
-.ohtrust-page .story-step h3 { font-size: clamp(30px,3.1vw,45px); font-weight: 750; line-height: 1.45; letter-spacing: -.05em; text-wrap: balance; }
-.ohtrust-page .scene-description { margin-top: 28px; max-width: 23em; font-size: 18px; line-height: 1.95; text-wrap: pretty; }
-.ohtrust-page .scene-note { margin-top: 30px; max-width: 27em; padding-top: 20px; border-top: 1px solid var(--lw-line); font-size: 13px; color: var(--lw-muted); }
-.story-stage { display: none; }
-.story-inline-photo { position: relative; margin-top: 28px !important; }
-.story-inline-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
-.story-inline-photo figcaption { position: absolute; right: 12px; bottom: 12px; padding: 3px 8px; background: rgba(255,255,255,.9); color: #4c514b; font-size: 10px; }
-@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .is-scroll-enhanced .story-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; column-gap: 72px; }
-  .is-scroll-enhanced .story-track { grid-column: 1; grid-row: 1; }
-  .is-scroll-enhanced .story-step { min-height: calc(100svh - 88px); display: flex; align-items: center; padding-block: 70px; }
-  .is-scroll-enhanced .story-step-copy { transform: translateY(16px); transition: transform .7s cubic-bezier(.2,.65,.3,1), color .7s; color: #676b64; }
-  .is-scroll-enhanced .story-step.is-active .story-step-copy { transform: translateY(0); color: var(--lw-ink); }
-  .is-scroll-enhanced .story-inline-photo { display: none; }
-  .is-scroll-enhanced .story-stage { display: block; grid-column: 2; grid-row: 1; position: sticky; top: 88px; height: calc(100svh - 88px); overflow: hidden; background: #e4dfd4; }
-  .story-frame { position: absolute; inset: 0; opacity: 0; transition: opacity .8s cubic-bezier(.2,.65,.3,1); }
-  .story-frame.is-active { opacity: 1; }
-  .story-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.25s cubic-bezier(.2,.65,.3,1); }
-  .story-frame.is-active img { transform: scale(1); }
-  .story-stage-caption { position: absolute; right: 20px; bottom: 26px; left: 20px; display: flex; gap: 18px; align-items: center; padding: 12px 16px; background: rgba(255,255,255,.94); color: var(--lw-ink); font-size: 12px; }
-  .story-stage-caption > span:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .story-stage-caption > span:last-child { margin-left: auto; font-size: 10px; color: var(--lw-muted); }
-  .story-progress { position: absolute; right: 20px; bottom: 20px; left: 20px; height: 2px; background: rgba(255,255,255,.6); }
-  .story-progress > span { display: block; width: 100%; height: 100%; background: var(--lw-forest); transform-origin: left; transform: scaleX(var(--story-progress,0)); }
-}
-.evidence-interlude { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; border-top: 1px solid var(--lw-line); padding-block: 38px 44px; }
-.ohtrust-page .evidence-interlude h2 { font-size: clamp(27px,3.05vw,44px); }
-.evidence-interlude p { font-size: 20px; }
-.evidence-interlude > div { border-left: 1px solid var(--lw-line); padding-left: 40px; }
-.text-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 17px; font-weight: 600; text-decoration-thickness: 1px; }
-.ohtrust-page .evidence-footnote { color: var(--lw-muted); font-size: 16px; }
-.detail-chapter { position: relative; height: min(66vw,850px); min-height: 540px; background: #eee9df; }
-.detail-photograph { position: absolute; inset: 0; }
-.detail-photograph img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.detail-content { height: 100%; position: relative; display: flex; justify-content: flex-end; align-items: center; }
-.detail-copy { width: 44%; }
-.ohtrust-page .detail-copy h2 { font-size: clamp(22px,2vw,29px); font-weight: 550; line-height: 1.75; letter-spacing: -.025em; }
-.detail-copy > p { margin-top: 18px; font-size: 15px; color: var(--lw-muted); }
-.detail-copy .text-link { margin-top: 12px; }
-.report-section { position: relative; padding-block: 116px 100px; }
-.legacy-anchor { position: absolute; top: 0; }
-.evidence-dossier-layout { display: grid; grid-template-columns: .85fr 1.4fr; align-items: start; gap: 80px; }
-.evidence-summary { position: sticky; top: 124px; }
-.section-kicker { margin-bottom: 18px !important; color: var(--lw-forest); font-size: 13px !important; font-weight: 650; letter-spacing: .08em; }
-.evidence-summary > p:not(.section-kicker) { margin-top: 24px; color: var(--lw-muted); }
-.evidence-summary > a { margin-top: 20px; font-size: 15px; }
-.report-guide { margin-bottom: 20px !important; font-size: 14px !important; color: var(--lw-muted); }
-.report-record { position: relative; border-top: 1px solid var(--lw-line); }
-.report-record:last-child { border-bottom: 1px solid var(--lw-line); }
-.report-details > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 28px 1fr 22px; align-items: start; gap: 14px; padding: 24px 0 8px; }
-.report-details > summary::-webkit-details-marker { display: none; }
-.report-sequence { padding-top: 4px; color: var(--lw-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.report-heading > span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--lw-muted); }
-.report-details > summary > i { padding-top: 4px; transition: transform .2s; }
-.report-details[open] > summary > i { transform: rotate(45deg); }
-.report-content { padding: 0 0 30px 42px; }
-.report-meta-grid { display: grid; gap: 16px; margin-bottom: 22px !important; }
-.report-meta-grid dt { margin-bottom: 4px; font-size: 12px; color: var(--lw-muted); font-weight: 500; }
-.report-meta-grid dd { font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
-.report-result { padding-left: 18px; border-left: 2px solid var(--lw-teal); }
-.report-result strong { font-size: 13px; font-weight: 650; }
-.ohtrust-page .report-result p { margin-top: 6px; font-size: 15px; line-height: 1.85; }
-.report-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 18px 42px; font-size: 13px; font-weight: 600; }
-.report-details[open] { padding-top: 0; }
-.use-section { padding-block: 90px; background: var(--lw-paper); }
-.use-heading { margin-bottom: 44px; }
-.evidence-boundary-grid, .professional-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 76px; }
-.evidence-boundary-grid ul, .professional-notes ul { margin-top: 16px; padding-left: 1.15em; }
-.evidence-boundary-grid li, .professional-notes li { margin-bottom: 12px; color: #555d54; font-size: 15px; }
-.ohtrust-page .source-note { margin-top: 24px; color: var(--lw-muted); font-size: 13px; }
-.professional-notes { margin-top: 42px; padding-top: 36px; border-top: 1px solid var(--lw-line); }
-.professional-notes p { margin-top: 16px; font-size: 15px; color: #555d54; }
-.professional-notes strong { color: var(--lw-ink); font-weight: 600; }
-.breathing-chapter { position: relative; min-height: 620px; height: min(100svh,900px); background: #f0ece3; }
-.breathing-photograph { position: absolute; inset: 0; }
-.breathing-photograph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.breathing-content { position: relative; display: flex; align-items: center; height: 100%; }
-.breathing-content > div { width: 48%; }
-.ohtrust-page .breathing-content h2 { font-size: clamp(34px,4.2vw,60px); line-height: 1.4; letter-spacing: -.05em; }
-.breathing-content p:not(.section-kicker) { margin-top: 26px; font-size: 18px; }
-.breathing-content .text-link { margin-top: 24px; font-size: 15px; }
-.faq-section { display: grid; grid-template-columns: .85fr 1.4fr; gap: 80px; padding-block: 104px; }
-.faq-item { border-top: 1px solid var(--lw-line); }
-.faq-item:last-child { border-bottom: 1px solid var(--lw-line); }
-.faq-item summary { display: flex; justify-content: space-between; gap: 20px; align-items: center; min-height: 88px; padding-block: 22px; list-style: none; font-size: 17px; font-weight: 550; cursor: pointer; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary i { flex-shrink: 0; transition: transform .2s; }
-.faq-item[open] summary i { transform: rotate(45deg); }
-.ohtrust-page .faq-item > p { padding: 0 34px 26px 0; font-size: 16px; color: var(--lw-muted); }
-.contact-chapter { padding-block: 80px; background: #eaece4; }
-.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.contact-layout > div > p:not(.section-kicker) { max-width: 32em; font-size: 16px; }
-.contact-layout .product-button { margin-top: 24px; }
-.all-products-link { display: flex; align-items: center; gap: 10px; width: max-content; min-height: 44px; margin-top: 16px; font-size: 14px; }
-.ohtrust-page :is(a,summary):focus-visible, .report-link:focus-visible { outline: 3px solid var(--lw-teal); outline-offset: 5px; border-radius: 2px; }
-@media (max-width: 1279px) {
-  .ohtrust-page { padding-top: 80px; }
-  .page-width { width: calc(100% - 80px); }
-  .daily-chapter { gap: 36px; }
-  .is-scroll-enhanced .story-layout { column-gap: 42px; }
-  .evidence-dossier-layout, .faq-section { gap: 48px; }
-}
-@media (max-width: 1023px) {
-  .lifestyle-hero { min-height: 580px; }
-  .hero-copy { width: 46%; }
-  .hero-copy .desktop-break { display: none; }
-  .ohtrust-page .product-name { font-size: 20px; }
-  .ohtrust-page .hero-heading { font-size: clamp(40px,5.4vw,49px); }
-  .ohtrust-page .hero-description { font-size: 16px; }
-  .daily-chapter { gap: 30px; grid-template-columns: .9fr 1.1fr; }
-  .ohtrust-page .daily-copy h2 { font-size: 30px; }
-  .daily-copy > p { font-size: 15px; }
-  .ohtrust-page .use-caption { margin-top: 30px; font-size: 13px; }
-  .evidence-interlude { gap: 26px; }
-  .evidence-interlude > div { padding-left: 26px; }
-  .evidence-interlude p, .evidence-interlude .text-link { font-size: 15px; }
-  .evidence-dossier-layout, .faq-section { grid-template-columns: 1fr 1.5fr; gap: 36px; }
-  .professional-notes, .evidence-boundary-grid { gap: 40px; }
-}
-@media (max-width: 899px), (max-height: 599px), (prefers-reduced-motion: reduce) {
-  .everyday-story { padding-block: 72px 12px; }
-  .story-intro { padding-bottom: 30px; }
-  .story-intro .desktop-break { display: none; }
-  .story-step { display: grid; grid-template-columns: .8fr 1fr; gap: 32px; align-items: center; padding-block: 32px 48px; }
-  .story-step-copy { max-width: none; }
-  .story-inline-photo { margin-top: 0 !important; }
-  .ohtrust-page .scene-description { font-size: 16px; }
-  .ohtrust-page .scene-note { font-size: 12px; }
-  .breathing-content > div { width: 52%; }
-}
-@media (max-width: 767px) {
-  .page-width { width: calc(100% - 40px); }
-  .ohtrust-page h2 { font-size: 30px; }
-  .lifestyle-hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: #f7f4ed; }
-  .hero-content { order: -1; height: auto; padding-block: 44px 30px; }
-  .hero-copy { width: 100%; padding: 0; }
-  .ohtrust-page .product-name { margin-bottom: 20px; font-size: 18px; }
-  .ohtrust-page .hero-heading { font-size: clamp(35px,8.8vw,58px); letter-spacing: -.055em; line-height: 1.32; }
-  .ohtrust-page .hero-description { max-width: 30em; margin-top: 20px; font-size: 16px; text-wrap: pretty; }
-  .hero-copy .product-button { margin-top: 24px; }
-  .explore-link { margin-top: 16px; }
-  .hero-photograph { position: static; display: block; width: 100%; height: 370px; }
-  .hero-photograph img { object-position: 65% center; }
-  .scene-caption { right: 10px; bottom: 10px; font-size: 10px; }
-  .daily-chapter { grid-template-columns: 1fr; gap: 30px; padding-block: 56px 36px; }
-  .daily-copy > p { max-width: 34em; font-size: 16px; margin-top: 20px; }
-  .ohtrust-page .use-caption { margin-top: 26px; padding-top: 20px; font-size: 13px; }
-  .daily-photographs { gap: 8px; }
-  .daily-photographs figcaption { font-size: 11px; }
-  .everyday-story { padding-block: 64px 16px; }
-  .story-intro { padding-bottom: 20px; }
-  .ohtrust-page .story-intro h2 { font-size: clamp(33px,8.6vw,52px); }
-  .story-intro > p:not(.section-kicker) { margin-top: 22px; font-size: 16px; }
-  .story-step { display: block; padding-block: 28px 40px; }
-  .ohtrust-page .scene-eyebrow { margin-bottom: 18px; }
-  .ohtrust-page .story-step h3 { font-size: clamp(29px,7.6vw,45px); }
-  .ohtrust-page .scene-description { max-width: 32em; margin-top: 20px; }
-  .ohtrust-page .scene-note { margin-top: 22px; padding-top: 16px; }
-  .story-inline-photo { margin-top: 26px !important; }
-  .evidence-interlude { grid-template-columns: 1fr; gap: 16px; padding-block: 28px 36px; }
-  .ohtrust-page .evidence-interlude h2 { font-size: 25px; }
-  .evidence-interlude > div { padding-left: 0; border: 0; }
-  .detail-chapter { height: auto; min-height: 0; display: flex; flex-direction: column; }
-  .detail-photograph { position: static; height: 270px; width: 100%; display: block; }
-  .detail-photograph img { object-position: left center; }
-  .detail-content { padding-block: 30px; }
-  .detail-copy { width: 100%; }
-  .ohtrust-page .detail-copy h2 { font-size: 21px; }
-  .report-section { padding-block: 64px; }
-  .evidence-dossier-layout, .faq-section { grid-template-columns: 1fr; gap: 36px; }
-  .evidence-summary { position: static; }
-  .report-heading h3 { font-size: 18px; }
-  .report-guide { font-size: 13px !important; }
-  .use-section { padding-block: 56px; }
-  .evidence-boundary-grid, .professional-notes { grid-template-columns: 1fr; gap: 30px; }
-  .professional-notes { margin-top: 30px; padding-top: 30px; }
-  .breathing-chapter { height: auto; min-height: 0; display: flex; flex-direction: column; }
-  .breathing-content { order: -1; height: auto; padding-block: 52px 34px; }
-  .breathing-content > div { width: 100%; }
-  .ohtrust-page .breathing-content h2 { font-size: clamp(30px,7.8vw,48px); }
-  .breathing-content p:not(.section-kicker) { margin-top: 20px; font-size: 16px; }
-  .breathing-photograph { position: static; display: block; height: 400px; width: 100%; }
-  .breathing-photograph img { object-position: 70% center; }
-  .faq-section { padding-block: 64px; }
-  .faq-item summary { min-height: 80px; font-size: 16px; }
-  .contact-chapter { padding-block: 56px; }
-  .contact-layout { grid-template-columns: 1fr; gap: 28px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ohtrust-page *, .ohtrust-page *::before, .ohtrust-page *::after { transition: none !important; scroll-behavior: auto !important; }
-  .product-button:hover { transform: none; }
-}
-</style>
+<style scoped src="./ohtrust.css"></style>

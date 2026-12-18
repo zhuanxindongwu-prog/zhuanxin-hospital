@@ -3,6 +3,8 @@ import { dogMmvdMedicationSafetyArticle } from './dogMmvdMedicationSafetyArticle
 import { dogSyncopeSeizureArticle } from './dogSyncopeSeizureArticle.js'
 import { dogOrthopneaEmergencyArticle } from './dogOrthopneaEmergencyArticle.js'
 import { november2026Articles } from './november2026Articles.js'
+import { frontlineHealthObserversArticle } from './frontlineHealthObserversArticle.js'
+import { highRiskPetGroomingSafetyArticle } from './highRiskPetGroomingSafetyArticle.js'
 
 const reviewer = {
   name: '專心動物醫院醫療團隊',
@@ -24,6 +26,8 @@ export const careArticles = [
   dogSyncopeSeizureArticle,
   dogMmvdMedicationSafetyArticle,
   dogDiureticsArticle,
+  frontlineHealthObserversArticle,
+  highRiskPetGroomingSafetyArticle,
   {
     slug: 'dog-mmvd-nonlinear-progression-chordal-rupture',
     path: '/articles/dog-mmvd-nonlinear-progression-chordal-rupture',
