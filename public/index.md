@@ -208,32 +208,32 @@ LEARNING, TOGETHER.
 
 [所有照護文章](https://cardiospecialvh.tw/articles)
 
-![醫學水彩示意：小型犬、二尖瓣與超音波扇形影像意象](https://cardiospecialvh.tw/imgs/care/2026-11-24/dog-mmvd-b1-b2-staging-treatment-evidence.webp)
+![學員在指導下參與犬隻健康觀察實作。](https://cardiospecialvh.tw/imgs/care/grooming-training/health-observation-practice.webp)
 
-心臟疾病2026.11.24
+治療與照護2026.12.18
 
-### B1 不是沒有心臟病：從影像門檻到用藥證據，理解二尖瓣疾病分期
+### 寵物美容師如何成為第一線健康觀察者？從健康紀錄到獸醫資訊交接的跨專業合作指南
 
-犬二尖瓣疾病（MMVD）如何區分 B1 與 B2？整理心臟超音波與胸腔 X 光的分期依據、EPIC 用藥證據，以及 B1 的追蹤重點。
+透過長期健康觀察、客觀紀錄與獸醫資訊交接，建立飼主、美容師與獸醫師的跨專業合作。
 
 閱讀文章
 
-https://cardiospecialvh.tw/articles/dog-mmvd-b1-b2-staging-treatment-evidence
+https://cardiospecialvh.tw/articles/frontline-health-observers
 
-- ![醫學水彩示意：狗狗、分開呈現的心臟與呼吸道，以及聽診器](https://cardiospecialvh.tw/imgs/care/2026-11-17/dog-cough-differential-diagnosis.webp)
+- ![課堂中說明儘速就醫的重要性。](https://cardiospecialvh.tw/imgs/care/grooming-training/urgent-care-lecture.webp)
 
-  常見警訊2026.11.17
+  治療與照護2026.12.18
 
-  ### 心臟病犬咳嗽的鑑別診斷與檢查
+  ### 哪些犬貓屬於美容高風險族群？心臟病、呼吸道疾病、癲癇、糖尿病與高齡共病的美容安全指南
 
-  https://cardiospecialvh.tw/articles/dog-cough-differential-diagnosis
-- ![醫學水彩示意：平靜的犬貓、聽診器、牙科鏡與心臟圖案](https://cardiospecialvh.tw/imgs/care/2026-11-17/cardiac-pets-preoperative-anesthesia-care.webp)
+  https://cardiospecialvh.tw/articles/high-risk-pet-grooming-safety
+- ![醫學水彩示意：小型犬、二尖瓣與超音波扇形影像意象](https://cardiospecialvh.tw/imgs/care/2026-11-24/dog-mmvd-b1-b2-staging-treatment-evidence.webp)
 
-  治療與照護2026.11.17
+  心臟疾病2026.11.24
 
-  ### 心臟病犬貓的術前評估與麻醉照護
+  ### B1 不是沒有心臟病：從影像門檻到用藥證據，理解二尖瓣疾病分期
 
-  https://cardiospecialvh.tw/articles/cardiac-pets-preoperative-anesthesia-care
+  https://cardiospecialvh.tw/articles/dog-mmvd-b1-b2-staging-treatment-evidence
 
 ### 把照護，延伸到家裡。
 

@@ -67,6 +67,8 @@ Last updated: 2026-11-03
 - [狗狗短暫失去意識：如何串起病史、心電圖與 Holter，分辨暈厥和癲癇？](https://cardiospecialvh.tw/articles/dog-loss-of-consciousness-syncope-seizure)：狗狗突然倒下是暈厥、癲癇，還是其他問題？整理事件經過、意識與恢復過程的觀察重點，說明心電圖與 Holter 如何協助獸醫師追查原因。
 - [心臟藥何時開始、何時調整？從 MMVD 分期到漏藥與重複給藥的安全管理](https://cardiospecialvh.tw/articles/dog-mmvd-medication-safety)：狗狗 MMVD 的用藥取決於疾病分期與個別狀態。本文說明 B1、B2 與心衰竭治療定位，以及藥名核對、漏藥與重複給藥時的就醫溝通重點。
 - [狗狗吃利尿劑會傷腎嗎？](https://cardiospecialvh.tw/articles/dog-diuretics-kidney-function)：狗狗心衰竭治療為什麼需要利尿劑，又該如何理解腎指數變化？從鬱血、腎臟灌流與心腎交互作用，認識用藥評估及腎功能監測的重要性。
+- [寵物美容師如何成為第一線健康觀察者？從健康紀錄到獸醫資訊交接的跨專業合作指南](https://cardiospecialvh.tw/articles/frontline-health-observers)：透過長期健康觀察、客觀紀錄與獸醫資訊交接，建立飼主、美容師與獸醫師的跨專業合作。
+- [哪些犬貓屬於美容高風險族群？心臟病、呼吸道疾病、癲癇、糖尿病與高齡共病的美容安全指南](https://cardiospecialvh.tw/articles/high-risk-pet-grooming-safety)：認識心臟病、呼吸道疾病、癲癇、糖尿病與高齡共病犬貓的美容風險、停止操作原則及緊急應變。
 - [為什麼 MMVD 不一定從 B1、B2 到 C 線性進展？從瓣膜退化、腱索斷裂到急性肺水腫](https://cardiospecialvh.tw/articles/dog-mmvd-nonlinear-progression-chordal-rupture)：MMVD 並非總是由 B1、B2 到 C 緩慢進展。認識瓣膜與腱索退化、急性腱索斷裂、嚴重二尖瓣逆流與肺水腫之間的關係。
 - [犬貓心臟檢查為什麼需要時間？不能只做心臟超音波嗎？](https://cardiospecialvh.tw/articles/media/complete-veterinary-cardiac-examination)：完整心臟評估不只看心臟超音波，還需整合問診、理學檢查、心電圖、影像與常見共病。
 - [一歲狗狗看起來健康，為什麼仍需要心電圖？](https://cardiospecialvh.tw/articles/media/young-dog-bradyarrhythmia-ecg-case)：從年輕柴犬圓圓的案例，理解無症狀心律不整、房室傳導阻滯與完整心臟檢查的重要性。
