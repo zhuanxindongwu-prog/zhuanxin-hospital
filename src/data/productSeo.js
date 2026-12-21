@@ -1,8 +1,8 @@
 export const productSeo = {
   '/ohtrust': {
-    name: '賴瓦特 LikeWater 寵物專用全效清潔防護液',
+    name: '賴瓦特 LikeWater 清潔護理液',
     description:
-      '賴瓦特 LikeWater 適用犬貓生活空間與日常用品，作為溫和清潔、抗菌防護與除臭淨味輔助。',
+      '賴瓦特 LikeWater 清潔護理液，適用於犬貓日常局部清潔與生活用品擦拭。提供 ISO 10993 生物相容性評估、SGS 抗菌及 FCV 抗病毒活性試驗資料。',
     image: '/imgs/optimized/laiwate.webp',
     category: '寵物環境清潔用品',
     brand: '賴瓦特 LikeWater',

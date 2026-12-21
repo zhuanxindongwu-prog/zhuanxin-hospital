@@ -10,43 +10,25 @@ const stylesheet = readFileSync(resolve(root, 'src/components/ohtrust.css'), 'ut
 const requiredSnippets = [
   'id="evidence-dossier"',
   'id="reports"',
+  'class="bio-reference-summary"',
+  'class="bio-reference"',
   'class="evidence-dossier-layout"',
   'class="evidence-summary"',
   'class="report-record"',
-  'class="report-result"',
+  'class="report-heading"',
+  'class="report-link"',
+  '七份原始報告',
   'class="evidence-boundary-grid"',
   '報告可以支持',
   '報告不能代表',
   '原始 PDF 報告為準'
 ]
 
-const requiredReportMetadata = [
-  '23S186CE-01-R01',
-  'TW025-23020L01',
-  '23S186T04-01-R01',
-  'TW025-23021L01',
-  '23S186T09-01-R01',
-  'PUG26900885',
-  '參考 USP-NF Official as of 1-May-2018 <51>',
-  'ISO 10993-5:2009',
-  'ISO 10993-23:2021',
-  'ISO 10993-11:2017',
-  'ISO 10993-10:2021',
-  'USP 45/NF40:2022 <151>',
-  'ISO/TR 21582:2021'
-]
-
-const requiredFindings = [
-  '零反應，未觀察到體外細胞毒性',
-  '未觀察到紅斑或水腫，反應評定為可忽略',
-  '未造成毒性反應或死亡',
-  '未產生皮膚致敏反應',
-  '熱原反應為陰性',
-  '大腸桿菌、克雷白氏肺炎菌、綠膿桿菌的減菌率均 >99.9%',
-  '金黃色葡萄球菌的減菌率為 98.0%'
-]
-
 const forbiddenSnippets = [
+  'class="report-details"',
+  'class="report-content"',
+  'class="report-meta-grid"',
+  'class="report-result"',
   'const basicTests = [',
   'const evidenceRows = [',
   '基本五項安全性測試',
@@ -55,6 +37,7 @@ const forbiddenSnippets = [
   '安定性測試',
   '全犬種適用',
   '全貓種適用',
+  '原始病毒試驗報告待核對',
   '安全性報告可支持一般接觸情境下的使用安全'
 ]
 
@@ -62,17 +45,16 @@ const requiredVisualContracts = [
   '--lw-sea: #dcece8',
   '--lw-teal: #237b80',
   '.evidence-dossier-layout',
-  'position: sticky',
-  '.report-meta-grid',
-  '.report-result',
+  '.bio-reference-summary',
+  '.report-record',
   '.report-link:focus-visible',
   '@media (max-width: 767px)',
-  'position: static',
   '@media (prefers-reduced-motion: reduce)'
 ]
 
 const reportFiles = [
   'public/reports/likewater-sgs-antibacterial.pdf',
+  'public/reports/likewater-sgs-fcv.pdf',
   'public/reports/relano-acute-systemic-toxicity.pdf',
   'public/reports/relano-skin-sensitisation.pdf',
   'public/reports/relano-pyrogen-study-rabbits.pdf',
@@ -82,6 +64,7 @@ const reportFiles = [
 
 const expectedReportRoutes = [
   '/reports/likewater-sgs-antibacterial.pdf',
+  '/reports/likewater-sgs-fcv.pdf',
   '/reports/relano-acute-systemic-toxicity.pdf',
   '/reports/relano-in-vitro-cytotoxicity.pdf',
   '/reports/relano-intracutaneous-irritation-rabbits.pdf',
@@ -90,8 +73,6 @@ const expectedReportRoutes = [
 ]
 
 const missingSnippets = requiredSnippets.filter((snippet) => !source.includes(snippet))
-const missingReportMetadata = requiredReportMetadata.filter((snippet) => !source.includes(snippet))
-const missingFindings = requiredFindings.filter((snippet) => !source.includes(snippet))
 const remainingSnippets = forbiddenSnippets.filter((snippet) => source.includes(snippet))
 const missingVisualContracts = requiredVisualContracts.filter((snippet) => !stylesheet.includes(snippet))
 const reportsArray = source.match(/const reports = \[(?<body>[\s\S]*?)\n\]/)?.groups.body ?? ''
@@ -115,24 +96,46 @@ const reportHashes = reportFiles
   .map((relativePath) => createHash('sha256').update(readFileSync(resolve(root, relativePath))).digest('hex'))
 const duplicateReportCount = reportHashes.length - new Set(reportHashes).size
 
+const sectionOrder = [
+  'id="product-overview"',
+  'id="story"',
+  'id="science"',
+  'id="evidence-dossier"',
+  'id="fcv"',
+  'id="sgs-results"',
+  'id="team-care-title"',
+  'id="daily-use"',
+  'id="family-title"',
+  'id="daily-care-video"',
+  'id="product-detail"'
+].map((marker) => source.indexOf(marker))
+const sectionsInOrder = sectionOrder.every((index, position) =>
+  index >= 0 && (position === 0 || index > sectionOrder[position - 1])
+)
+const dossierStart = source.indexOf('<details id="evidence-dossier"')
+const fcvStart = source.indexOf('<section id="fcv"')
+const reportsInDropdown = dossierStart >= 0 && fcvStart > dossierStart &&
+  source.slice(dossierStart, fcvStart).includes('v-for="report in reports"') &&
+  source.match(/v-for="report in reports"/g)?.length === 1
+
 if (
   missingSnippets.length > 0 ||
-  missingReportMetadata.length > 0 ||
-  missingFindings.length > 0 ||
   remainingSnippets.length > 0 ||
   missingVisualContracts.length > 0 ||
   !reportRoutesMatch ||
+  !sectionsInOrder ||
+  !reportsInDropdown ||
   invalidFiles.length > 0 ||
   duplicateReportCount > 0
 ) {
   console.error(
     [
       `OHTrust report cards missing: ${missingSnippets.join(', ') || 'none'}`,
-      `OHTrust report metadata missing: ${missingReportMetadata.join(', ') || 'none'}`,
-      `OHTrust report findings missing: ${missingFindings.join(', ') || 'none'}`,
       `OHTrust still exposes obsolete content: ${remainingSnippets.join(', ') || 'none'}`,
       `OHTrust visual contracts missing: ${missingVisualContracts.join(', ') || 'none'}`,
       `OHTrust report routes in reports array: ${reportRoutes.join(', ') || 'none'} (expected: ${expectedReportRoutes.join(', ')})`,
+      `OHTrust designer section sequence: ${sectionsInOrder ? 'correct' : 'incorrect'}`,
+      `OHTrust report dropdown: ${reportsInDropdown ? 'correct' : 'incorrect'}`,
       `OHTrust report files missing or invalid: ${invalidFiles.join(', ') || 'none'}`,
       `OHTrust duplicate report files: ${duplicateReportCount}`
     ].join('\n')
@@ -140,4 +143,4 @@ if (
   process.exit(1)
 }
 
-console.log('OHTrust six-report publication check passed.')
+console.log('OHTrust seven-report publication check passed.')
