@@ -10,7 +10,7 @@ import { seoContentPages } from '../src/data/seoContentPages.js'
 import { homepageArticleCards } from '../src/data/articleCatalog.js'
 import { articleDirectoryIntro, emergencyCare, quickCareAnswers, ownerCareGroups, professionalArticles } from '../src/data/articleDirectory.js'
 import { extractVueStaticContent } from './extract-vue-static-content.mjs'
-import { renderHomepage, homepageStyles } from './render-homepage.mjs'
+import { renderPublicPages, pageStyles } from './render-public-pages.mjs'
 import { searchArticles, getSearchArticle, getArticleOverviewItems, getArticleOutline, createReferenceSchema, createArticleDirectorySchema } from '../src/data/searchArticles.js'
 import { homepageSummary, homepageFaqs, homepageSearchUpdatedDate, createHomepageSchema } from '../src/data/homepageSearch.js'
 import { createClinicSchema, clinicDescription } from '../src/data/siteIdentity.js'
@@ -1145,7 +1145,7 @@ const renderHead = (route, assetTags) => {
           `<script type="application/ld+json" data-static-seo-schema>${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`
       )
       .join('\n    ')}
-    ${assetTags}${route.path === '/' ? homepageStyleTags : ''}`
+    ${assetTags}${staticPageStyleTags.get(route.path) || ''}`
 }
 
 const renderStaticContent = (items = []) => {
@@ -1191,7 +1191,7 @@ const renderStaticContent = (items = []) => {
   return output.join('\n        ')
 }
 
-const renderBody = (route) => route.path === '/' ? `<div id="app">${homepageHtml}</div>` : `
+const renderBody = (route) => staticPageHtml.has(route.path) ? `<div id="app">${staticPageHtml.get(route.path)}</div>` : `
     <div id="app">
       <main class="seo-static-page">
         <h1>${escapeHtml(route.body.h1)}</h1>
@@ -1252,11 +1252,15 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8')
 const assetTags = extractAssetTags(template)
 const manifest = JSON.parse(await fs.readFile(path.join(dist, '.vite/manifest.json'), 'utf8'))
-const homepageStyleTags = homepageStyles(manifest)
+const staticPageStyleTags = new Map([
+  ['/', 'src/pages/Home.vue'],
+  ['/ohtrust', 'src/components/OHTrust.vue']
+].map(([route, component]) => [route, pageStyles(manifest, component)
   .filter((href) => !assetTags.includes(`href="${href}"`))
   .map((href) => `\n    <link rel="stylesheet" crossorigin href="${escapeHtml(href)}" />`)
-  .join('')
-const homepageHtml = await renderHomepage(root)
+  .join('')]))
+const { homepageHtml, ohtrustHtml } = await renderPublicPages(root)
+const staticPageHtml = new Map([['/', homepageHtml], ['/ohtrust', ohtrustHtml]])
 
 for (const route of routes) {
   await writeRouteHtml(template, route, assetTags)

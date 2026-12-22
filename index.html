@@ -25,6 +25,33 @@
     <link rel="canonical" href="https://cardiospecialvh.tw/" />
   </head>
   <body>
+    <script>
+      (() => {
+        // A previous deployment's hashed files may disappear during startup.
+        // Retry once per minute, leaving the pre-rendered page available if loading still fails.
+        const retryInitialLoad = () => {
+          if (document.querySelector('#app[data-v-app]')) return
+          try {
+            const key = 'site-load-retry:' + location.pathname
+            const now = Date.now()
+            if (now - Number(sessionStorage.getItem(key)) < 60000) return
+            sessionStorage.setItem(key, String(now))
+          } catch {
+            return
+          }
+          location.reload()
+        }
+        window.addEventListener('vite:preloadError', retryInitialLoad)
+        window.addEventListener('error', (event) => {
+          const target = event.target
+          const moduleFailed = target instanceof HTMLScriptElement && target.type === 'module'
+          const linkFailed = target instanceof HTMLLinkElement && ['stylesheet', 'modulepreload'].includes(target.rel)
+          if ((moduleFailed || linkFailed) && (target.src || target.href).startsWith(location.origin + '/assets/')) {
+            retryInitialLoad()
+          }
+        }, true)
+      })()
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

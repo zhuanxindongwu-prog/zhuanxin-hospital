@@ -144,7 +144,7 @@ test('production homepage renders the approved design and its matching CSS befor
   assert.match(html, /<link[^>]*rel="preload"[^>]*href="\/imgs\/DRH.webp"/)
   const stylesheetPaths = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(match => match[1])
   const css = stylesheetPaths.map(file => read(`dist${file}`)).join('\n')
-  const scopes = [...new Set(html.match(/data-v-[a-z\d]+/g))]
+  const scopes = [...new Set(html.match(/\bdata-v-[a-f\d]{8}\b/g))]
   assert.ok(scopes.length > 0, 'Homepage styles must be isolated from other pages')
   for (const scope of scopes) assert.ok(css.includes(scope), `Missing initial CSS for ${scope}`)
   assert.match(html, /<meta name="robots" content="index, follow(?:, [^"]+)?"/)
@@ -294,6 +294,22 @@ test('product image loading keeps the first image eager and defers later images'
   assert.ok(products.includes("loading: 'lazy'"))
   assert.ok(card.includes(':loading="product.loading"'))
   assert.ok(card.includes(':fetchpriority="product.fetchpriority"'))
+})
+
+test('LikeWater initial HTML includes the styled product page and native media controls', () => {
+  const html = read(routeHtmlPath('/ohtrust'))
+  const main = readMain(html)
+  const stylesheet = html.match(/href="(\/assets\/OHTrust-[^"]+\.css)"/)?.[1]
+  assert.match(html, /class="ohtrust-page"/)
+  assert.ok(stylesheet, 'LikeWater style must load with the initial document')
+  const scope = html.match(/class="ohtrust-page"[^>]*\b(data-v-[\da-f]+)/)?.[1]
+  assert.ok(scope && read('dist' + stylesheet).includes(`[${scope}]`), 'Initial markup must use the compiled CSS scope')
+  assert.equal((main.match(/<img\b/g) || []).length, 21)
+  assert.equal((main.match(/<video\b[^>]*\bcontrols\b/g) || []).length, 2)
+  assert.equal((main.match(/class="report-link"/g) || []).length, 7)
+  assert.match(main, /<details\b[^>]*id="evidence-dossier"/)
+  assert.doesNotMatch(main, /class="video-play"/)
+  assert.match(html, /vite:preloadError/)
 })
 
 test('PetVoice product page exposes substantial initial HTML for Taiwan product intent', () => {

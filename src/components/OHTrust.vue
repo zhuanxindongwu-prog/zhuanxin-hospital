@@ -87,7 +87,7 @@
                 <source src="/videos/likewater-baobu-story.mp4" type="video/mp4" />
                 <a href="/videos/likewater-baobu-story.mp4">開啟寶晡的照護故事影片</a>
               </video>
-              <button v-if="!baobuVideoStarted" type="button" class="video-play" aria-label="播放寶晡的照護故事"
+              <button v-if="pageReady && !baobuVideoStarted" type="button" class="video-play" aria-label="播放寶晡的照護故事"
                 @click="startVideo(baobuVideo)">
                 <i class="bi bi-play-fill" aria-hidden="true"></i>
               </button>
@@ -319,7 +319,7 @@
                 <source src="/videos/likewater-daily-care.mp4" type="video/mp4" />
                 <a href="/videos/likewater-daily-care.mp4">開啟日常清潔示範影片</a>
               </video>
-              <button v-if="!dailyCareVideoStarted" type="button" class="video-play" aria-label="播放日常清潔示範"
+              <button v-if="pageReady && !dailyCareVideoStarted" type="button" class="video-play" aria-label="播放日常清潔示範"
                 @click="startVideo(dailyCareVideo)">
                 <i class="bi bi-play-fill" aria-hidden="true"></i>
               </button>
@@ -449,6 +449,7 @@ const faqs = productSeo['/ohtrust'].faqs
 
 const baobuVideo = ref(null)
 const dailyCareVideo = ref(null)
+const pageReady = ref(false)
 const baobuVideoStarted = ref(false)
 const dailyCareVideoStarted = ref(false)
 
@@ -565,6 +566,7 @@ function openReportDossierForHash() {
 }
 
 onMounted(() => {
+  pageReady.value = true
   openReportDossierForHash()
   window.addEventListener('hashchange', openReportDossierForHash)
   measureStoryOffset()
