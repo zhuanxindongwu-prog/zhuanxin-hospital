@@ -136,10 +136,8 @@
             <div class="evidence-dossier-layout">
               <div class="evidence-summary">
                 <h3 id="report-title">七份原始報告</h3>
-                <!-- <p>五份良諾 RELANO WOUND SPRAY 生物相容性評估，以及賴瓦特成品的兩份 SGS 抗菌與 FCV 抗病毒活性試驗報告。每份報告均註明受試樣品、方法與結果。</p> -->
               </div>
               <div class="report-records">
-                <p class="report-guide">開啟 PDF 查看完整原始報告。</p>
                 <article v-for="report in reports" :key="report.link" class="report-record">
                   <span class="report-sequence">{{ report.sequence }}</span>
                   <div class="report-heading">
@@ -221,8 +219,6 @@
             <div class="button-row">
               <a href="/reports/likewater-sgs-antibacterial.pdf" class="product-button" target="_blank"
                 rel="noopener noreferrer">查看 SGS 原始報告</a>
-              <a href="" class="product-button" target="_blank" rel="noopener noreferrer">查看官方安全實證資料</a>
-
             </div>
           </section>
         </div>
@@ -496,7 +492,7 @@ const storyScenes = [
   {
     id: 'environment',
     title: '15歲的大大，世界依然值得探索',
-    description: '即使有心衰竭、容易昏倒與舌頭發紫，大大依然對世界充滿好奇。從肺積水生病到開心手術成功，整整五個月沒有洗澡，靠賴瓦特維持清潔。\n媽媽曾請熟悉的美容師幫大大洗澡，美容師說：「就是因為太愛大大了，所以才不能幫大大洗澡。」\n從術前到術後，賴瓦特陪伴大大，照顧牠探索世界時所在的每個角落。',
+    description: '即使有心衰竭、容易昏倒與舌頭發紫，大大依然對世界充滿好奇。從肺積水生病到開心手術成功，整整五個月沒有洗澡，靠賴瓦特維持清潔。\n媽媽曾請熟悉的美容師幫大大洗澡，美容師說：「就是因為太愛大大了，所以才不能幫大大洗澡。」\n從術前到術後，賴瓦特陪伴大大，照顧他探索世界時所在的每個角落。',
     note: '心衰竭或術後照護請遵循主治獸醫師建議。',
     image: '/imgs/likewater/v19/dada.webp',
     width: 1200,
@@ -581,19 +577,7 @@ const reports = [
     name: '兔子熱原研究',
     englishName: 'Pyrogen Study in Rabbits',
     link: '/reports/relano-pyrogen-study-rabbits.pdf',
-  },
-  {
-    sequence: '06',
-    name: 'SGS 抗菌測試',
-    englishName: 'Antimicrobial Effectiveness Testing',
-    link: '/reports/likewater-sgs-antibacterial.pdf',
-  },
-  {
-    sequence: '07',
-    name: 'SGS 貓卡里希病毒（FCV）抗病毒活性試驗',
-    englishName: 'Feline Calicivirus (FCV) Antiviral Activity Testing',
-    link: '/reports/likewater-sgs-fcv.pdf',
-  },
+  }
 ]
 
 
