@@ -266,7 +266,9 @@
 .ohtrust-page .story-quote { margin-top: 18px; font-size: clamp(21px, 3vw, 34px); font-weight: 550; line-height: 1.65; white-space: pre-line; }
 .story-step-copy .note { margin-top: 16px; }
 .story-inline-photo img, .story-detail-photo img { width: 100%; height: auto; object-fit: contain; }
-.story-detail-photo { grid-column: 1; width: 100%; }
+.story-detail-photo { grid-column: 1; width: 100%; align-self: start; }
+.story-detail-photo + .story-detail-photo { grid-column: 2; }
+.ohtrust-page .story-detail-photo figcaption { background: var(--lw-paper); color: var(--lw-muted); font-size: 14px; }
 
 .science { background: white; }
 .bottle-photo { justify-self: center; width: 100%; }
@@ -490,7 +492,7 @@
   .product-gallery { grid-template-columns: 1fr; gap: 18px; }
   .lab-table :is(th, td) { padding: 10px 5px; font-size: clamp(12px, 3.3vw, 13px); }
   .lab-table thead th:last-child { width: 28%; }
-  .story-detail-photo { grid-column: auto; }
+  .story-detail-photo, .story-detail-photo + .story-detail-photo { grid-column: auto; }
 }
 
 @media (max-width: 599px) {

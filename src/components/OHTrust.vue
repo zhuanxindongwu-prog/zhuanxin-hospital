@@ -291,9 +291,10 @@
               <img :src="scene.image" :width="scene.width" :height="scene.height" :alt="scene.alt" loading="lazy"
                 decoding="async" />
             </figure>
-            <figure v-if="scene.detail" class="photo story-detail-photo" :data-photo-tone="scene.photoTone">
-              <img :src="scene.detail.image" :width="scene.detail.width" :height="scene.detail.height"
-                :alt="scene.detail.alt" loading="lazy" decoding="async" />
+            <figure v-for="detail in scene.details" :key="detail.image" class="photo story-detail-photo" :data-photo-tone="scene.photoTone">
+              <img :src="detail.image" :width="detail.width" :height="detail.height"
+                :alt="detail.alt" loading="lazy" decoding="async" />
+              <figcaption v-if="detail.caption">{{ detail.caption }}</figcaption>
             </figure>
           </article>
           <section class="family" aria-labelledby="family-title">
@@ -471,6 +472,27 @@ function onDailyCareVideoPlay() {
 
 const storyScenes = [
   {
+    id: 'puffy',
+    photoTone: 'warm',
+    title: 'Puffy，這次換我照顧你',
+    description: '其實，一直是 Puffy 在支持著我、照顧著我。\n我想把世界上最好的都給她，\n如同她一直為我做的那樣。',
+    image: '/imgs/likewater/v19/puffy-bottles.webp',
+    width: 1200,
+    height: 1800,
+    alt: 'Puffy 與賴瓦特',
+    details: [
+      {
+        image: '/imgs/likewater/v19/puffy-paw.webp', width: 1800, height: 1200,
+        alt: 'Puffy 與媽媽握手'
+      },
+      {
+        image: '/imgs/likewater/v19/puffy-high-five.webp', width: 1800, height: 1199,
+        alt: 'Puffy 與媽媽擊掌',
+        caption: '說好了，我們要一直幸福。賴瓦特陪伴每一天。'
+      }
+    ]
+  },
+  {
     id: 'tian',
     photoTone: 'warm',
     title: '田小朋友，給你完整的幸福',
@@ -479,10 +501,10 @@ const storyScenes = [
     width: 1200,
     height: 1800,
     alt: '家人抱著田小朋友，準備日常清潔用的毛巾',
-    detail: {
+    details: [{
       image: '/imgs/likewater/v19/tian-ear.webp', width: 1800, height: 1200,
       alt: '田小朋友在媽媽的懷抱裡接受耳廓外側清潔'
-    }
+    }]
   },
   {
     id: 'scene-pet-space',
@@ -513,10 +535,10 @@ const storyScenes = [
     width: 1200,
     height: 1800,
     alt: '大大在熟悉的透明外出籠裡休息',
-    detail: {
+    details: [{
       image: '/imgs/likewater/v19/carrier.webp', width: 1200, height: 1800,
       alt: '清潔大大的透明外出籠的攝影情境'
-    }
+    }]
   },
   {
     id: 'baobu-day',

@@ -805,6 +805,18 @@ const routes = [
         { tag: 'h2', id: 'team-care-title', text: '兩年的堅持，成就每一次的清潔和生活的日常' },
         { tag: 'p', text: '在專心全體醫護團隊的嚴格把關下，歷經兩年的研發，從原料、製程到安全性與減菌效能的評估，終於有了賴瓦特。希望每一次清潔，都能成為孩子安心享受的日常。' },
         { tag: 'h2', id: 'daily-use', text: '愛，在每一個平凡的日常' },
+        { tag: 'h3', id: 'puffy', text: 'Puffy，這次換我照顧你' },
+        { tag: 'p', text: '其實，一直是 Puffy 在支持著我、照顧著我。我想把世界上最好的都給她，如同她一直為我做的那樣。' },
+        { tag: 'media', media: {
+          type: 'image', src: '/imgs/likewater/v19/puffy-bottles.webp', width: 1200, height: 1800, alt: 'Puffy 與賴瓦特'
+        } },
+        { tag: 'media', media: {
+          type: 'image', src: '/imgs/likewater/v19/puffy-paw.webp', width: 1800, height: 1200, alt: 'Puffy 與媽媽握手'
+        } },
+        { tag: 'media', media: {
+          type: 'image', src: '/imgs/likewater/v19/puffy-high-five.webp', width: 1800, height: 1199,
+          alt: 'Puffy 與媽媽擊掌', caption: '說好了，我們要一直幸福。賴瓦特陪伴每一天。'
+        } },
         { tag: 'h3', id: 'tian', text: '田小朋友，給你完整的幸福' },
         { tag: 'p', text: '開心手術後半年，田小朋友又接受了白內障手術。從醫療到每一天的清潔，家人細心呵護，只希望她能健康、舒服地享受完整的生活。' },
         { tag: 'h3', id: 'scene-pet-space', text: '輕輕擦擦，快樂每一天' },
