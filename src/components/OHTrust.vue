@@ -66,9 +66,9 @@
           <div class="origin-narrative">
             <p class="story-number">15 <span>個月，</span></p>
             <h3>媽媽的溫柔堅持</h3>
-            <p>患有心臟病的寶晡，洗澡時容易因激動而昏倒。媽媽希望牠保持乾淨、減少異味與感染風險，以最好的生活品質和身體狀態，準備一年後赴日本接受二尖瓣修復開心手術。</p>
+            <p>患有心臟病的寶晡，洗澡時容易因激動而昏倒。媽媽希望他保持乾淨、減少異味與感染風險，以最好的生活品質和身體狀態，準備一年後赴日本接受二尖瓣修復開心手術。</p>
             <p>這個需求，由專心獸醫師團隊與臺北醫學大學衍生新創公司承接，共同研發賴瓦特，讓需要特別照護的孩子，可以透過輕柔擦拭維持日常清潔，減少洗澡帶來的壓力。</p>
-            <p>從等待心臟手術到術後恢復，寶晡整整一年又三個月沒有洗過澡。媽媽希望牠能在熟悉的家裡，乾乾淨淨、舒舒服服地生活。這個心願，成為賴瓦特的起點。</p>
+            <p>從等待心臟手術到術後恢復，寶晡整整一年又三個月沒有洗過澡。媽媽希望他能在熟悉的家裡，乾乾淨淨、舒舒服服地生活。這個心願，成為賴瓦特的起點。</p>
           </div>
           <figure class="photo origin-photo" data-photo-tone="warm"><img src="/imgs/likewater/v19/baobu-play.webp"
               width="1800" height="1200" loading="lazy" decoding="async" alt="媽媽陪寶晡與 Bui 兒在沙發上玩玩具" /></figure>
@@ -77,7 +77,7 @@
           <div class="story-video-intro">
             <h3 id="baobu-video-title">寶晡的照護故事</h3>
             <p class="story-quote">猜猜寶晡多久沒洗澡？</p>
-            <p class="story-quote">和東京青山頂級寵物美容師一起猜猜看</p>
+            <p class="story-quote">和東京南青山頂級寵物美容師一起猜猜看</p>
           </div>
           <figure id="baobu-story-video" class="lw-video story-video">
             <div class="video-frame">
@@ -119,7 +119,6 @@
               <p>評估材料與皮膚接觸時可能造成的不良反應，對高齡、敏感及需要頻繁清潔的孩子尤其重要。</p>
             </li>
           </ul>
-          <p class="note proof-scope">上列為清潔照護需考量的評估方向。本頁公開的良諾試驗涵蓋體外細胞毒性、皮內刺激、急性全身毒性、皮膚致敏及熱原研究。經口毒性及黏膜刺激性個別試驗報告仍待提供。</p>
           <h3>看得見的清潔，看不見的安全堅持。</h3>
           <p>從人用醫療敷料的研發基礎，到毛孩日常清潔的需求，每一份科學報告，都承載著我們對生命的尊重。</p>
           <p class="note evidence-context">良諾與賴瓦特的產品用途不同：良諾為人用醫療敷料，賴瓦特為犬貓日常清潔護理液，不具良諾的醫療器材用途。生物相容性報告受試品為良諾 RELANO WOUND
@@ -130,14 +129,14 @@
               <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
               <span class="bio-reference-copy">
                 <strong>ISO 10993 生物相容性資料</strong>
-                <small>良諾原始安全評估資料</small>
+                <small>查看良諾原始安全評估資料</small>
               </span>
               <i class="bi bi-chevron-down bio-disclosure-icon" aria-hidden="true"></i>
             </summary>
             <div class="evidence-dossier-layout">
               <div class="evidence-summary">
                 <h3 id="report-title">七份原始報告</h3>
-                <p>五份良諾 RELANO WOUND SPRAY 生物相容性評估，以及賴瓦特成品的兩份 SGS 抗菌與 FCV 抗病毒活性試驗報告。每份報告均註明受試樣品、方法與結果。</p>
+                <!-- <p>五份良諾 RELANO WOUND SPRAY 生物相容性評估，以及賴瓦特成品的兩份 SGS 抗菌與 FCV 抗病毒活性試驗報告。每份報告均註明受試樣品、方法與結果。</p> -->
               </div>
               <div class="report-records">
                 <p class="report-guide">開啟 PDF 查看完整原始報告。</p>
@@ -157,7 +156,7 @@
           <section id="fcv" class="fcv-poster" aria-labelledby="fcv-title">
             <div class="fcv-head">
               <p class="section-kicker">FCV / FELINE CALICIVIRUS</p>
-              <h3 id="fcv-title">連難以對付的<br />貓杯狀病毒</h3>
+              <h3 id="fcv-title">連難以對付的<br />貓卡里希病毒</h3>
               <p>賴瓦特的病毒降低率試驗資料</p>
             </div>
             <figure class="photo fcv-photo">
@@ -166,43 +165,18 @@
             </figure>
             <div class="fcv-result">
               <strong class="fcv-value">&gt;99.99%</strong>
-              <p>貓杯狀病毒降低率｜30 分鐘內</p>
+              <p>貓卡里希病毒降低率｜30 分鐘內</p>
             </div>
             <div class="fcv-body">
               <h4>為什麼一般酒精難以有效去活化？</h4>
-              <p>貓杯狀病毒是貓咪常見的傳染性病原之一，可能引起口腔潰瘍、打噴嚏及上呼吸道感染。它屬於無套膜病毒，對環境及一般酒精消毒的耐受性較高，因此更難去活化。</p>
+              <p>貓卡里希病毒是貓咪常見的傳染性病原之一，可能引起口腔潰瘍、打噴嚏及上呼吸道感染。它屬於無套膜病毒，對環境及一般酒精消毒的耐受性較高，因此更難去活化。</p>
               <h4>犬貓家庭，都值得多一份安心</h4>
               <p>從日常清潔、外出籠到生活用品與居家環境，犬貓家庭都需要重視病原管理。有效清潔與生物安全性，是賴瓦特研發時同樣重視的兩件事。</p>
+              <p class="note">數值依既有試驗資料，原始病毒報告尚待核對。實驗室結果不代表臨床感染預防或治療效果，亦不代表對所有無套膜病毒有效。</p>
               <div class="fcv-report">
-                <h4>SGS FCV 抗病毒活性試驗</h4>
-                <p>報告 PUG26900950 ｜ 2026 年 11 月 5 日</p>
-                <details class="fcv-test-details">
-                  <summary>查看完整試驗資訊 <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-                  <p>病毒濃度（TCID₅₀/mL）</p>
-                  <dl class="fcv-concentrations">
-                    <div>
-                      <dt>未處理</dt>
-                      <dd>1.33 × 10<sup>11</sup></dd>
-                    </div>
-                    <div>
-                      <dt>處理後</dt>
-                      <dd>&lt;1.00 × 10<sup>2</sup></dd>
-                    </div>
-                  </dl>
-                  <p class="note">受試樣品為賴瓦特清潔護理液（批號 LW260801），於 25°C 反應滿 30 分鐘後終止反應並測定病毒濃度。定量極限為 1.00 × 10² TCID₅₀/mL。
-                  </p>
-                </details>
-                <p class="note">試驗以 FCV 作為諾羅病毒替代病毒，結果限於本次送測樣品及 FCV 實驗室試驗條件。實驗室結果不代表臨床感染預防或治療效果，亦不代表對所有無套膜病毒有效。</p>
+
                 <a href="/reports/likewater-sgs-fcv.pdf" target="_blank" rel="noopener noreferrer"
                   class="fcv-report-link">查閱 SGS FCV 原始報告 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              </div>
-              <div class="fcv-source-links">
-                <a href="https://www.abcdcatsvets.org/guideline-for-feline-calicivirus-infection/" target="_blank"
-                  rel="noopener noreferrer" class="text-link">貓杯狀病毒照護指引（ABCD） <i class="bi bi-arrow-up-right"
-                    aria-hidden="true"></i></a>
-                <a href="https://www.abcdcatsvets.org/guideline-for-disinfectant-choice-in-feline-veterinary-hospitals-shelters-and-cat-households/"
-                  target="_blank" rel="noopener noreferrer" class="text-link">貓家庭消毒指引（ABCD） <i
-                    class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </section>
@@ -243,11 +217,12 @@
                 </tbody>
               </table>
             </div>
-            <p class="note">SGS PUG26900885，2026/10/14。實驗室結果不等於臨床感染預防或治療效果。送測樣品為賴瓦特清潔護理液（批號 LW260801），數據於作用滿 30
-              分鐘時量測，結果限於送測樣品與試驗條件。</p>
+            <p class="note">SGS PUG26900885，2026/10/14。實驗室結果不等於臨床感染預防或治療效果。</p>
             <div class="button-row">
               <a href="/reports/likewater-sgs-antibacterial.pdf" class="product-button" target="_blank"
                 rel="noopener noreferrer">查看 SGS 原始報告</a>
+              <a href="" class="product-button" target="_blank" rel="noopener noreferrer">查看官方安全實證資料</a>
+
             </div>
           </section>
         </div>
@@ -275,8 +250,6 @@
               <p class="section-kicker">04 / LIFE WITH LIKE WATER</p>
               <h2 id="story-scenes-title">愛，在每一個平凡的日常</h2>
             </div>
-            <a href="#daily-care-video" class="text-link">觀看日常清潔示範 <i class="bi bi-play-circle"
-                aria-hidden="true"></i></a>
           </div>
           <article v-for="scene in storyScenes" :id="scene.id" :key="scene.id" class="story-step">
             <span v-if="scene.id === 'environment'" id="scene-carrier" class="legacy-anchor" aria-hidden="true"></span>
@@ -289,9 +262,10 @@
               <img :src="scene.image" :width="scene.width" :height="scene.height" :alt="scene.alt" loading="lazy"
                 decoding="async" />
             </figure>
-            <figure v-for="detail in scene.details" :key="detail.image" class="photo story-detail-photo" :data-photo-tone="scene.photoTone">
-              <img :src="detail.image" :width="detail.width" :height="detail.height"
-                :alt="detail.alt" loading="lazy" decoding="async" />
+            <figure v-for="detail in scene.details" :key="detail.image" class="photo story-detail-photo"
+              :data-photo-tone="scene.photoTone">
+              <img :src="detail.image" :width="detail.width" :height="detail.height" :alt="detail.alt" loading="lazy"
+                decoding="async" />
               <figcaption v-if="detail.caption">{{ detail.caption }}</figcaption>
             </figure>
           </article>
@@ -310,7 +284,6 @@
                 <h3 id="daily-video-title">日常清潔示範</h3>
                 <p>毛巾輕柔擦拭、毛髮梳理，讓日常照護更從容。</p>
               </div>
-              <span class="video-duration">0:40</span>
             </figcaption>
             <div class="video-frame">
               <video ref="dailyCareVideo" class="video-player" aria-labelledby="daily-video-title" width="1280"
@@ -325,7 +298,7 @@
               </button>
             </div>
           </figure>
-          <span id="scene-surfaces" class="legacy-anchor" aria-hidden="true"></span>
+          <!-- <span id="scene-surfaces" class="legacy-anchor" aria-hidden="true"></span>
           <div id="use-and-limits" class="care-note">
             <h3>使用與注意事項</h3>
             <p>請依產品標示使用，避免直接朝眼、口、鼻噴灑。術後、患有皮膚病或心肺疾病的毛孩，請先向獸醫師確認適合的照護方式。</p>
@@ -347,7 +320,7 @@
               </div>
               <p class="note">頁面摘要如與原始資料不同，以原始 PDF 報告為準。</p>
             </details>
-          </div>
+          </div> -->
         </div>
       </section>
 
@@ -366,9 +339,6 @@
               <div class="button-row">
                 <RouterLink to="/#contact" class="product-button">產品與購買洽詢 <i class="bi bi-arrow-up-right"
                     aria-hidden="true"></i></RouterLink>
-                <a href="#daily-care-video" class="text-link">觀看清潔示範 <i class="bi bi-play-circle"
-                    aria-hidden="true"></i></a>
-                <a href="#use-and-limits" class="text-link">使用說明</a>
               </div>
             </div>
           </div>
@@ -384,7 +354,7 @@
               decoding="async" alt="賴瓦特噴頭細節與使用情境" /></figure>
         </div>
       </section>
-
+      <!--
       <section id="product-faq" class="lw-wrap faq-section" aria-labelledby="faq-title">
         <h2 id="faq-title">你可能想知道</h2>
         <div class="faq-list">
@@ -394,6 +364,7 @@
           </details>
         </div>
       </section>
+    -->
     </main>
 
     <footer class="lw-footer">
@@ -403,9 +374,6 @@
       <p class="footer-copy">我們以「上善若水」為品牌命名的初心，期盼每一次清潔，都能如水般純淨、溫柔，讓愛與呵護自然融入每一天的生活。</p>
       <p class="footer-title">專心用心，守護每一顆心。</p>
       <div class="button-row">
-        <RouterLink to="/#contact" class="product-button">詢問產品使用 <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-        </RouterLink>
-        <RouterLink to="/products" class="text-link">查看所有照護產品</RouterLink>
         <RouterLink to="/" class="text-link">專心動物醫院</RouterLink>
       </div>
     </footer>
@@ -622,11 +590,12 @@ const reports = [
   },
   {
     sequence: '07',
-    name: 'SGS 貓杯狀病毒（FCV）抗病毒活性試驗',
+    name: 'SGS 貓卡里希病毒（FCV）抗病毒活性試驗',
     englishName: 'Feline Calicivirus (FCV) Antiviral Activity Testing',
     link: '/reports/likewater-sgs-fcv.pdf',
   },
 ]
+
 
 const supportedClaims = [
   '五份生物相容性報告的受試品為良諾 RELANO WOUND SPRAY。賴瓦特 SGS 成品抗菌測試記錄樣品對四種試驗菌株作用 30 分鐘內達到的減菌率，數據於試驗終點量測。',
