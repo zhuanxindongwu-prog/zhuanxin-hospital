@@ -66,7 +66,7 @@
           <div class="origin-narrative">
             <p class="story-number">15 <span>個月，</span></p>
             <h3>媽媽的溫柔堅持</h3>
-            <p>患有心臟病的寶晡，洗澡時容易因激動而昏倒。媽媽希望他保持乾淨、減少異味與感染風險，以最好的生活品質和身體狀態，準備一年後赴日本接受二尖瓣修復開心手術。</p>
+            <p>患有心臟病的寶晡，洗澡時容易因激動而昏倒。媽媽希望牠保持乾淨、減少異味與感染風險，以最好的生活品質和身體狀態，準備一年後赴日本接受二尖瓣修復開心手術。</p>
             <p>這個需求，由專心獸醫師團隊與臺北醫學大學衍生新創公司承接，共同研發賴瓦特，讓需要特別照護的孩子，可以透過輕柔擦拭維持日常清潔，減少洗澡帶來的壓力。</p>
             <p>從等待心臟手術到術後恢復，寶晡整整一年又三個月沒有洗過澡。媽媽希望牠能在熟悉的家裡，乾乾淨淨、舒舒服服地生活。這個心願，成為賴瓦特的起點。</p>
           </div>
@@ -76,10 +76,8 @@
         <div class="story-video-row split">
           <div class="story-video-intro">
             <h3 id="baobu-video-title">寶晡的照護故事</h3>
-            <p class="story-quote">猜猜寶晡多久沒洗澡？和東京青山頂級寵物美容師一起猜猜看</p>
+            <p class="story-quote">猜猜寶晡多久沒洗澡？</p>
             <p class="story-quote">和東京青山頂級寵物美容師一起猜猜看</p>
-
-            <p class="video-duration"></p>
           </div>
           <figure id="baobu-story-video" class="lw-video story-video">
             <div class="video-frame">
