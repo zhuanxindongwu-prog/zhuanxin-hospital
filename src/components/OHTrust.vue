@@ -22,7 +22,7 @@
               <h1 id="product-title">賴瓦特清潔護理液</h1>
               <p class="hero-philosophy">上善若水，如水純淨安全。</p>
 
-              <p class="hero-slogan">給需要清潔的孩子，<br />最安全溫柔的呵護</p>
+              <p class="hero-slogan">給需要清潔的孩子，<br />最安全溫柔的呵護。</p>
             </div>
             <figure class="poster-photo photo" data-photo-tone="hero">
               <img src="/imgs/likewater/v19/hero.webp"
@@ -76,8 +76,7 @@
         <div class="story-video-row split">
           <div class="story-video-intro">
             <h3 id="baobu-video-title">寶晡的照護故事</h3>
-            <p class="story-quote">猜猜寶晡多久沒洗澡？</p>
-            <p class="story-quote">和東京南青山頂級寵物美容師一起猜猜看</p>
+            <p class="story-quote">猜猜寶晡多久沒洗澡？<br />和東京南青山頂級寵物美容師一起猜猜看</p>
           </div>
           <figure id="baobu-story-video" class="lw-video story-video">
             <div class="video-frame">
@@ -328,7 +327,7 @@
               decoding="async" alt="賴瓦特噴頭細節與使用情境" /></figure>
         </div>
       </section>
-      <!--
+      <!--  
       <section id="product-faq" class="lw-wrap faq-section" aria-labelledby="faq-title">
         <h2 id="faq-title">你可能想知道</h2>
         <div class="faq-list">
@@ -338,14 +337,14 @@
           </details>
         </div>
       </section>
-    -->
+      -->
     </main>
 
     <footer class="lw-footer">
       <p class="section-kicker">LIKE WATER × CARDIOSPECIAL</p>
       <h2 class="footer-philosophy">上善若水｜LIKE WATER</h2>
       <p class="footer-verse">水，滋養萬物，溫柔而不爭。</p>
-      <p class="footer-copy">我們以「上善若水」為品牌命名的初心，期盼每一次清潔，都能如水般純淨、溫柔，讓愛與呵護自然融入每一天的生活。</p>
+      <p class="footer-copy">我們以「上善若水」為品牌命名的初心，期盼每一次清潔，<br />都能如水般純淨、溫柔，讓愛與呵護自然融入每一天的生活。</p>
       <p class="footer-title">專心用心，守護每一顆心。</p>
       <div class="button-row">
         <RouterLink to="/" class="text-link">專心動物醫院</RouterLink>
