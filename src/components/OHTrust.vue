@@ -344,7 +344,7 @@
       <p class="section-kicker">LIKE WATER × CARDIOSPECIAL</p>
       <h2 class="footer-philosophy">上善若水｜LIKE WATER</h2>
       <p class="footer-verse">水，滋養萬物，溫柔而不爭。</p>
-      <p class="footer-copy">我們以「上善若水」為品牌命名的初心，期盼每一次清潔，<br />都能如水般純淨、溫柔，讓愛與呵護自然融入每一天的生活。</p>
+      <p class="footer-copy">我們以「上善若水」為品牌命名的初心，期盼每一次清潔，都能如水般純淨、溫柔，讓愛與呵護自然融入每一天的生活。</p>
       <p class="footer-title">專心用心，守護每一顆心。</p>
       <div class="button-row">
         <RouterLink to="/" class="text-link">專心動物醫院</RouterLink>
