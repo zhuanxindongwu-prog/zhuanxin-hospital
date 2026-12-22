@@ -135,7 +135,8 @@
             </summary>
             <div class="evidence-dossier-layout">
               <div class="evidence-summary">
-                <h3 id="report-title">七份原始報告</h3>
+                <h3 id="report-title">五份原始報告</h3>
+                <p></p>
               </div>
               <div class="report-records">
                 <article v-for="report in reports" :key="report.link" class="report-record">
@@ -294,29 +295,6 @@
               </button>
             </div>
           </figure>
-          <!-- <span id="scene-surfaces" class="legacy-anchor" aria-hidden="true"></span>
-          <div id="use-and-limits" class="care-note">
-            <h3>使用與注意事項</h3>
-            <p>請依產品標示使用，避免直接朝眼、口、鼻噴灑。術後、患有皮膚病或心肺疾病的毛孩，請先向獸醫師確認適合的照護方式。</p>
-            <details class="boundary-details">
-              <summary>檢測結果的適用範圍 <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <div class="evidence-boundary-grid">
-                <div>
-                  <h4>報告可以支持</h4>
-                  <ul>
-                    <li v-for="claim in supportedClaims" :key="claim">{{ claim }}</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>報告不能代表</h4>
-                  <ul>
-                    <li v-for="claim in unsupportedClaims" :key="claim">{{ claim }}</li>
-                  </ul>
-                </div>
-              </div>
-              <p class="note">頁面摘要如與原始資料不同，以原始 PDF 報告為準。</p>
-            </details>
-          </div> -->
         </div>
       </section>
 
@@ -580,19 +558,6 @@ const reports = [
   }
 ]
 
-
-const supportedClaims = [
-  '五份生物相容性報告的受試品為良諾 RELANO WOUND SPRAY。賴瓦特 SGS 成品抗菌測試記錄樣品對四種試驗菌株作用 30 分鐘內達到的減菌率，數據於試驗終點量測。',
-  '賴瓦特 SGS FCV 抗病毒活性試驗記錄樣品在 25°C、作用 30 分鐘內達到的病毒下降率，數據於試驗終點量測。',
-  '七份報告的結果均限於各自報告所載的樣品與試驗條件。',
-  '原始 PDF 可用於查核試驗方法、模型、觀察時間與報告結論。',
-]
-
-const unsupportedClaims = [
-  '不代表疾病治療效果或可取代獸醫診療。',
-  '不代表醫療級消毒、所有接觸部位或所有暴露途徑皆適用。',
-  '不代表每一隻動物在任何情境下皆為零風險。',
-]
 </script>
 
 <style scoped src="./ohtrust.css"></style>
