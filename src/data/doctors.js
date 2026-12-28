@@ -39,7 +39,7 @@ export const doctors = [
     id: 'lin-zheng',
     name: '林正 副院長',
     role: 'Veterinary Internal Medicine',
-    title: '獸醫內科醫師',
+    title: '心臟專科',
     image: '/imgs/DRL.webp',
     pets: ['/imgs/optimized/lico.webp'],
     award: '',
@@ -166,17 +166,15 @@ export const doctors = [
   {
   id: 'chen-pin-qi',
   name: '陳品齊 獸醫師',
-
   role: 'Resident Veterinarian',
   title: '住院獸醫師',
-
   image: '/imgs/chenpingqi.jpg',
   pets: ['/imgs/optimized/moso.webp'],
 
   intro:
     '專注於犬貓心血管疾病診療與住院照護，致力於提供細緻且穩定的臨床醫療品質，並持續精進小動物內科與心臟醫學相關知識。',
 
-  aboutTitle: '關於陳品齊獸醫師',
+  aboutTitle: '關於陳獸醫師',
 
   about: [
     '目前於專心動物醫院接受住院獸醫師訓練。',
@@ -184,7 +182,6 @@ export const doctors = [
     '對心臟超音波與臨床影像評估具有高度興趣。',
     '重視與飼主之間的溝通，希望提供清楚且溫暖的醫療照護。'
   ],
-
   specialties: [
     '犬貓內科',
     '住院與重症照護',
