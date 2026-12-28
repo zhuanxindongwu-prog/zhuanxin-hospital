@@ -118,92 +118,182 @@
 .ohtrust-page .text-link { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 5px; }
 .ohtrust-page .text-link:hover { color: var(--lw-teal); }
 
-.hero { background: var(--lw-cream); }
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  width: min(100%, 640px);
+.hero {
+  background: var(--lw-cream);
+  padding: 20px 16px 16px;
+}
+.lw-poster {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, clamp(360px, (100svh - 114px) / 1.8, 600px));
   margin-inline: auto;
-  padding: 24px 16px 42px;
-  touch-action: pan-y pinch-zoom;
+  overflow: hidden;
+  border-radius: 4% / 2.22%;
+  text-align: left;
 }
-.poster-main, .poster-product {
-  grid-area: 1 / 1 / 4 / 2;
-  display: grid;
-  grid-template-rows: subgrid;
-  min-width: 0;
-  text-align: center;
-  transition: opacity .45s ease;
+.poster-photo {
+  position: relative;
+  height: 136cqw;
+  background: linear-gradient(120deg, #f9f5dc 15%, #d6d6ca 65%);
 }
-.poster-product, .show-product .poster-main { opacity: 0; }
-.show-product .poster-product { opacity: 1; }
-.poster-main { background: #f9f5dc; }
-.poster-head { display: grid; align-content: center; padding: 24px 8px 20px; }
-.ohtrust-page .poster-eyebrow { font-size: 11px; letter-spacing: .19em; color: #62816a; }
-.ohtrust-page .poster-head h1 { font-size: clamp(19px, 3vw, 32px); line-height: 1.85; font-weight: 700; letter-spacing: .08em; margin-top: 8px; }
-.ohtrust-page .hero-philosophy { margin-top: clamp(12px, 1.8vw, 22px); color: #4b6b48; font-size: clamp(16px, 3vw, 24px); font-weight: 700; line-height: 1.6; letter-spacing: .08em; }
-.ohtrust-page .hero-slogan { margin-top: 12px; font-size: clamp(25px, 3vw, 32px); line-height: 1.45; font-weight: 800; letter-spacing: .025em; }
-.ohtrust-page .hero-philosophy + .hero-slogan { margin-top: clamp(16px, 2vw, 24px); }
-.poster-photo { position: relative; width: 100%; aspect-ratio: 4 / 5; container-type: inline-size; }
 .poster-photo img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 35%;
+  top: 5.5cqw;
+  mask-image: linear-gradient(transparent, black 10%);
 }
-.poster-product .poster-photo img { object-position: 54% center; }
-.slide-control {
-  grid-area: 2 / 1;
-  align-self: center;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: white;
-  background: rgb(38 62 53 / 72%);
-  font-size: 18px;
-}
-.slide-control:hover { background: var(--lw-ink); }
-.slide-control:focus-visible { outline: 3px solid var(--lw-yellow); outline-offset: 2px; }
-.slide-control.previous { justify-self: start; margin-left: 12px; }
-.slide-control.next { justify-self: end; margin-right: 12px; }
-.ohtrust-page .poster-overlay {
+.poster-photo::after {
+  content: "";
   position: absolute;
-  inset: auto 0 0;
-  text-align: left;
-  padding: 36px 6% 18px;
-  background: linear-gradient(transparent, rgba(30, 47, 34, .82));
-  color: white;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 36% at 8% 12%, #f9f5dc, #f9f5dc99 48%, transparent 77%);
 }
-.poster-overlay strong { display: block; font-size: clamp(34px, 8vw, 70px); font-weight: 700; font-style: italic; line-height: 1.1; color: #fff1a0; }
-.poster-overlay span { display: block; font-size: clamp(15px, 3vw, 23px); line-height: 1.5; margin-top: 7px; }
-.ohtrust-page .poster-foot { display: grid; place-items: center; background: #f5e58b; padding: 15px 8px; font-size: clamp(14px, 2.4vw, 20px); font-weight: 650; }
-.poster-product { background: #e6eddb; }
-.ohtrust-page .poster-ribbon {
+.poster-head {
+  position: absolute;
+  top: 7cqw;
+  left: 5.5%;
+}
+.poster-eyebrow {
+  color: var(--lw-green);
+  font-size: 2.28cqw;
+  letter-spacing: .1em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.poster-head h1 {
+  padding-top: .8cqw;
+  color: #4b6b48;
+  font-size: 3.7cqw;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.poster-slogan {
+  padding-top: 1.3cqw;
+  font-size: 5.15cqw;
+  font-weight: 650;
+  line-height: 1.33;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.poster-brand {
+  position: absolute;
+  top: 6.25cqw;
+  right: 5.5%;
+  white-space: nowrap;
+}
+.poster-brand strong {
+  display: block;
+  font-size: 9cqw;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  color: #fff1a0;
+  text-shadow: 0 .36cqw 2cqw rgb(40 52 24 / 37%);
+}
+.poster-caption {
+  position: relative;
+  margin-top: -32cqw;
+  height: 32cqw;
+  display: grid;
+  place-content: end center;
+  padding: 0 2% 3cqw 25%;
+  color: white;
+  text-shadow: 0 .18cqw .52cqw rgb(35 25 6 / 88%), 0 0 1.3cqw rgb(35 25 6 / 68%);
+  text-align: center;
+  line-height: 1.5;
+  font-size: 3.45cqw;
+  white-space: nowrap;
+}
+.poster-caption strong { font-size: 4.05cqw; color: #fff1a0; }
+.ohtrust-page .poster-caption p { margin: .7cqw 0 0; letter-spacing: .04em; }
+.poster-caption span { margin-left: 1em; }
+.poster-footer {
+  position: relative;
+  height: 34cqw;
   display: grid;
   align-content: center;
-  padding: 12px;
-  font-size: clamp(21px, 5vw, 30px);
+  padding: 0 2.5% 0 23.5%;
+  gap: 2.6cqw;
+  text-align: center;
+  background: #f5e58b;
+}
+.poster-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  font-size: 3.9cqw;
   font-weight: 750;
-  line-height: 1.4;
-  letter-spacing: .05em;
+  line-height: 1.35;
+  letter-spacing: .025em;
+  white-space: nowrap;
 }
 .poster-ribbon span { font-size: .72em; color: #4b6b48; }
-.ohtrust-page .poster-cert { position: absolute; top: 4%; right: 5%; padding: clamp(6px, 1.5cqw, 12px) clamp(8px, 2.4cqw, 17px); text-align: center; color: #315e4c; background: rgba(255, 253, 235, .94); }
-.poster-cert strong, .poster-cert span { display: block; }
-.poster-cert strong { font-size: clamp(18px, 6.5cqw, 42px); font-weight: 700; line-height: 1.25; white-space: nowrap; }
-.poster-cert span { margin-top: .8cqw; font-size: clamp(10px, 2.3cqw, 15px); line-height: 1.4; }
-.poster-product-footer { display: grid; grid-template-rows: 1fr auto; }
-.poster-trust { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 20px; padding: 15px 10px; font-size: 14px; }
-.ohtrust-page .poster-link { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 51px; padding: 13px 12px; background: var(--lw-green); color: white; font-size: 15px; font-weight: 700; text-decoration: none; }
-.ohtrust-page .poster-link:hover { background: #254b3e; }
+.poster-benefits {
+  margin: 0;
+  display: grid;
+  grid-template-columns: .84fr 1.09fr 1.07fr;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 3.2cqw;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.poster-benefits li + li { border-left: 1px dashed #4b6b4870; }
+.poster-benefits svg {
+  display: block;
+  color: var(--lw-green);
+  box-sizing: border-box;
+  width: 10.2cqw;
+  height: 10.2cqw;
+  margin: 0 auto 1.7cqw;
+  padding: 1.55cqw;
+  border: .36cqw solid currentColor;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+.poster-benefits span { display: block; font-weight: 650; }
+.poster-bottle {
+  position: absolute;
+  bottom: 0;
+  left: -51.9%;
+  width: 116%;
+  filter: drop-shadow(.7cqw 1.2cqw 1.3cqw rgb(0 33 31 / 25%));
+  pointer-events: none;
+}
+.poster-bottle img {
+  clip-path: url(#likewater-bottle);
+  filter: brightness(1.12) saturate(1.12);
+}
+.ohtrust-page .poster-link {
+  display: flex;
+  justify-content: center;
+  height: 10cqw;
+  font-size: clamp(13px, 3.5cqw, 19px);
+  background: var(--lw-green);
+  color: white;
+  text-decoration: none;
+}
+.ohtrust-page .poster-link:focus-visible { outline: 2px solid var(--lw-yellow); outline-offset: -5px; }
+.ohtrust-page .poster-link:hover { background: #254b3e; color: white; }
+
+@media (max-width: 599px) and (orientation: portrait) {
+  .hero { padding-top: 12px; }
+  .lw-poster { width: min(100%, max(288px, (100svh - 222px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
+}
+
+/* Keep the three benefits in view on short phones, with the report link immediately below. */
+@media (max-width: 599px) and (max-height: 760px) and (orientation: portrait) {
+  .lw-poster { width: min(100%, max(288px, (100svh - 169px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
+}
 
 .origin .story-number {
   margin-bottom: 10px;
@@ -516,9 +606,6 @@
   .lw-header nav { gap: 0 clamp(9px, 3vw, 16px); }
   .split, .story-step, .evidence-boundary-grid { grid-template-columns: minmax(0, 1fr); }
   .origin-layout.split, .story-video-row.split { grid-template-columns: minmax(0, 1fr); }
-  .poster-head { padding: 24px 8px 18px; }
-  .ohtrust-page .hero-slogan { font-size: clamp(23px, 5vw, 28px); }
-  .poster-overlay strong { font-size: clamp(32px, 8vw, 50px); }
   .proof-list { grid-template-columns: 1fr; gap: 10px; }
   .proof-list li { padding: 18px; }
   .proof-list span { font-size: 15px; }
@@ -537,6 +624,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lw-poster, .lw-poster * { transition-property: none; }
   .ohtrust-page .product-button { transition: none; }
-  .video-play, .poster-main, .poster-product { transition: none; }
+  .video-play { transition: none; }
 }

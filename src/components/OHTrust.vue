@@ -15,58 +15,63 @@
 
     <main id="main-content" tabindex="-1">
       <section id="product-overview" class="hero" aria-labelledby="product-title">
-        <div class="hero-inner" :class="{ 'show-product': showProduct }" role="group" aria-label="賴瓦特海報輪播"
-          @touchstart.passive="startSwipe" @touchend.passive="endSwipe">
-          <article class="poster-main" :inert="showProduct">
-            <div class="poster-head">
-              <p class="poster-eyebrow">CARDIOSPECIAL × LIKE WATER</p>
-              <h1 id="product-title">賴瓦特清潔護理液</h1>
-              <p class="hero-philosophy">上善若水，如水純淨安全。</p>
-
-              <p class="hero-slogan">給需要清潔的孩子，<br />最安全溫柔的呵護。</p>
-            </div>
-            <figure class="poster-photo photo" data-photo-tone="hero">
-              <img src="/imgs/likewater/v19/hero.webp"
-                srcset="/imgs/likewater/v19/hero-640.webp 640w, /imgs/likewater/v19/hero.webp 1595w"
-                sizes="(max-width: 640px) 92vw, 600px" width="1595" height="2400"
-                fetchpriority="high" decoding="async" alt="媽媽抱著貴賓犬，手持賴瓦特與清潔毛巾" />
-              <figcaption class="poster-overlay">
-                <strong>Like Water</strong>
-                <span>像水一樣純淨無毒<br />滋潤清潔每一種需求</span>
-              </figcaption>
-            </figure>
-            <p class="poster-foot">讓毛孩清潔時不怕怕，愛上賴瓦特</p>
-          </article>
-          <article class="poster-product" :inert="!showProduct" @focusin="stopRotation" @focusout="startRotation">
+        <article class="lw-poster">
+          <div class="poster-photo photo" data-photo-tone="hero">
+            <img src="/imgs/likewater/v19/hero.webp"
+              srcset="/imgs/likewater/v19/hero-640.webp 640w, /imgs/likewater/v19/hero.webp 1595w"
+              sizes="(max-width: 640px) 92vw, 600px" width="1595" height="2400"
+              fetchpriority="high" decoding="async" alt="媽媽抱著貴賓犬，手持賴瓦特與清潔毛巾" />
+          </div>
+          <div class="poster-head">
+            <p class="poster-eyebrow">CARDIOSPECIAL × LIKE WATER</p>
+            <h1 id="product-title">賴瓦特清潔護理液</h1>
+            <p class="poster-slogan">上善若水，<br />如水純淨安全。</p>
+          </div>
+          <div class="poster-brand">
+            <strong>Like Water</strong>
+          </div>
+          <div class="poster-caption">
+            <strong>給需要清潔的孩子，最安全溫柔的呵護。</strong>
+            <p>像水一樣純淨無毒<span>滋潤清潔每一種需求</span></p>
+            <p>讓毛孩清潔時不怕怕，愛上賴瓦特</p>
+          </div>
+          <div class="poster-footer">
             <p class="poster-ribbon">
               專心的堅持 <span>＋</span> 北醫的專業 <span>＋</span> 媽媽的溫柔
             </p>
-            <figure class="poster-photo">
+            <ul class="poster-benefits">
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M20 6C17 12 7 22 7 30a13 13 0 0 0 26 0C33 22 23 12 20 6ZM8 28c8-6 16 6 24 0" />
+                  <path d="M37 4c1 6 2 7 7 8-5 1-6 2-7 8-1-6-2-7-7-8 5-1 6-2 7-8Z" />
+                </svg>
+                <span>獨家專利</span>純水配方
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M17 33 15 43l9-5 9 5-2-10" />
+                  <circle cx="24" cy="20" r="15" />
+                  <path d="m17 20 5 5 9-10" />
+                </svg>
+                <span>ISO 13485</span>認證醫材廠製造
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 5c5 4 11 5 16 6 0 17-3 25-16 32C11 36 8 28 8 11c5-1 11-2 16-6Z" />
+                  <path d="M24 31c-3-3-9-6-9-11a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 5-6 8-9 11Z" />
+                </svg>
+                <span>國泰 1,000 萬元</span>產品責任險
+              </li>
+            </ul>
+            <div class="poster-bottle">
               <img src="/imgs/likewater/v19/product-desk.webp" width="1194" height="795" decoding="async"
-                alt="書架旁的賴瓦特清潔護理液，完整瓶身與噴頭" />
-              <figcaption class="poster-cert">
-                <strong>ISO 13485</strong>
-                <span>認證醫材廠製造</span>
-              </figcaption>
-            </figure>
-            <div class="poster-product-footer">
-              <div class="poster-trust">
-                <span>獨家專利純水</span>
-                <span>國泰 1,000 萬元產品責任險</span>
-              </div>
-              <a class="poster-link" href="#science">ISO 10993 生物相容性資料 <i class="bi bi-arrow-up-right"
-                  aria-hidden="true"></i></a>
+                alt="賴瓦特清潔護理液瓶身與噴頭" />
             </div>
-          </article>
-          <template v-if="pageReady">
-            <button class="slide-control previous" type="button" aria-label="上一張海報" @click="switchPhoto">
-              <i class="bi bi-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button class="slide-control next" type="button" aria-label="下一張海報" @click="switchPhoto">
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </button>
-          </template>
-        </div>
+          </div>
+          <a class="poster-link text-link" href="#science">ISO 10993 生物相容性資料
+            <i class="bi bi-arrow-down" aria-hidden="true"></i>
+          </a>
+        </article>
       </section>
 
       <section id="story" class="lw-wrap origin" aria-labelledby="story-title">
@@ -364,6 +369,16 @@
 
     <svg class="photo-tone-definitions" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
+        <!-- Trace the bottle in the original 1194 × 795 product photo, including the gap inside the trigger. -->
+        <clipPath id="likewater-bottle" clipPathUnits="objectBoundingBox">
+          <path :transform="`scale(${1 / 1194} ${1 / 795})`" clip-rule="evenodd"
+            d="M589.5 281.5V266Q589.5 264 591 262C609 247 618 229 624 204L634 197H618V177H643
+               Q654 153 670 152C693 152 735 170 758 193Q769 205 749 215Q728 240 722 278L728 280
+               V333H730V341C756 344 766 346 766 358L767 731Q767 743 757 746C731 752 650 751 626 746
+               Q616 744 616 733L617 360Q617 346 651 343L652 334H654L655 280L661 278L665 252
+               H659V240L675 229V216L688 200Q670 198 653 207C628 230 610 261 589.5 281.5Z
+               M701 202L729 208L715 234L705 232V215H701Z" />
+        </clipPath>
         <filter id="likewater-photo-hero" color-interpolation-filters="sRGB">
           <feComponentTransfer>
             <feFuncR type="table" tableValues="0 .294 .555 .788 1" />
@@ -402,38 +417,6 @@ const faqs = productSeo['/ohtrust'].faqs
 const baobuVideo = ref(null)
 const dailyCareVideo = ref(null)
 const pageReady = ref(false)
-const showProduct = ref(false)
-let rotationTimer
-let swipeStart
-
-function stopRotation() {
-  clearTimeout(rotationTimer)
-}
-
-function startRotation() {
-  stopRotation()
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    rotationTimer = setTimeout(switchPhoto, 5000)
-  }
-}
-
-function switchPhoto() {
-  showProduct.value = !showProduct.value
-  startRotation()
-}
-
-function startSwipe(event) {
-  swipeStart = event.touches[0]
-}
-
-function endSwipe(event) {
-  if (!swipeStart) return
-  const touch = event.changedTouches[0]
-  const horizontal = Math.abs(touch.clientX - swipeStart.clientX)
-  const vertical = Math.abs(touch.clientY - swipeStart.clientY)
-  if (horizontal > 40 && horizontal > vertical) switchPhoto()
-}
-
 const baobuVideoStarted = ref(false)
 const dailyCareVideoStarted = ref(false)
 
@@ -551,7 +534,6 @@ function openReportDossierForHash() {
 
 onMounted(() => {
   pageReady.value = true
-  startRotation()
   openReportDossierForHash()
   window.addEventListener('hashchange', openReportDossierForHash)
   measureStoryOffset()
@@ -563,7 +545,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  stopRotation()
   headerObserver?.disconnect()
   window.removeEventListener('resize', measureStoryOffset)
   window.removeEventListener('hashchange', openReportDossierForHash)
