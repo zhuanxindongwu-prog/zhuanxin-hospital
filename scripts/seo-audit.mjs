@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import { mediaArticles } from '../src/data/mediaArticles.js'
 import { staticArticleSeo } from '../src/data/articleSeo.js'
+import { doctors } from '../src/data/doctors.js'
 
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
@@ -157,8 +158,9 @@ const checks = [
   {
     name: 'Doctor cards use optimized WebP decorative assets',
     pass: () =>
-      read('src/components/Doctors.vue').includes('/imgs/optimized/') &&
-      !read('src/components/Doctors.vue').includes("petImage: '/imgs/moso.png'")
+      doctors.every(doctor => doctor.pets.length && doctor.pets.every(pet =>
+        pet.startsWith('/imgs/optimized/') && pet.endsWith('.webp') && fs.existsSync(new URL(`../public${pet}`, import.meta.url))
+      ))
   },
   {
     name: 'Global layout prevents accidental horizontal overflow',

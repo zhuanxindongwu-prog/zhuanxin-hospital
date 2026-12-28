@@ -1,3 +1,9 @@
+export const teamPhoto = {
+  src: '/imgs/optimized/hero-team-1600.jpg',
+  avif: '/imgs/optimized/hero-team-768.avif 768w, /imgs/optimized/hero-team-1600.avif 1600w',
+  alt: '專心動物醫院團隊參與台日獸醫心臟醫學交流'
+}
+
 export const doctors = [
   {
     id: 'hung-rong-wei',
@@ -5,6 +11,8 @@ export const doctors = [
     role: 'Director / Veterinary Cardiologist',
     title: '心臟專科',
     image: '/imgs/DRH.webp',
+    heroAlt: '洪榮偉院長抱著白色毛孩，溫暖微笑',
+    pets: ['/imgs/optimized/milu.webp'],
     award: "FASAVA-Hill's Practitioner of the Year Award 2023",
     awardZh: '亞洲年度卓越獸醫師獎',
     credentials: [
@@ -31,6 +39,7 @@ export const doctors = [
     role: 'Veterinary Internal Medicine',
     title: '獸醫內科醫師',
     image: '/imgs/DRL.webp',
+    pets: ['/imgs/optimized/lico.webp'],
     award: '',
     awardZh: '',
     intro: '林正副院長專注於犬貓內科疾病與慢性病照護，協助病患進行完整評估與長期追蹤。',
@@ -47,6 +56,8 @@ export const doctors = [
     role: 'Veterinary Medical Oncologist',
     title: '獸醫腫瘤內科醫師',
     image: '/imgs/DRLEE.webp',
+    landscape: true,
+    pets: ['/imgs/optimized/alger.webp'],
     award: '',
     awardZh: '',
     intro: '李繼忠獸醫師專注於犬貓腫瘤內科診療，協助病患進行腫瘤評估、治療規劃與生活品質照護。',
@@ -59,10 +70,12 @@ export const doctors = [
   },
   {
     id: 'wu-guan-xun',
-    name: '吳冠勳 獸醫師',
+    name: '吳冠勳 獸醫師AiCVIM候選人資格',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/all.webp',
+    image: '/imgs/wu-guan-xun.jpg',
+    pets: ['/imgs/optimized/bass.webp'],
+    halfLength: true,
     award: '',
     awardZh: '',
     intro: '吳冠勳獸醫師專注於犬貓心臟疾病診療與追蹤照護。',
@@ -75,10 +88,17 @@ export const doctors = [
   },
   {
     id: 'yan-shi-rong',
-    name: '顏士容 獸醫師',
+    name: '顏士容 獸醫師 AiCVIM候選人資格',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/all.webp',
+    image: '/imgs/yan-shi-rong.jpg',
+    portraitStyle: {
+      '--portrait-y': '68%',
+      '--portrait-mobile-y': '60%',
+      scale: 1.2,
+      transformOrigin: '70% 62%'
+    },
+    pets: ['/imgs/optimized/doubleQ.webp', '/imgs/optimized/simba.webp'],
     award: '',
     awardZh: '',
     intro: '顏士容獸醫師專注於犬貓心臟疾病評估與治療。',
@@ -94,7 +114,14 @@ export const doctors = [
     name: '陳詩婷 獸醫師',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/all.webp',
+    image: '/imgs/chen-shi-ting.jpg',
+    pets: ['/imgs/optimized/傻狗.webp'],
+    portraitStyle: {
+      '--portrait-y': '55%',
+      '--portrait-mobile-y': '36%',
+      scale: 1.3,
+      transformOrigin: '72% 40%'
+    },
     award: '',
     awardZh: '',
     intro: '陳詩婷獸醫師專注於犬貓心臟疾病診療。',
@@ -110,7 +137,14 @@ export const doctors = [
     name: '陳炫甄 獸醫師',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/all.webp',
+    image: '/imgs/chen-xuan-zhen.jpg',
+    portraitStyle: {
+      '--portrait-y': '84%',
+      '--portrait-mobile-y': '65%',
+      scale: 1.32,
+      transformOrigin: '60% 69%'
+    },
+    pets: ['/imgs/optimized/臭狗.webp'],
     award: '',
     awardZh: '',
     intro: '陳炫甄獸醫師專注於犬貓心臟疾病診療與影像評估。',
@@ -129,6 +163,7 @@ export const doctors = [
   title: '住院獸醫師',
 
   image: '/imgs/chenpingqi.jpg',
+  pets: ['/imgs/optimized/moso.webp'],
 
   intro:
     '專注於犬貓心血管疾病診療與住院照護，致力於提供細緻且穩定的臨床醫療品質，並持續精進小動物內科與心臟醫學相關知識。',
@@ -149,4 +184,9 @@ export const doctors = [
     '心臟超音波學習'
   ]
 }
-]
+].map(doctor => ({
+  ...doctor,
+  imageAlt: `${doctor.name}的個人照片`
+}))
+
+export const director = doctors.find(doctor => doctor.id === 'hung-rong-wei')

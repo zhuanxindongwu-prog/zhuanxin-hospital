@@ -2,6 +2,7 @@ import { createServer } from 'vite'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import { doctors } from '../src/data/doctors.js'
 
 // Use the same production SFC scope IDs as the client build so the initial
 // HTML is fully styled before Vue mounts, without maintaining a second layout.
@@ -19,6 +20,7 @@ export async function renderPublicPages(root) {
       optimizeDeps: { noDiscovery: true, include: [] }
     })
     const { default: Homepage } = await server.ssrLoadModule('/src/components/homepage/Homepage.vue')
+    const { default: DoctorDetail } = await server.ssrLoadModule('/src/components/DoctorDetil.vue')
     const { default: OHTrust } = await server.ssrLoadModule('/src/components/OHTrust.vue')
     const { default: MobileContactBar } = await server.ssrLoadModule('/src/components/MobileContactBar.vue')
     const productApp = createSSRApp({
@@ -28,6 +30,7 @@ export async function renderPublicPages(root) {
       history: createMemoryHistory(),
       routes: [
         { path: '/', component: Homepage },
+        { path: '/doctor/:id', component: DoctorDetail },
         { path: '/ohtrust', component: OHTrust },
         { path: '/products', component: { render: () => null } }
       ]
@@ -36,10 +39,15 @@ export async function renderPublicPages(root) {
     await router.push('/ohtrust')
     await router.isReady()
 
-    return {
-      homepageHtml: await renderToString(createSSRApp(Homepage)),
-      ohtrustHtml: await renderToString(productApp)
+    const homepageHtml = await renderToString(createSSRApp(Homepage))
+    const ohtrustHtml = await renderToString(productApp)
+    const doctorPages = new Map()
+    for (const doctor of doctors) {
+      const path = `/doctor/${doctor.id}`
+      await router.push(path)
+      doctorPages.set(path, await renderToString(createSSRApp(DoctorDetail).use(router)))
     }
+    return { homepageHtml, ohtrustHtml, doctorPages }
   } finally {
     await server?.close()
     if (previousNodeEnv === undefined) delete process.env.NODE_ENV

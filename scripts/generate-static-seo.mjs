@@ -5,7 +5,7 @@ import { staticArticleSeo } from '../src/data/articleSeo.js'
 import { careArticles, getArticlePath } from '../src/data/careArticles.js'
 import { mediaArticles } from '../src/data/mediaArticles.js'
 import { productSeo } from '../src/data/productSeo.js'
-import { doctors } from '../src/data/doctors.js'
+import { director, doctors } from '../src/data/doctors.js'
 import { seoContentPages } from '../src/data/seoContentPages.js'
 import { homepageArticleCards } from '../src/data/articleCatalog.js'
 import { articleDirectoryIntro, emergencyCare, quickCareAnswers, ownerCareGroups, professionalArticles } from '../src/data/articleDirectory.js'
@@ -1106,7 +1106,7 @@ const renderHead = (route, assetTags) => {
   const type = route.type || 'website'
   const preloadImage =
     route.path === '/'
-      ? '\n    <link rel="preload" as="image" href="/imgs/DRH.webp" type="image/webp" fetchpriority="high" />'
+      ? `\n    <link rel="preload" as="image" href="${escapeHtml(director.image)}" fetchpriority="high" />`
       : ''
   const articleMeta =
     type === 'article'
@@ -1254,13 +1254,14 @@ const assetTags = extractAssetTags(template)
 const manifest = JSON.parse(await fs.readFile(path.join(dist, '.vite/manifest.json'), 'utf8'))
 const staticPageStyleTags = new Map([
   ['/', 'src/pages/Home.vue'],
-  ['/ohtrust', 'src/components/OHTrust.vue']
+  ['/ohtrust', 'src/components/OHTrust.vue'],
+  ...doctors.map(doctor => [`/doctor/${doctor.id}`, 'src/components/DoctorDetil.vue'])
 ].map(([route, component]) => [route, pageStyles(manifest, component)
   .filter((href) => !assetTags.includes(`href="${href}"`))
   .map((href) => `\n    <link rel="stylesheet" crossorigin href="${escapeHtml(href)}" />`)
   .join('')]))
-const { homepageHtml, ohtrustHtml } = await renderPublicPages(root)
-const staticPageHtml = new Map([['/', homepageHtml], ['/ohtrust', ohtrustHtml]])
+const { homepageHtml, ohtrustHtml, doctorPages } = await renderPublicPages(root)
+const staticPageHtml = new Map([['/', homepageHtml], ['/ohtrust', ohtrustHtml], ...doctorPages])
 
 for (const route of routes) {
   await writeRouteHtml(template, route, assetTags)

@@ -1,10 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-import { doctors } from '../../data/doctors.js'
+import { director, doctors, teamPhoto } from '../../data/doctors.js'
 import { homepageArticleCards } from '../../data/articleCatalog.js'
 import { homepageSummary, homepageFaqs, homepageMaintainer, homepageSearchUpdatedDate } from '../../data/homepageSearch.js'
 import { hospitalIdentityLinks, clinicWeeklyHours } from '../../data/siteIdentity.js'
-import { articleFeedLinks } from '../../data/articleFeeds.js'
 import { phoneNumber, phoneHref, clinicAddress, mapsDirectionsUrl, lineAddFriendUrl, lineQrImage, lineOfficialId } from '../../siteContact.js'
 import { createLineAddFriendClickHandler } from '../../lineNavigation.js'
 import MobileContactBar from '../MobileContactBar.vue'
@@ -14,24 +13,9 @@ defineProps({ preview: { type: Boolean, default: false } })
 const menuOpen = ref(false)
 const menuButton = ref(null)
 const activePetDoctor = ref(null)
-const doctorPets = {
-  'hung-rong-wei': ['milu'],
-  'lin-zheng': ['lico'],
-  'lee-ji-zhong': ['alger'],
-  'wu-guan-xun': ['bass'],
-  'yan-shi-rong': ['doubleQ', 'simba'],
-  'chen-shi-ting': ['傻狗'],
-  'chen-xuan-zhen': ['臭狗'],
-  'chen-pin-qi': ['moso']
-}
 const teamDoctors = doctors.map(doctor => ({
   ...doctor,
-  image: doctor.id === 'wu-guan-xun' ? '/imgs/optimized/冠勳的怪貓.webp' : doctor.image,
-  imageAlt: doctor.id === 'wu-guan-xun'
-    ? '吳冠勳獸醫師選用的貓咪照片'
-    : doctor.image === '/imgs/all.webp' ? `${doctor.name}的團隊照片` : `${doctor.name}的個人照片`,
-  specialtiesText: (doctor.tags?.length ? doctor.tags : doctor.specialties || []).join('・'),
-  pets: (doctorPets[doctor.id] || []).map(pet => `/imgs/optimized/${pet}.webp`)
+  specialtiesText: (doctor.tags?.length ? doctor.tags : doctor.specialties || []).join('・')
 }))
 const togglePet = (id) => { activePetDoctor.value = activePetDoctor.value === id ? null : id }
 const handleLine = createLineAddFriendClickHandler(lineAddFriendUrl)
@@ -100,10 +84,10 @@ const featuredArticle = homepageArticleCards[0]
         </div>
         <figure class="hero-portrait">
           <div class="portrait-mat">
-            <img src="/imgs/DRH.webp" alt="洪榮偉院長抱著白色毛孩，溫暖微笑" width="800" height="1050" fetchpriority="high" loading="eager" />
+            <img :src="director.image" :alt="director.heroAlt" width="800" height="1050" fetchpriority="high" loading="eager" />
             <span class="portrait-side-note" aria-hidden="true">EXPERTISE WITH EMPATHY</span>
           </div>
-          <figcaption><span>洪榮偉 院長 <span class="caption-divider">/</span> 心臟專科</span><span class="portrait-caption-en">Care, with all our heart.</span></figcaption>
+          <figcaption><span>{{ director.name }} <span class="caption-divider">/</span> {{ director.title }}</span><span class="portrait-caption-en">Care, with all our heart.</span></figcaption>
         </figure>
         <div class="hero-bottom"><span>專業，始於理解；照護，來自專心。</span><a href="#about">往下探索 <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
       </section>
@@ -142,7 +126,10 @@ const featuredArticle = homepageArticleCards[0]
               <img v-for="(pet, index) in doctor.pets" :key="pet" :src="pet" alt="" aria-hidden="true" class="doctor-pet" :class="index === 0 ? 'doctor-pet-right' : 'doctor-pet-left'" width="100" height="100" loading="lazy" decoding="async" />
             </div>
             <a class="doctor-profile" :href="`/doctor/${doctor.id}`">
-              <div class="doctor-image"><img :src="doctor.image" :alt="doctor.imageAlt" width="800" height="1050" loading="lazy" /><span class="doctor-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></div>
+              <div class="doctor-image" :class="{ 'half-length': doctor.halfLength }">
+                <img :src="doctor.image" :alt="doctor.imageAlt" :style="doctor.portraitStyle" width="800" height="1050" loading="lazy" />
+                <span class="doctor-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+              </div>
               <div class="doctor-heading"><h3>{{ doctor.name }}</h3><span>{{ doctor.title }}</span></div>
               <p>{{ doctor.specialtiesText }}</p>
               <span class="doctor-read-more">查看介紹 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
@@ -150,7 +137,13 @@ const featuredArticle = homepageArticleCards[0]
             <button v-if="doctor.pets.length" class="pet-toggle" type="button" :aria-pressed="activePetDoctor === doctor.id" :aria-label="`和${doctor.name}的小夥伴打招呼`" @click="togglePet(doctor.id)"><i class="bi bi-heart" aria-hidden="true"></i> 小夥伴</button>
           </article>
         </div>
-        <div class="team-philosophy"><picture><source type="image/avif" srcset="/imgs/optimized/hero-team-768.avif 768w, /imgs/optimized/hero-team-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 50vw" /><img src="/imgs/optimized/hero-team-1600.jpg" alt="專心動物醫院團隊參與台日獸醫心臟醫學交流" width="1600" height="1066" loading="lazy" /></picture><div><p class="eyebrow">LEARNING, TOGETHER.</p><h3>持續學習，<br />是為了更好的照護。</h3><p>從臨床診療到學術交流，讓醫療知識持續前進，也把每一份所學，帶回毛孩的日常。</p></div></div>
+        <div class="team-philosophy">
+          <picture>
+            <source type="image/avif" :srcset="teamPhoto.avif" sizes="(max-width: 760px) 100vw, 50vw" />
+            <img :src="teamPhoto.src" :alt="teamPhoto.alt" width="1600" height="1066" loading="lazy" />
+          </picture>
+          <div><p class="eyebrow">LEARNING, TOGETHER.</p><h3>持續學習，<br />是為了更好的照護。</h3><p>從臨床診療到學術交流，讓醫療知識持續前進，也把每一份所學，帶回毛孩的日常。</p></div>
+        </div>
       </section>
 
       <section id="tumor" class="oncology-section" aria-labelledby="tumor-title"><div class="wrap oncology-layout"><div><p class="eyebrow">04 / 腫瘤門診</p><h2 id="tumor-title">面對不確定，<br />我們一起找方向。</h2></div><div class="oncology-copy"><p>從腫塊評估、影像檢查、治療規劃到安寧照護，依照腫瘤類型與毛孩的身體狀態，提供個別化醫療建議。治療之外，也關心每一天的生活品質。</p><div class="oncology-links"><a class="button button-light" href="/services/veterinary-oncology">了解腫瘤門診 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="text-link" href="/files/專心腫瘤轉診單(新版1).docx" download>下載轉診單 <i class="bi bi-download" aria-hidden="true"></i></a></div></div></div></section>
@@ -193,7 +186,7 @@ const featuredArticle = homepageArticleCards[0]
         <a href="/ai-search-veterinary-cardiology">醫療資訊摘要</a>
         <a href="/pet-cpr-game">犬貓急救互動教學</a>
         <a v-for="identity in hospitalIdentityLinks" :key="identity.url" :href="identity.url" target="_blank" rel="noopener noreferrer" @click="identity.url === lineAddFriendUrl && handleLine($event)">{{ identity.label }}</a>
-        <a v-for="feed in articleFeedLinks" :key="feed.path" :href="feed.path" :type="feed.type">{{ feed.title }}</a>
+        <!-- <a v-for="feed in articleFeedLinks" :key="feed.path" :href="feed.path" :type="feed.type">{{ feed.title }}</a> -->
       </nav>
       <p class="wrap footer-maintenance"><span>首頁資訊整理與網站維護：<a href="#about" rel="author">{{ homepageMaintainer }}</a></span><span>首頁資訊更新：<time :datetime="homepageSearchUpdatedDate">{{ homepageSearchUpdatedDate }}</time></span></p>
     </footer>

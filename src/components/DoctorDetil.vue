@@ -1,249 +1,224 @@
 <template>
-    <main v-if="doctor" class="doctor-detail-page">
-        <section class="doctor-hero">
-            <div class="container">
-                <div class="doctor-hero-grid">
-                    <div class="doctor-photo-wrap">
-                        <img :src="doctor.image" :alt="doctor.name" class="doctor-photo" />
-                    </div>
+  <main class="doctor-detail-page editorial-brand">
+    <div class="doctor-wrap">
+      <template v-if="doctor">
+        <section class="doctor-hero" aria-labelledby="doctor-name">
+          <div class="doctor-hero-content">
+            <p class="doctor-role">{{ doctor.role }}</p>
+            <h1 id="doctor-name">{{ doctor.name }}</h1>
+            <h2>{{ doctor.title }}</h2>
+            <p class="doctor-intro">{{ doctor.intro }}</p>
+            <ul v-if="doctor.specialties?.length" class="doctor-tags">
+              <li v-for="tag in doctor.specialties" :key="tag">{{ tag }}</li>
+            </ul>
+          </div>
 
-                    <div class="doctor-hero-content">
-                        <p class="doctor-role">{{ doctor.role }}</p>
-
-                        <h1>{{ doctor.name }}</h1>
-
-                        <h2>{{ doctor.title }}</h2>
-
-                        <p class="doctor-intro">
-                            {{ doctor.intro }}
-                        </p>
-
-                        <div v-if="doctor.specialties?.length" class="doctor-tags">
-                            <span v-for="tag in doctor.specialties" :key="tag" class="doctor-tag">
-                                {{ tag }}
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <figure class="doctor-photo-wrap" :class="{
+            'half-length': doctor.halfLength,
+            'landscape': doctor.landscape,
+            'framed': doctor.portraitStyle
+          }">
+            <img :src="doctor.image" :alt="doctor.imageAlt" :style="doctor.portraitStyle"
+              class="doctor-photo" fetchpriority="high" />
+          </figure>
         </section>
 
         <section class="doctor-about">
-            <div class="container">
-                <h3>{{ doctor.aboutTitle }}</h3>
-
-                <p v-for="paragraph in doctor.about" :key="paragraph">
-                    {{ paragraph }}
-                </p>
-
-                <section v-if="doctor.credentials?.length" class="credentials-section">
-                    <h3>專業經歷與認證</h3>
-                    <ul>
-                        <li v-for="credential in doctor.credentials" :key="credential">
-                            {{ credential }}
-                        </li>
-                    </ul>
-                </section>
-
-                <button type="button" class="back-link" @click="backToDoctors">
-                    ← 返回獸醫師團隊
-                </button>
-            </div>
+          <h2>{{ doctor.aboutTitle }}</h2>
+          <div>
+            <p v-for="paragraph in doctor.about" :key="paragraph">{{ paragraph }}</p>
+          </div>
         </section>
-    </main>
 
-    <main v-else class="doctor-not-found">
-        <div class="container">
-            <h1>找不到這位獸醫師</h1>
+        <section v-if="doctor.credentials?.length" class="doctor-about credentials-section">
+          <h2>專業經歷與認證</h2>
+          <ul>
+            <li v-for="credential in doctor.credentials" :key="credential">{{ credential }}</li>
+          </ul>
+        </section>
+      </template>
+      <h1 v-else>找不到這位獸醫師</h1>
 
-            <button type="button" class="back-link" @click="backToDoctors">
-                ← 返回獸醫師團隊
-            </button>
-        </div>
-    </main>
+      <RouterLink to="/#doctors" class="back-link">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> 返回獸醫師團隊
+      </RouterLink>
+    </div>
+  </main>
 </template>
 
 <script setup>
-import { computed, nextTick } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { doctors } from '../data/doctors'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { doctors } from '../data/doctors.js'
 
 const route = useRoute()
-const router = useRouter()
-
-const doctor = computed(() => {
-    return doctors.find((item) => item.id === route.params.id)
-})
-
-const backToDoctors = async () => {
-    await router.push('/')
-
-    await nextTick()
-
-    setTimeout(() => {
-        const doctorsSection = document.getElementById('doctors')
-
-        if (doctorsSection) {
-            doctorsSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            })
-        }
-    }, 100)
-}
+const doctor = computed(() => doctors.find(item => item.id === route.params.id))
 </script>
 
 <style scoped>
 .doctor-detail-page {
-    background: #f8fafc;
+  background: var(--ed-paper);
+  color: var(--ed-forest);
+  font-family: var(--ed-sans);
+  padding: 144px 56px 88px;
+}
+
+.doctor-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
 }
 
 .doctor-hero {
-    padding: 6rem 0 5rem;
-    background: linear-gradient(135deg, #69964a, #006b70);
-    color: #fff;
-}
-
-.doctor-hero-grid {
-    display: grid;
-    grid-template-columns: minmax(280px, 520px) 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-.doctor-photo-wrap {
-    padding: 1.1rem;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.25);
-}
-
-.doctor-photo {
-    width: 100%;
-    display: block;
-    border-radius: 1.2rem;
-    object-fit: cover;
+  display: grid;
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+  padding-bottom: 72px;
 }
 
 .doctor-role {
-    margin-bottom: 1.2rem;
-    color: #c8dfe7;
-    font-size: 0.9rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+  color: #59684c;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0 0 22px;
 }
 
-.doctor-hero-content h1 {
-    margin-bottom: 1rem;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 900;
-    line-height: 1.1;
+h1, h2 {
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  letter-spacing: .035em;
+  margin: 0;
 }
 
-.doctor-hero-content h2 {
-    margin-bottom: 1.6rem;
-    color: #d8e6eb;
-    font-size: 1.35rem;
-    font-weight: 800;
+h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.doctor-hero h2 {
+  margin-top: 16px;
+  color: #637249;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.5;
+}
+
+.doctor-intro, .doctor-about p, .credentials-section li {
+  color: var(--ed-muted);
+  font-size: 16px;
+  letter-spacing: .015em;
+  line-height: 2.1;
 }
 
 .doctor-intro {
-    max-width: 620px;
-    color: #eef6f8;
-    font-size: 1.1rem;
-    line-height: 1.9;
+  margin: 26px 0 0;
+  max-width: 580px;
 }
 
 .doctor-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: #59684c;
 }
 
-.doctor-tag {
-    padding: 0.55rem 1rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-    font-weight: 700;
+.doctor-tags li {
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 6px;
 }
+
+.doctor-photo-wrap {
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  justify-self: center;
+  overflow: hidden;
+  background: #e4e3df;
+}
+
+.doctor-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.framed .doctor-photo {
+  aspect-ratio: 1 / 1.05;
+  object-position: center var(--portrait-y, 23%);
+}
+
+.landscape .doctor-photo { aspect-ratio: 4 / 3; }
+.half-length { max-width: 350px; }
+.half-length .doctor-photo { aspect-ratio: 2 / 3; object-position: center top; }
 
 .doctor-about {
-    padding: 5rem 0;
-    background: #fff;
+  border-top: 1px solid var(--ed-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 40px;
+  padding-block: 56px;
 }
 
-.doctor-about h3 {
-    margin-bottom: 1.5rem;
-    color: #16312f;
-    font-size: 2rem;
-    font-weight: 900;
+.doctor-about h2 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.5;
 }
 
-.doctor-about p {
-    max-width: 820px;
-    color: #425466;
-    font-size: 1.08rem;
-    line-height: 1.9;
-}
-
-.credentials-section {
-    max-width: 820px;
-    margin-top: 3rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid #dbe3ea;
-}
-
-.credentials-section ul {
-    display: grid;
-    gap: 0.8rem;
-    padding-left: 1.25rem;
-    color: #425466;
-    line-height: 1.8;
+.doctor-about p { margin: 0; }
+.doctor-about p + p { margin-top: 16px; }
+.credentials-section ul { padding: 0; margin: 0; list-style: none; }
+.credentials-section li + li {
+  border-top: 1px solid var(--ed-line);
+  padding-top: 12px;
+  margin-top: 12px;
 }
 
 .back-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 2rem;
-    padding: 0.8rem 1.4rem;
-    border: none;
-    border-radius: 999px;
-    background: #16312f;
-    color: #fff;
-    font-weight: 800;
-    text-decoration: none;
-    cursor: pointer;
-    transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  padding: 16px 24px;
+  background: var(--ed-forest);
+  color: var(--ed-paper);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 3px;
+  text-decoration: none;
 }
 
-.back-link:hover {
-    background: #006b70;
-    transform: translateY(-2px);
+.back-link:hover { background: #365b49; }
+.back-link:focus-visible { outline: 3px solid #9a542f; outline-offset: 5px; }
+
+@media (min-width: 768px) {
+  .doctor-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); }
+  .doctor-photo-wrap { grid-area: 1 / 1; }
 }
 
-.doctor-not-found {
-    min-height: 60vh;
-    padding: 8rem 0;
-    background: #f8fafc;
+@media (max-width: 1023px) {
+  .doctor-detail-page { padding: 124px 40px 72px; }
+  .doctor-hero { gap: 32px; padding-bottom: 48px; }
+  .doctor-about { gap: 28px; padding-block: 40px; }
 }
 
-.doctor-not-found h1 {
-    color: #16312f;
-    font-weight: 900;
-}
-
-@media (max-width: 992px) {
-    .doctor-hero-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .doctor-hero {
-        padding: 4rem 0;
-    }
+@media (max-width: 767px) {
+  .doctor-detail-page { padding: 108px 20px 56px; }
+  .doctor-hero, .doctor-about { grid-template-columns: 1fr; }
+  .doctor-hero { gap: 28px; padding-bottom: 36px; }
+  .doctor-role { margin-bottom: 14px; font-size: 11px; }
+  h1 { font-size: clamp(31px, 8.6vw, 40px); }
+  .doctor-hero h2 { margin-top: 8px; }
+  .doctor-intro, .doctor-tags { margin-top: 18px; }
+  .doctor-about { gap: 18px; padding-block: 32px; }
+  .doctor-photo-wrap { max-width: 380px; }
+  .half-length { max-width: 280px; }
 }
 </style>

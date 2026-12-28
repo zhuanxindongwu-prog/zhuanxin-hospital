@@ -126,9 +126,9 @@ https://cardiospecialvh.tw/doctor/lin-zheng
 
 https://cardiospecialvh.tw/doctor/lee-ji-zhong
 
-![吳冠勳獸醫師選用的貓咪照片](https://cardiospecialvh.tw/imgs/optimized/%E5%86%A0%E5%8B%B3%E7%9A%84%E6%80%AA%E8%B2%93.webp)
+![吳冠勳 獸醫師AiCVIM候選人資格的個人照片](https://cardiospecialvh.tw/imgs/wu-guan-xun.jpg)
 
-### 吳冠勳 獸醫師
+### 吳冠勳 獸醫師AiCVIM候選人資格
 
 心臟專科
 
@@ -138,9 +138,9 @@ https://cardiospecialvh.tw/doctor/lee-ji-zhong
 
 https://cardiospecialvh.tw/doctor/wu-guan-xun
 
-![顏士容 獸醫師的團隊照片](https://cardiospecialvh.tw/imgs/all.webp)
+![顏士容 獸醫師 AiCVIM候選人資格的個人照片](https://cardiospecialvh.tw/imgs/yan-shi-rong.jpg)
 
-### 顏士容 獸醫師
+### 顏士容 獸醫師 AiCVIM候選人資格
 
 心臟專科
 
@@ -150,7 +150,7 @@ https://cardiospecialvh.tw/doctor/wu-guan-xun
 
 https://cardiospecialvh.tw/doctor/yan-shi-rong
 
-![陳詩婷 獸醫師的團隊照片](https://cardiospecialvh.tw/imgs/all.webp)
+![陳詩婷 獸醫師的個人照片](https://cardiospecialvh.tw/imgs/chen-shi-ting.jpg)
 
 ### 陳詩婷 獸醫師
 
@@ -162,7 +162,7 @@ https://cardiospecialvh.tw/doctor/yan-shi-rong
 
 https://cardiospecialvh.tw/doctor/chen-shi-ting
 
-![陳炫甄 獸醫師的團隊照片](https://cardiospecialvh.tw/imgs/all.webp)
+![陳炫甄 獸醫師的個人照片](https://cardiospecialvh.tw/imgs/chen-xuan-zhen.jpg)
 
 ### 陳炫甄 獸醫師
 

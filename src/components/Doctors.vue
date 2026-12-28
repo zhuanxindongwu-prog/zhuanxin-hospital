@@ -1,11 +1,11 @@
 <script setup>
-const doctors = [
+import { doctors } from '../data/doctors.js'
+
+const legacyCards = [
   {
     id: 'hung-rong-wei',
     name: '洪榮偉 院長',
     title: '心臟專科',
-    image: '/imgs/DRH.webp',
-    petImage: '/imgs/optimized/milu.webp',
     desc: '美國獸醫心臟專科訓練，專注犬貓心臟疾病診療',
     tags: ['心臟超音波', '心衰竭管理', '心律不整']
   },
@@ -13,8 +13,6 @@ const doctors = [
     id: 'lin-zheng',
     name: '林正 副院長',
     title: '獸醫內科醫師',
-    image: '/imgs/DRL.webp',
-    petImage: '/imgs/optimized/lico.webp',
     desc: '專長',
     tags: ['心臟科', '慢性病', 'ECG判讀', '麻醉術前評估']
   },
@@ -22,8 +20,6 @@ const doctors = [
     id: 'lee-ji-zhong',
     name: '李繼忠 獸醫師',
     title: '獸醫腫瘤內科醫師',
-    image: '/imgs/DRLEE.webp',
-    petImage: '/imgs/optimized/alger.webp',
     desc: '專長',
     tags: ['腫瘤內科']
   },
@@ -31,8 +27,6 @@ const doctors = [
     id: 'wu-guan-xun',
     name: '吳冠勳 獸醫師',
     title: '心臟專科',
-    image: '/imgs/optimized/冠勳的怪貓.webp',
-    petImage: '/imgs/optimized/bass.webp',
     desc: '專長',
     tags: ['心臟科', '慢性病', 'ECG判讀', '麻醉術前評估']
   },
@@ -40,9 +34,6 @@ const doctors = [
     id: 'yan-shi-rong',
     name: '顏士容 獸醫師',
     title: '心臟專科',
-    image: '/imgs/all.webp',
-    petImage: '/imgs/optimized/doubleQ.webp',
-    petImage2: '/imgs/optimized/simba.webp',
     desc: '專長',
     tags: ['心臟科', '慢性病', 'ECG判讀', '麻醉術前評估']
   },
@@ -50,8 +41,6 @@ const doctors = [
     id: 'chen-shi-ting',
     name: '陳詩婷 獸醫師',
     title: '心臟專科',
-    image: '/imgs/all.webp',
-    petImage: '/imgs/optimized/傻狗.webp',
     desc: '專長',
     tags: ['心臟科', '慢性病', 'ECG判讀', '麻醉術前評估']
   },
@@ -59,8 +48,6 @@ const doctors = [
     id: 'chen-xuan-zhen',
     name: '陳炫甄 獸醫師',
     title: '心臟專科',
-    image: '/imgs/all.webp',
-    petImage: '/imgs/optimized/臭狗.webp',
     desc: '專長',
     tags: ['心臟科', '慢性病', 'ECG判讀', '麻醉術前評估']
   },
@@ -68,12 +55,15 @@ const doctors = [
     id: 'chen-pin-qi',
     name: '陳品齊 獸醫師',
     title: '住院獸醫師',
-    image: '/imgs/chenpingqi.jpg',
-    petImage: '/imgs/optimized/moso.webp',
     desc: '',
     tags: []
   }
 ]
+
+const cards = legacyCards.map(card => {
+  const { image, pets } = doctors.find(doctor => doctor.id === card.id)
+  return { ...card, image, pets }
+})
 </script>
 
 <template>
@@ -90,11 +80,11 @@ const doctors = [
       </header>
 
       <div class="row g-4">
-        <div v-for="doc in doctors" :key="doc.id" class="col-md-6 col-lg-4">
+        <div v-for="doc in cards" :key="doc.id" class="col-md-6 col-lg-4">
           <router-link :to="`/doctor/${doc.id}`" class="doctor-link">
             <div class="doctor-card text-center" :style="{
-              '--pet-left': doc.petImage2 ? `url(${doc.petImage2})` : 'none',
-              '--pet-right': doc.petImage ? `url(${doc.petImage})` : 'none'
+              '--pet-left': doc.pets[1] ? `url(${doc.pets[1]})` : 'none',
+              '--pet-right': doc.pets[0] ? `url(${doc.pets[0]})` : 'none'
             }">
               <div class="doctor-img-wrap">
                 <img :src="doc.image" :alt="doc.name" class="doctor-img" loading="lazy" decoding="async" />

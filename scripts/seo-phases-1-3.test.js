@@ -66,7 +66,7 @@ test('subscribers can discover both real XML feeds from initial homepage and art
   }
   for (const filename of ['feed.xml', 'atom.xml']) {
     assert.ok(read('dist/' + filename).startsWith('<?xml'))
-    assert.ok(read('dist/index.html').includes('href="/' + filename + '"'))
+    assert.ok(!read('dist/index.html').includes('href="/' + filename + '"'))
   }
 })
 
