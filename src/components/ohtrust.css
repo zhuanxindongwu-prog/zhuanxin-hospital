@@ -120,12 +120,13 @@
 
 .hero {
   background: var(--lw-cream);
-  padding: 20px 16px 16px;
+  padding: 16px;
 }
 .lw-poster {
   container-type: inline-size;
   position: relative;
-  width: min(100%, clamp(360px, (100svh - 114px) / 1.8, 600px));
+  /* Fit the photo and benefits above the fold, with the report link just below. */
+  width: min(100%, clamp(376px, (100svh - 80px) / 1.7, 640px));
   margin-inline: auto;
   overflow: hidden;
   border-radius: 4% / 2.22%;
@@ -285,14 +286,18 @@
 .ohtrust-page .poster-link:focus-visible { outline: 2px solid var(--lw-yellow); outline-offset: -5px; }
 .ohtrust-page .poster-link:hover { background: #254b3e; color: white; }
 
+@media (min-width: 600px) and (max-width: 767px) {
+  .lw-poster { width: min(100%, max(376px, (100svh - 117px) / 1.7)); }
+}
+
 @media (max-width: 599px) and (orientation: portrait) {
-  .hero { padding-top: 12px; }
-  .lw-poster { width: min(100%, max(288px, (100svh - 222px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
+  .hero { padding: 8px 8px 16px; }
+  .lw-poster { width: min(100%, max(296px, (100svh - 214px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
 }
 
 /* Keep the three benefits in view on short phones, with the report link immediately below. */
 @media (max-width: 599px) and (max-height: 760px) and (orientation: portrait) {
-  .lw-poster { width: min(100%, max(288px, (100svh - 169px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
+  .lw-poster { width: min(100%, max(296px, (100svh - 165px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
 }
 
 .origin .story-number {
