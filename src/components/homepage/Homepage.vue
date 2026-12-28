@@ -130,7 +130,13 @@ const featuredArticle = homepageArticleCards[0]
                 <img :src="doctor.image" :alt="doctor.imageAlt" :style="doctor.portraitStyle" width="800" height="1050" loading="lazy" />
                 <span class="doctor-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
               </div>
-              <div class="doctor-heading"><h3>{{ doctor.name }}</h3><span>{{ doctor.title }}</span></div>
+              <div class="doctor-heading">
+                <h3>{{ doctor.name }}</h3>
+                <p v-if="doctor.subtitleParts" class="doctor-subtitle">
+                  <span v-for="part in doctor.subtitleParts" :key="part">{{ part }}</span>
+                </p>
+                <span>{{ doctor.title }}</span>
+              </div>
               <p>{{ doctor.specialtiesText }}</p>
               <span class="doctor-read-more">查看介紹 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
             </a>

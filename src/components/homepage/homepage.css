@@ -133,22 +133,15 @@ h1 { font: 600 clamp(18px, 1.6vw, 22px)/1.5 var(--serif); letter-spacing: .08em;
 }
 .doctor-image { overflow: hidden; position: relative; background: #e4e3df; }
 .doctor-image img { width: 100%; height: auto; aspect-ratio: 1 / 1.05; object-fit: cover; object-position: center var(--portrait-y, 23%); transition: transform .45s ease; }
-.doctor-image.half-length {
-  aspect-ratio: 1 / 1.05;
-  background: linear-gradient(#7d7f89, #8b8c99 35%, #8e8e9b 65%, #8e8f9b);
-}
-.doctor-image.half-length img {
-  width: 70%;
-  height: 100%;
-  margin-inline: auto;
-  object-position: center top;
-  mask-image: linear-gradient(to right, transparent, black 1.5%, black 97%, transparent);
-}
+.doctor-image.half-length img { object-position: center top; }
 .doctor-profile:hover .doctor-image img { transform: scale(1.035); }
 .doctor-arrow { position: absolute; right: 16px; bottom: 16px; background: var(--paper); border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
 .doctor-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 23px; }
-.doctor-heading h3 { font: 500 24px/1.6 var(--serif); }
-.doctor-heading > span { font-size: 11px; color: #637249; }
+.doctor-heading:has(.doctor-subtitle) { display: grid; grid-template-columns: 1fr auto; row-gap: 0; }
+.doctor-heading h3, .doctor-subtitle { font: 500 24px/1.6 var(--serif); }
+.doctor-subtitle { grid-column: 1 / -1; }
+.doctor-subtitle span { display: inline-block; }
+.doctor-heading > span { grid-area: 1 / 2; font-size: 11px; color: #637249; }
 .doctor-profile > p { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 6px; }
 .team-philosophy { display: grid; grid-template-columns: 1.1fr 1fr; margin-top: 64px; background: #edece3; }
 .team-philosophy picture { min-width: 0; }
@@ -333,10 +326,8 @@ h1 { font: 600 clamp(18px, 1.6vw, 22px)/1.5 var(--serif); letter-spacing: .08em;
   .team-grid { grid-template-columns: 1fr; gap: 54px; }
   .doctor-pet { width: 80px; height: 80px; top: 22px; }
   .doctor-image img { aspect-ratio: 1.17; object-position: center var(--portrait-mobile-y, 21%); }
-  .doctor-image.half-length { aspect-ratio: 1.17; }
-  .doctor-image.half-length img { width: 57%; }
   .doctor-heading { flex-direction: row; align-items: baseline; margin-top: 16px; }
-  .doctor-heading h3 { font-size: 25px; }
+  .doctor-heading h3, .doctor-subtitle { font-size: 25px; }
   .doctor-profile > p { font-size: 12px; }
   .team-philosophy { grid-template-columns: 1fr; margin-top: 40px; }
   .team-philosophy img { min-height: 0; height: auto; }

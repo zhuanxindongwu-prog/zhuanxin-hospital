@@ -6,6 +6,9 @@
           <div class="doctor-hero-content">
             <p class="doctor-role">{{ doctor.role }}</p>
             <h1 id="doctor-name">{{ doctor.name }}</h1>
+            <p v-if="doctor.subtitleParts" class="doctor-subtitle">
+              <span v-for="part in doctor.subtitleParts" :key="part">{{ part }}</span>
+            </p>
             <h2>{{ doctor.title }}</h2>
             <p class="doctor-intro">{{ doctor.intro }}</p>
             <ul v-if="doctor.specialties?.length" class="doctor-tags">
@@ -85,18 +88,20 @@ const doctor = computed(() => doctors.find(item => item.id === route.params.id))
   margin: 0 0 22px;
 }
 
-h1, h2 {
+h1, h2, .doctor-subtitle {
   font-family: var(--ed-serif);
   font-weight: 500;
   letter-spacing: .035em;
   margin: 0;
 }
 
-h1 {
+h1, .doctor-subtitle {
   font-size: clamp(36px, 4vw, 56px);
   line-height: 1.4;
   text-wrap: balance;
 }
+
+.doctor-subtitle span { display: inline-block; }
 
 .doctor-hero h2 {
   margin-top: 16px;
@@ -214,7 +219,7 @@ h1 {
   .doctor-hero, .doctor-about { grid-template-columns: 1fr; }
   .doctor-hero { gap: 28px; padding-bottom: 36px; }
   .doctor-role { margin-bottom: 14px; font-size: 11px; }
-  h1 { font-size: clamp(31px, 8.6vw, 40px); }
+  h1, .doctor-subtitle { font-size: clamp(31px, 8.6vw, 40px); }
   .doctor-hero h2 { margin-top: 8px; }
   .doctor-intro, .doctor-tags { margin-top: 18px; }
   .doctor-about { gap: 18px; padding-block: 32px; }

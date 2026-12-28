@@ -137,8 +137,9 @@ test('all eight veterinarians have complete photo profiles, including the reside
     assert.match(profile, /<h3\b[^>]*>[^<]+<\/h3>/, `Missing name heading for ${id}`)
     assert.match(profile, /<p\b[^>]*>[^<]+<\/p>/, `Missing specialties for ${id}`)
   }
-  assert.match(html, /src="\/imgs\/wu-guan-xun.jpg"/)
-  assert.match(html, /src="\/imgs\/chen-shi-ting.jpg"/)
+  assert.match(html, /src="\/imgs\/wu-guan-xun\.jpg\?v=[a-f0-9]+"/)
+  assert.match(html, /src="\/imgs\/yan-shi-rong\.jpg\?v=[a-f0-9]+"/)
+  assert.match(html, /src="\/imgs\/chen-shi-ting\.jpg\?v=[a-f0-9]+"/)
   assert.match(html, /src="\/imgs\/chenpingqi.jpg"/)
 })
 

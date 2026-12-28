@@ -4,6 +4,8 @@ export const teamPhoto = {
   alt: '專心動物醫院團隊參與台日獸醫心臟醫學交流'
 }
 
+const cardiologyCandidate = ['AiCVIM心臟專科', '醫師候選人']
+
 export const doctors = [
   {
     id: 'hung-rong-wei',
@@ -70,12 +72,17 @@ export const doctors = [
   },
   {
     id: 'wu-guan-xun',
-    name: '吳冠勳 獸醫師AiCVIM候選人',
+    name: '吳冠勳 獸醫師',
+    subtitleParts: cardiologyCandidate,
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/wu-guan-xun.jpg',
+    image: '/imgs/wu-guan-xun.jpg?v=bdb5cc8d',
     pets: ['/imgs/optimized/bass.webp'],
     halfLength: true,
+    portraitStyle: {
+      scale: 1.15,
+      transformOrigin: '64% 18%'
+    },
     award: '',
     awardZh: '',
     intro: '吳冠勳獸醫師專注於犬貓心臟疾病診療與追蹤照護。',
@@ -88,10 +95,11 @@ export const doctors = [
   },
   {
     id: 'yan-shi-rong',
-    name: '顏士容 獸醫師 AiCVIM候選人',
+    name: '顏士容 獸醫師',
+    subtitleParts: cardiologyCandidate,
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/yan-shi-rong.jpg',
+    image: '/imgs/yan-shi-rong.jpg?v=4b8a6547',
     portraitStyle: {
       '--portrait-y': '68%',
       '--portrait-mobile-y': '60%',
@@ -114,12 +122,12 @@ export const doctors = [
     name: '陳詩婷 獸醫師',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
-    image: '/imgs/chen-shi-ting.jpg',
+    image: '/imgs/chen-shi-ting.jpg?v=4cb50573',
     pets: ['/imgs/optimized/傻狗.webp'],
     portraitStyle: {
       '--portrait-y': '55%',
       '--portrait-mobile-y': '36%',
-      scale: 1.3,
+      scale: 1.15,
       transformOrigin: '72% 40%'
     },
     award: '',
