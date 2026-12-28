@@ -291,13 +291,18 @@
 }
 
 @media (max-width: 599px) and (orientation: portrait) {
-  .hero { padding: 8px 8px 16px; }
-  .lw-poster { width: min(100%, max(296px, (100svh - 214px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
-}
-
-/* Keep the three benefits in view on short phones, with the report link immediately below. */
-@media (max-width: 599px) and (max-height: 760px) and (orientation: portrait) {
-  .lw-poster { width: min(100%, max(296px, (100svh - 165px - env(safe-area-inset-bottom, 0px)) / 1.7)); }
+  /* Keep the poster full width even when the browser toolbar takes up space. */
+  .hero { padding: 0 0 16px; }
+  .lw-poster { width: 100%; border-radius: 0; }
+  .poster-photo { height: 130cqw; }
+  .poster-photo img { top: 1cqw; }
+  .poster-head { top: 4.5cqw; left: 4%; }
+  .poster-eyebrow { font-size: 2.48cqw; letter-spacing: .05em; }
+  .poster-head h1 { font-size: 4.1cqw; }
+  .poster-brand { top: 4cqw; right: 4%; }
+  .poster-caption { font-size: 3.7cqw; }
+  .poster-benefits { font-size: 3.4cqw; }
+  .ohtrust-page .poster-link { font-size: max(14px, 3.75cqw); }
 }
 
 .origin .story-number {

@@ -19,7 +19,7 @@
           <div class="poster-photo photo" data-photo-tone="hero">
             <img src="/imgs/likewater/v19/hero.webp"
               srcset="/imgs/likewater/v19/hero-640.webp 640w, /imgs/likewater/v19/hero.webp 1595w"
-              sizes="(max-width: 640px) 92vw, 600px" width="1595" height="2400"
+              sizes="(max-width: 599px) and (orientation: portrait) 100vw, (max-width: 640px) 92vw, 600px" width="1595" height="2400"
               fetchpriority="high" decoding="async" alt="媽媽抱著貴賓犬，手持賴瓦特與清潔毛巾" />
           </div>
           <div class="poster-head">
