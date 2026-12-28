@@ -15,8 +15,9 @@
 
     <main id="main-content" tabindex="-1">
       <section id="product-overview" class="hero" aria-labelledby="product-title">
-        <div class="hero-inner">
-          <article class="poster-main">
+        <div class="hero-inner" :class="{ 'show-product': showProduct }" role="group" aria-label="賴瓦特海報輪播"
+          @touchstart.passive="startSwipe" @touchend.passive="endSwipe">
+          <article class="poster-main" :inert="showProduct">
             <div class="poster-head">
               <p class="poster-eyebrow">CARDIOSPECIAL × LIKE WATER</p>
               <h1 id="product-title">賴瓦特清潔護理液</h1>
@@ -27,7 +28,7 @@
             <figure class="poster-photo photo" data-photo-tone="hero">
               <img src="/imgs/likewater/v19/hero.webp"
                 srcset="/imgs/likewater/v19/hero-640.webp 640w, /imgs/likewater/v19/hero.webp 1595w"
-                sizes="(max-width: 767px) 92vw, (max-width: 1360px) 44vw, 600px" width="1595" height="2400"
+                sizes="(max-width: 640px) 92vw, 600px" width="1595" height="2400"
                 fetchpriority="high" decoding="async" alt="媽媽抱著貴賓犬，手持賴瓦特與清潔毛巾" />
               <figcaption class="poster-overlay">
                 <strong>Like Water</strong>
@@ -36,9 +37,11 @@
             </figure>
             <p class="poster-foot">讓毛孩清潔時不怕怕，愛上賴瓦特</p>
           </article>
-          <article class="poster-product">
-            <p class="poster-ribbon">專心的堅持 ＋ 北醫的專業 ＋ 媽媽的溫柔</p>
-            <figure class="poster-product-photo">
+          <article class="poster-product" :inert="!showProduct" @focusin="stopRotation" @focusout="startRotation">
+            <p class="poster-ribbon">
+              專心的堅持 <span>＋</span> 北醫的專業 <span>＋</span> 媽媽的溫柔
+            </p>
+            <figure class="poster-photo">
               <img src="/imgs/likewater/v19/product-desk.webp" width="1194" height="795" decoding="async"
                 alt="書架旁的賴瓦特清潔護理液，完整瓶身與噴頭" />
               <figcaption class="poster-cert">
@@ -55,6 +58,14 @@
                   aria-hidden="true"></i></a>
             </div>
           </article>
+          <template v-if="pageReady">
+            <button class="slide-control previous" type="button" aria-label="上一張海報" @click="switchPhoto">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="slide-control next" type="button" aria-label="下一張海報" @click="switchPhoto">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </template>
         </div>
       </section>
 
@@ -391,6 +402,38 @@ const faqs = productSeo['/ohtrust'].faqs
 const baobuVideo = ref(null)
 const dailyCareVideo = ref(null)
 const pageReady = ref(false)
+const showProduct = ref(false)
+let rotationTimer
+let swipeStart
+
+function stopRotation() {
+  clearTimeout(rotationTimer)
+}
+
+function startRotation() {
+  stopRotation()
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    rotationTimer = setTimeout(switchPhoto, 5000)
+  }
+}
+
+function switchPhoto() {
+  showProduct.value = !showProduct.value
+  startRotation()
+}
+
+function startSwipe(event) {
+  swipeStart = event.touches[0]
+}
+
+function endSwipe(event) {
+  if (!swipeStart) return
+  const touch = event.changedTouches[0]
+  const horizontal = Math.abs(touch.clientX - swipeStart.clientX)
+  const vertical = Math.abs(touch.clientY - swipeStart.clientY)
+  if (horizontal > 40 && horizontal > vertical) switchPhoto()
+}
+
 const baobuVideoStarted = ref(false)
 const dailyCareVideoStarted = ref(false)
 
@@ -508,6 +551,7 @@ function openReportDossierForHash() {
 
 onMounted(() => {
   pageReady.value = true
+  startRotation()
   openReportDossierForHash()
   window.addEventListener('hashchange', openReportDossierForHash)
   measureStoryOffset()
@@ -519,6 +563,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  stopRotation()
   headerObserver?.disconnect()
   window.removeEventListener('resize', measureStoryOffset)
   window.removeEventListener('hashchange', openReportDossierForHash)
