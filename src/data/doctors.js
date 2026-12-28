@@ -70,7 +70,7 @@ export const doctors = [
   },
   {
     id: 'wu-guan-xun',
-    name: '吳冠勳 獸醫師AiCVIM候選人資格',
+    name: '吳冠勳 獸醫師AiCVIM候選人',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
     image: '/imgs/wu-guan-xun.jpg',
@@ -88,7 +88,7 @@ export const doctors = [
   },
   {
     id: 'yan-shi-rong',
-    name: '顏士容 獸醫師 AiCVIM候選人資格',
+    name: '顏士容 獸醫師 AiCVIM候選人',
     role: 'Veterinary Cardiologist',
     title: '心臟專科',
     image: '/imgs/yan-shi-rong.jpg',
