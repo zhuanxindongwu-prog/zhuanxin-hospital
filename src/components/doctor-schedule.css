@@ -170,7 +170,7 @@
     color: var(--brand-secondary-dark);
 }
 .schedule-footnote { font-size: .94rem; color: var(--ed-muted); text-align: center; margin-top: 3.5rem; }
-.leave-time { display: block; color: var(--exception); font-weight: 650; }
+.shift-time { display: block; color: var(--exception); font-weight: 650; }
 
 /* Each table reads top to bottom. Let the shorter column fill the same height. */
 .month-columns {
@@ -227,9 +227,9 @@
     color: var(--brand-ink);
 }
 .month-table th small { color: var(--accent); font-size: .96em; font-weight: 700; margin-left: .25em; white-space: nowrap; }
-.month-table .leave-time { font-size: .78em; margin: .1em -.8em 0; }
-.month-table .leave-time span { white-space: nowrap; }
-.month-table td:has(.leave-time) { height: 63px; }
+.month-table .shift-time { font-size: .78em; margin: .1em -.8em 0; }
+.month-table .shift-time span { white-space: nowrap; }
+.month-table td:has(.shift-time) { height: 63px; }
 .month-table tr .empty-month { text-align: center; height: 142px; padding: .85rem; color: var(--ed-muted); }
 .bi-check-lg, .bi-dash-lg { width: 1.62em; height: 1.62em; font-size: 1em; vertical-align: middle; }
 .bi-check-lg { background: #e6f1de; border-radius: 50%; color: var(--accent); }
@@ -274,7 +274,7 @@
 .roster { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem .25rem; text-align: center; border-left: 1px solid var(--rule); }
 .roster > span { color: var(--ed-muted); align-self: center; grid-column: 1/-1; padding: .45rem 0; }
 .roster button { min-height: 44px; font-weight: 600; font-size: 1.35rem; }
-.roster .leave-time { background: #fff2e4; width: fit-content; margin: .18rem auto 0; padding: .12rem .4rem; border-radius: 5px; font-size: .94rem; }
+.roster .shift-time { background: #fff2e4; width: fit-content; margin: .18rem auto 0; padding: .12rem .4rem; border-radius: 5px; font-size: .94rem; }
 
 @media (hover: hover) {
     .lookup-tabs button:hover, .hours-toggle:hover, .month-table th button:hover, .roster button:hover { color: var(--brand-secondary); text-decoration: underline; text-underline-offset: .2em; }
@@ -298,7 +298,7 @@
     .schedule-page { --header-height: 81px; }
     .month-table tr > :first-child { width: 31%; padding-left: .58em; }
     .month-table th button span { margin-right: .32em; }
-    .month-table .leave-time { font-size: .79em; }
+    .month-table .shift-time { font-size: .79em; }
     .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .session h3 { font-size: 1.1rem; }
     .roster button { font-size: 1.18rem; }
@@ -307,10 +307,10 @@
     .month-columns { gap: 2.6%; }
     .month-table tr > :first-child { width: 32%; }
     .month-table th button { font-size: .86em; }
-    .month-table .leave-time { margin-inline: -.35em; }
-    .month-table .leave-time span { display: block; }
+    .month-table .shift-time { margin-inline: -.35em; }
+    .month-table .shift-time span { display: block; }
     .month-table thead .bi { margin-right: .22em; }
-    .month-table td:has(.leave-time) { height: 70px; }
+    .month-table td:has(.shift-time) { height: 70px; }
     .result-title { padding-inline: 0; }
     .schedule-pets { margin-top: -.6rem; }
     .doctor-list button { padding-left: .6em; }
@@ -359,8 +359,8 @@
     .month-table tr > :first-child { width: 28%; padding-left: .9em; }
     .month-table th button { font-size: .95em; min-height: 46px; }
     .month-table th small { display: inline; margin-left: .25em; }
-    .month-table .leave-time { margin-inline: 0; font-size: .9rem; }
-    .month-table .leave-time span { display: inline; }
+    .month-table .shift-time { margin-inline: 0; font-size: .9rem; }
+    .month-table .shift-time span { display: inline; }
     .month-table thead .bi { font-size: 1.16em; margin-right: .36em; }
     .session { grid-template-columns: 16% 1fr; min-height: 75px; padding: .55rem 0; }
     .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -389,9 +389,9 @@
     .month-table th button span { display: block; font-size: 1rem; margin: 0; }
     .month-table thead .bi { font-size: 1.04rem; margin-right: .25rem; }
     .month-table th small { font-size: .78rem; }
-    .month-table td:has(.leave-time) { height: 70px; }
-    .month-table .leave-time { font: 600 clamp(.75rem, 3.25vw, .92rem)/1.4 Arial, var(--ed-sans); }
-    .month-table .leave-time span { display: block; }
+    .month-table td:has(.shift-time) { height: 70px; }
+    .month-table .shift-time { font: 600 clamp(.75rem, 3.25vw, .92rem)/1.4 Arial, var(--ed-sans); }
+    .month-table .shift-time span { display: block; }
     .bi-check-lg, .bi-dash-lg { width: 24px; height: 24px; font-size: 1rem; }
     .bi-dash-lg { font-size: 1.3rem; }
     .legend { gap: 1.25rem; margin-top: 1rem; }
@@ -404,7 +404,7 @@
     .session h3 .bi { display: grid; margin: 0 0 .25rem; }
     .roster { display: flex; flex-wrap: wrap; gap: .15rem .85rem; padding-left: .7rem; align-items: center; }
     .roster button { font-size: 1rem; }
-    .roster .leave-time { padding: .05rem .25rem; font-size: .82rem; }
+    .roster .shift-time { padding: .05rem .25rem; font-size: .82rem; }
     .schedule-page .schedule-footnote { margin-top: 1.5rem; font-size: .875rem; text-align: left; }
 }
 @media (max-width: 374px) {
@@ -415,6 +415,6 @@
     .month-range { font-size: .9rem; padding-left: .45em; }
     .schedule-pets { width: 21%; }
     .month-table thead th .bi { display: none; }
-    .month-table .leave-time { letter-spacing: -.05em; }
+    .month-table .shift-time { letter-spacing: -.05em; }
     .roster { gap: .12rem .6rem; }
 }

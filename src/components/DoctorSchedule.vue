@@ -156,8 +156,8 @@ async function switchView(day, name) {
                                         </th>
                                         <td v-for="(shift, index) in shifts" :key="index">
                                             <i class="bi" :class="shift ? 'bi-check-lg' : 'bi-dash-lg'" aria-hidden="true"></i>
-                                            <span class="visually-hidden">{{ shift ? '看診' : '未排診' }}</span>
-                                            <small v-if="shift?.leave" class="leave-time"><span>{{ shift.leave }}</span> 休診</small>
+                                            <small v-if="shift?.hours" class="shift-time"><span>{{ shift.hours }}</span> 看診</small>
+                                            <span v-else class="visually-hidden">{{ shift ? '看診' : '未排診' }}</span>
                                         </td>
                                     </tr>
                                     <tr v-if="!rows.length"><td colspan="4" class="empty-month">
@@ -214,10 +214,10 @@ async function switchView(day, name) {
                             <div class="roster">
                                 <span v-if="!selectedDay.shifts[index].length">休診</span>
                                 <button v-for="doctor in selectedDay.shifts[index]" :key="doctor.name"
-                                    :aria-label="doctor.name + (doctor.leave ? ' ' + doctor.leave + ' 休診' : '') + '，查看醫師班表'"
+                                    :aria-label="doctor.name + (doctor.hours ? ' ' + doctor.hours + ' 看診' : '') + '，查看醫師班表'"
                                     @click="switchView(selectedDay, doctor.name)">
                                     {{ doctor.name }}
-                                    <small v-if="doctor.leave" class="leave-time">{{ doctor.leave }} 休診</small>
+                                    <small v-if="doctor.hours" class="shift-time">{{ doctor.hours }} 看診</small>
                                 </button>
                             </div>
                         </div>
@@ -225,8 +225,7 @@ async function switchView(day, name) {
                 </template>
             </section>
             <div class="schedule-footnote">
-                <p v-if="byDoctor">橘色標示為該醫師的休診時段，其餘排班時間照常看診。</p>
-                <p v-else>醫師姓名旁標示的時間為該醫師休診時段，其餘排班時間照常看診。</p>
+                <p>橘色標示為醫師在該診別的實際看診時間。</p>
                 <p>班表如有臨時異動，請於來院前電話確認。實際門診仍以院內公告與電話確認為準。</p>
             </div>
         </div>
