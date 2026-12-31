@@ -1,503 +1,236 @@
+<script setup>
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { phoneHref, phoneNumber } from '../siteContact.js'
+import { days, doctors, doctorMonth, firstColumn, initialDay, month, periods, year } from '../data/doctorSchedule.js'
+import pets from '../assets/schedule-pets.png'
+
+const { query } = useRoute()
+const requestedDoctor = doctors.find(name => name.replace(/\s/g, '') === query.doctor)
+const selectedNumber = ref(days.find(day => String(day.number) === query.day)?.number ?? initialDay())
+const selectedDoctor = ref(requestedDoctor ?? doctors[0])
+const byDoctor = ref(Boolean(requestedDoctor))
+const showHours = ref(false)
+const dateTab = ref(null)
+const doctorTab = ref(null)
+const panel = ref(null)
+
+const selectedDay = computed(() => days[selectedNumber.value - 1])
+
+// Keep a single table (including its sticky headings) on smaller screens.
+const wideScreen = globalThis.matchMedia?.('(min-width: 53rem)')
+const twoColumns = ref(wideScreen?.matches ?? true)
+function updateColumns(event) {
+    twoColumns.value = event.matches
+}
+onMounted(() => wideScreen?.addEventListener('change', updateColumns))
+onUnmounted(() => wideScreen?.removeEventListener('change', updateColumns))
+
+const monthColumns = computed(() => {
+    const rows = doctorMonth(selectedDoctor.value)
+    if (!twoColumns.value || rows.length < 2) return [rows]
+    const split = Math.floor(rows.length / 2)
+    return [rows.slice(0, split), rows.slice(split)]
+})
+
+const hours = [
+    { weekdays: '一、四、五', time: '10:00 – 21:30' },
+    { weekdays: '二', time: '13:00 – 21:00' },
+    { weekdays: '三、六', time: '10:00 – 18:00' },
+]
+const dayHours = computed(() => {
+    if (selectedDay.value.isClosed) return '全日休診'
+    if (selectedDay.value.isExtra) return '補開早診及午診，晚診休診'
+    return hours.find(group => group.weekdays.includes(selectedDay.value.weekday[1]))?.time
+})
+
+function moveTab(toDoctor) {
+    byDoctor.value = toDoctor
+    const tab = toDoctor ? doctorTab : dateTab
+    tab.value.focus()
+}
+
+function moveDate(event, delta) {
+    const number = selectedNumber.value + delta
+    if (number < 1 || number > days.length) return
+    selectedNumber.value = number
+    event.currentTarget.children[number - 1].focus()
+}
+
+// Keep the selected day when returning from the doctor's monthly schedule.
+async function switchView(day, name) {
+    selectedNumber.value = day.number
+    if (name) selectedDoctor.value = name
+    byDoctor.value = Boolean(name)
+    await nextTick()
+    panel.value.focus({ preventScroll: true })
+    if (panel.value.getBoundingClientRect().top < 90) panel.value.scrollIntoView({ block: 'start' })
+}
+</script>
+
 <template>
-    <main class="schedule-page">
-        <div class="container">
-            <section class="schedule-hero">
-                <div>
-                    <p class="schedule-label">Doctor Schedule</p>
-                    <h1>2027 年 1 月獸醫師班表</h1>
-                    <p class="schedule-intro">
-                        查詢每日早、午、晚門診獸醫師。班表如有臨時異動，請於來院前電話確認。
-                    </p>
+    <main class="schedule-page editorial-brand">
+        <header class="schedule-wrap">
+            <div class="schedule-banner">
+                <h1><span>{{ year }} 年 {{ month }} 月</span>獸醫師班表</h1>
+                <div class="clinic-info">
+                    <a :href="phoneHref" class="clinic-phone" :aria-label="'致電專心動物醫院 ' + phoneNumber">
+                        <i class="bi bi-telephone" aria-hidden="true"></i>{{ phoneNumber }}
+                    </a>
+                    <button class="hours-toggle" :aria-expanded="showHours" aria-controls="clinic-hours"
+                        @click="showHours = !showHours">
+                        一般門診時間<i class="bi" :class="showHours ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i>
+                    </button>
                 </div>
+            </div>
+            <dl id="clinic-hours" v-show="showHours">
+                <div v-for="group in hours" :key="group.time">
+                    <dt>週{{ group.weekdays }}</dt>
+                    <dd>{{ group.time }}</dd>
+                </div>
+                <div><dt>週日</dt><dd>休診（1/31 早、午診除外）</dd></div>
+            </dl>
+        </header>
 
-                <aside class="hours-panel">
-                    <p>一般門診時間</p>
-                    <dl>
-                        <div>
-                            <dt>週一、四、五</dt>
-                            <dd>10:00 - 21:30</dd>
-                        </div>
-                        <div>
-                            <dt>週二</dt>
-                            <dd>13:00 - 21:00</dd>
-                        </div>
-                        <div>
-                            <dt>週三、六</dt>
-                            <dd>10:00 - 18:00</dd>
-                        </div>
-                        <div>
-                            <dt>週日</dt>
-                            <dd>休診（1/31 早、午診除外）</dd>
-                        </div>
-                    </dl>
+        <div class="lookup-bar">
+            <div class="schedule-wrap">
+                <div class="lookup-tabs" role="tablist" aria-label="班表查詢方式"
+                    @keydown.left.prevent="moveTab(!byDoctor)" @keydown.right.prevent="moveTab(!byDoctor)"
+                    @keydown.home.prevent="moveTab(false)" @keydown.end.prevent="moveTab(true)">
+                    <button id="date-tab" ref="dateTab" role="tab" aria-controls="lookup-panel"
+                        :aria-selected="!byDoctor" :tabindex="byDoctor ? -1 : 0" @click="byDoctor = false">
+                        <i class="bi bi-calendar4" aria-hidden="true"></i>依日期查詢
+                    </button>
+                    <button id="doctor-tab" ref="doctorTab" role="tab" aria-controls="lookup-panel"
+                        :aria-selected="byDoctor" :tabindex="byDoctor ? 0 : -1" @click="byDoctor = true">
+                        <i class="bi bi-person" aria-hidden="true"></i>依醫師查詢
+                    </button>
+                </div>
+                <aside class="schedule-notice" aria-label="門診公告">
+                    <p>1/1（元旦）、1/3、1/10、1/17、1/24 全日休診。</p>
+                    <p>1/31（日）補開早診及午診，晚診休診。</p>
                 </aside>
-            </section>
-
-            <section class="schedule-notice">
-                <i class="bi bi-info-circle"></i>
-                <div>
-                    <p>1/1（元旦）、1/3、1/10、1/17、1/24 全日休診。1/31（日）補開早診及午診，晚診休診。</p>
-                    <p>醫師姓名旁標示的時間為該醫師休診時段，其餘排班時間照常看診。</p>
-                    <p>實際門診仍以院內公告與電話確認為準。</p>
-                </div>
-                <a href="tel:0223633016">02-2363-3016</a>
-            </section>
-
-            <section class="desktop-schedule" aria-label="2027 年 1 月桌機版獸醫師班表">
-                <article v-for="week in weeks" :key="week.id" class="week-card">
-                    <header class="week-heading">
-                        <p>{{ week.label }}</p>
-                        <span>{{ week.range }}</span>
-                    </header>
-
-                    <div class="table-scroll" tabindex="0" role="region" :aria-label="week.label + '班表，可左右捲動'">
-                        <table class="schedule-table">
-                            <thead>
-                                <tr>
-                                    <th class="period-heading">時段</th>
-                                    <th v-for="day in week.days" :key="day.date">
-                                        <span>{{ day.weekday }}</span>
-                                        <strong>{{ day.date }}</strong>
-                                    </th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr v-for="period in periods" :key="period.key">
-                                    <th class="period">{{ period.label }}</th>
-                                    <td v-for="day in week.days" :key="day.date + period.key"
-                                        :class="{ closed: isClosed(day, period.key) }">
-                                        <div v-for="doctor in day.shifts[period.key]" :key="doctor.name" class="doctor">
-                                            {{ doctor.name }}
-                                            <small v-if="doctor.leave" class="leave-time">{{ doctor.leave }} 休診</small>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </article>
-            </section>
-
-            <section class="mobile-schedule" aria-label="2027 年 1 月手機版獸醫師班表">
-                <article v-for="day in days" :key="day.date" class="day-card">
-                    <header>
-                        <div>
-                            <p>{{ day.weekday }}</p>
-                            <h2>{{ day.date }}</h2>
+            </div>
+        </div>
+        <div class="schedule-wrap">
+            <section id="lookup-panel" ref="panel" role="tabpanel" tabindex="-1"
+                :aria-labelledby="byDoctor ? 'doctor-tab' : 'date-tab'"
+                :class="['lookup-layout', byDoctor ? 'doctor-view' : 'date-view']">
+                <template v-if="byDoctor">
+                    <div class="doctor-picker">
+                        <h2 id="doctor-label">選擇醫師</h2>
+                        <div role="group" aria-labelledby="doctor-label" class="doctor-list">
+                            <button v-for="doctor in doctors" :key="doctor" :aria-pressed="doctor === selectedDoctor"
+                                @click="selectedDoctor = doctor">
+                                {{ doctor }}
+                            </button>
                         </div>
-                        <span v-if="isFullDayClosed(day)" class="closed-badge">全日休診</span>
-                    </header>
+                        <select v-model="selectedDoctor" aria-labelledby="doctor-label" class="form-select">
+                            <option v-for="doctor in doctors" :key="doctor" :value="doctor">{{ doctor }}</option>
+                        </select>
+                    </div>
 
-                    <div class="shift-list">
-                        <section v-for="period in periods" :key="period.key" class="shift-row"
-                            :class="{ closed: isClosed(day, period.key) }">
-                            <h3>{{ period.label }}</h3>
-                            <div>
-                                <span v-for="doctor in day.shifts[period.key]" :key="doctor.name" class="doctor">
+                    <div class="results">
+                        <div class="result-title">
+                            <h2 aria-live="polite" aria-atomic="true">{{ selectedDoctor }} <span>獸醫師</span></h2>
+                            <strong class="month-range">{{ month }}/1 – {{ month }}/{{ days.length }}</strong>
+                            <img :src="pets" alt="" class="schedule-pets">
+                        </div>
+
+                        <div class="month-columns">
+                            <table v-for="(rows, column) in monthColumns" :key="column" class="month-table"
+                                :aria-label="selectedDoctor + '獸醫師出診時段' + (rows.length ? '，' + rows[0].day.date + '至' + rows.at(-1).day.date : '')">
+                                <thead><tr>
+                                    <th scope="col">日期</th>
+                                    <th v-for="period in periods" :key="period.label" scope="col">
+                                        <i class="bi" :class="period.icon" aria-hidden="true"></i>{{ period.label }}
+                                    </th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr v-for="{ day, shifts } in rows" :key="day.number">
+                                        <th scope="row">
+                                            <button :aria-label="'查看' + day.date + '全部醫師'" @click="switchView(day)">
+                                                <span>{{ month }}/{{ day.number }}</span>{{ day.weekday }}
+                                                <small v-if="day.isExtra">補診</small>
+                                            </button>
+                                        </th>
+                                        <td v-for="(shift, index) in shifts" :key="index">
+                                            <i class="bi" :class="shift ? 'bi-check-lg' : 'bi-dash-lg'" aria-hidden="true"></i>
+                                            <span class="visually-hidden">{{ shift ? '看診' : '未排診' }}</span>
+                                            <small v-if="shift?.leave" class="leave-time"><span>{{ shift.leave }}</span> 休診</small>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="!rows.length"><td colspan="4" class="empty-month">
+                                        {{ selectedDoctor }}獸醫師本月未排診
+                                    </td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="legend">
+                            <span><i class="bi bi-check-lg" aria-hidden="true"></i>看診</span>
+                            <span><i class="bi bi-dash-lg" aria-hidden="true"></i>未排診</span>
+                        </div>
+                    </div>
+                </template>
+
+                <template v-else>
+                    <div class="month-picker">
+                        <h2>{{ year }} 年 {{ month }} 月</h2>
+                        <div class="weekdays" aria-hidden="true">
+                            <span v-for="day in '一二三四五六日'" :key="day">{{ day }}</span>
+                        </div>
+                        <div class="dates" role="group" aria-label="選擇日期"
+                            @keydown.left.prevent="moveDate($event, -1)" @keydown.right.prevent="moveDate($event, 1)"
+                            @keydown.up.prevent="moveDate($event, -7)" @keydown.down.prevent="moveDate($event, 7)">
+                            <button v-for="day in days" :key="day.number"
+                                :style="day.number === 1 ? { gridColumnStart: firstColumn + 1 } : null"
+                                :aria-pressed="day.number === selectedNumber"
+                                :tabindex="day.number === selectedNumber ? 0 : -1"
+                                :aria-label="day.date + day.weekday + (day.isClosed ? '全日休診' : day.isExtra ? '補診' : '')"
+                                :class="{ closed: day.isClosed }" @click="selectedNumber = day.number">
+                                {{ day.number }}<i v-if="day.isExtra" class="bi bi-circle-fill" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="results">
+                        <div class="result-title">
+                            <h2 aria-live="polite">{{ month }} 月 {{ selectedNumber }} 日 <span>{{ selectedDay.weekday }}</span></h2>
+                            <img :src="pets" alt="" class="schedule-pets">
+                        </div>
+                        <div class="day-toolbar">
+                            <strong>{{ dayHours }}</strong>
+                            <div class="day-nav">
+                                <button :disabled="selectedNumber === 1" @click="selectedNumber--">
+                                    <i class="bi bi-chevron-left" aria-hidden="true"></i>前一日
+                                </button>
+                                <button :disabled="selectedNumber === days.length" @click="selectedNumber++">
+                                    後一日<i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div v-for="(period, index) in periods" :key="period.label" class="session">
+                            <h3><i class="bi" :class="period.icon" aria-hidden="true"></i>{{ period.label }}</h3>
+                            <div class="roster">
+                                <span v-if="!selectedDay.shifts[index].length">休診</span>
+                                <button v-for="doctor in selectedDay.shifts[index]" :key="doctor.name"
+                                    :aria-label="doctor.name + (doctor.leave ? ' ' + doctor.leave + ' 休診' : '') + '，查看醫師班表'"
+                                    @click="switchView(selectedDay, doctor.name)">
                                     {{ doctor.name }}
                                     <small v-if="doctor.leave" class="leave-time">{{ doctor.leave }} 休診</small>
-                                </span>
+                                </button>
                             </div>
-                        </section>
+                        </div>
                     </div>
-                </article>
+                </template>
             </section>
+            <div class="schedule-footnote">
+                <p v-if="byDoctor">橘色標示為該醫師的休診時段，其餘排班時間照常看診。</p>
+                <p v-else>醫師姓名旁標示的時間為該醫師休診時段，其餘排班時間照常看診。</p>
+                <p>班表如有臨時異動，請於來院前電話確認。實際門診仍以院內公告與電話確認為準。</p>
+            </div>
         </div>
     </main>
 </template>
 
-<script setup>
-const periods = [
-    { key: 'morning', label: '早診' },
-    { key: 'afternoon', label: '午診' },
-    { key: 'evening', label: '晚診' },
-]
-
-const closed = ['休診']
-
-const rawDays = [
-    ['1月1日', '週五', closed, closed, closed],
-    ['1月2日', '週六', ['洪榮偉', '林　正', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '林　正', '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月3日', '週日', closed, closed, closed],
-    ['1月4日', '週一', ['林　正', '顏士容', '陳詩婷'], ['林　正', '顏士容', { name: '陳詩婷', leave: '14:00–16:00' }], ['林　正', '顏士容']],
-    ['1月5日', '週二', closed, ['顏士容', '陳詩婷', '陳炫甄', '陳品齊'], ['顏士容', '陳炫甄', '陳品齊']],
-    ['1月6日', '週三', ['李繼忠', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['李繼忠', '吳冠勳', { name: '陳詩婷', leave: '14:00–16:00' }, '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月7日', '週四', ['林　正', '陳品齊', '高啟聖'], ['林　正', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '陳炫甄', '高啟聖']],
-    ['1月8日', '週五', ['林　正', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['顏士容', '陳詩婷', '高啟聖']],
-    ['1月9日', '週六', ['林　正', '顏士容', '吳冠勳', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '顏士容', '吳冠勳', '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月10日', '週日', closed, closed, closed],
-    ['1月11日', '週一', ['林　正', '顏士容', '吳冠勳', '陳詩婷'], ['林　正', '顏士容', '吳冠勳', { name: '陳詩婷', leave: '14:00–16:00' }], ['林　正', '顏士容', '吳冠勳']],
-    ['1月12日', '週二', closed, ['洪榮偉', '顏士容', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊'], ['洪榮偉', '顏士容', '吳冠勳', '陳炫甄', '陳品齊']],
-    ['1月13日', '週三', ['李繼忠', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['李繼忠', '吳冠勳', { name: '陳詩婷', leave: '14:00–16:00' }, '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月14日', '週四', ['林　正', '吳冠勳', '陳詩婷', '陳炫甄', '高啟聖'], ['林　正', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '吳冠勳', '陳詩婷', '陳品齊', '高啟聖']],
-    ['1月15日', '週五', ['洪榮偉', '林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['顏士容', '陳詩婷', '高啟聖']],
-    ['1月16日', '週六', ['洪榮偉', '林　正', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '林　正', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月17日', '週日', closed, closed, closed],
-    ['1月18日', '週一', ['林　正', '顏士容', '吳冠勳'], ['林　正', '顏士容', '吳冠勳'], ['林　正', '顏士容', '吳冠勳']],
-    ['1月19日', '週二', closed, ['洪榮偉', '顏士容', '吳冠勳', '陳炫甄', '陳品齊'], ['洪榮偉', '顏士容', '吳冠勳', '陳炫甄', '陳品齊']],
-    ['1月20日', '週三', ['李繼忠', '吳冠勳', '陳炫甄', '陳品齊', '高啟聖'], ['李繼忠', '吳冠勳', '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月21日', '週四', ['林　正', '吳冠勳', '陳詩婷', '陳品齊', '高啟聖'], ['林　正', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '吳冠勳', '陳詩婷', '陳炫甄', '高啟聖']],
-    ['1月22日', '週五', ['洪榮偉', '林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['顏士容', '陳詩婷', '高啟聖']],
-    ['1月23日', '週六', ['洪榮偉', '林　正', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '林　正', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月24日', '週日', closed, closed, closed],
-    ['1月25日', '週一', ['林　正', { name: '顏士容', leave: '11:30–14:00' }, '吳冠勳', '陳詩婷'], ['林　正', '顏士容', '吳冠勳', { name: '陳詩婷', leave: '14:00–16:00' }], ['林　正', '顏士容', '吳冠勳']],
-    ['1月26日', '週二', closed, ['洪榮偉', '顏士容', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊'], ['洪榮偉', '顏士容', '吳冠勳', '陳炫甄', { name: '陳品齊', leave: '17:00–19:00' }]],
-    ['1月27日', '週三', ['李繼忠', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['李繼忠', '吳冠勳', { name: '陳詩婷', leave: '14:00–16:00' }, '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月28日', '週四', ['林　正', '吳冠勳', '陳詩婷', '陳炫甄', '高啟聖'], ['林　正', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '吳冠勳', '陳詩婷', '陳品齊', '高啟聖']],
-    ['1月29日', '週五', ['洪榮偉', '林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '林　正', '顏士容', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['顏士容', '陳詩婷', '高啟聖']],
-    ['1月30日', '週六', ['洪榮偉', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], ['洪榮偉', '顏士容', '陳炫甄', '陳品齊', '高啟聖'], closed],
-    ['1月31日', '週日', ['林　正', '顏士容', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], ['林　正', '顏士容', '吳冠勳', '陳詩婷', '陳炫甄', '陳品齊', '高啟聖'], closed],
-]
-
-const toRoster = shift => shift.map(entry => typeof entry === 'string' ? { name: entry } : entry)
-
-const days = rawDays.map(([date, weekday, morning, afternoon, evening]) => ({
-    date,
-    weekday,
-    shifts: { morning: toRoster(morning), afternoon: toRoster(afternoon), evening: toRoster(evening) },
-}))
-
-// Calendar weeks run Monday through Sunday.
-const weeks = [[0, 3], [3, 10], [10, 17], [17, 24], [24, 31]].map(([start, end], index) => {
-    const weekDays = days.slice(start, end)
-    return {
-        id: index + 1,
-        label: `第 ${index + 1} 週`,
-        range: `${weekDays[0].date} - ${weekDays[weekDays.length - 1].date}`,
-        days: weekDays,
-    }
-})
-
-const isClosed = (day, period) => day.shifts[period].some(doctor => doctor.name === '休診')
-const isFullDayClosed = day => periods.every(period => isClosed(day, period.key))
-</script>
-
-<style scoped>
-.schedule-page {
-    padding: 7.5rem 0 5rem;
-    background: #f4f8f6;
-    color: #173b3d;
-}
-
-.schedule-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 2rem;
-    align-items: end;
-    margin-bottom: 1.25rem;
-    padding: 2.2rem;
-    border-radius: 0.5rem;
-    background: #ffffff;
-    border-top: 5px solid #006b70;
-    box-shadow: 0 1rem 2.5rem rgba(19, 79, 78, 0.08);
-}
-
-.schedule-label,
-.hours-panel>p,
-.week-heading p {
-    color: #69964a;
-    font-size: 0.82rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.schedule-hero h1 {
-    margin: 0.4rem 0 0;
-    color: #006b70;
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    font-weight: 900;
-    line-height: 1.12;
-}
-
-.schedule-intro {
-    max-width: 720px;
-    margin: 1rem 0 0;
-    color: #527173;
-    line-height: 1.8;
-}
-
-.hours-panel {
-    padding: 1.1rem 1.2rem;
-    border-radius: 0.4rem;
-    background: #edf5ec;
-}
-
-.hours-panel dl {
-    display: grid;
-    gap: 0.45rem;
-    margin: 0.7rem 0 0;
-}
-
-.hours-panel dl>div {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.hours-panel dt,
-.hours-panel dd {
-    color: #285d60;
-    font-size: 0.88rem;
-    font-weight: 800;
-}
-
-.hours-panel dd {
-    margin: 0;
-}
-
-.schedule-notice {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 1.5rem;
-    padding: 0.95rem 1rem;
-    border-left: 4px solid #69964a;
-    background: #e7f1e5;
-    color: #3c6868;
-}
-
-.schedule-notice p {
-    margin: 0;
-    line-height: 1.7;
-}
-
-.schedule-notice a {
-    margin-left: auto;
-    color: #006b70;
-    font-weight: 900;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.week-card {
-    margin-top: 1rem;
-    overflow: hidden;
-    border: 1px solid rgba(29, 105, 101, 0.18);
-    border-radius: 0.5rem;
-    background: #ffffff;
-}
-
-.week-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.9rem 1rem;
-    border-bottom: 1px solid rgba(29, 105, 101, 0.12);
-}
-
-.week-heading p,
-.week-heading span {
-    margin: 0;
-}
-
-.week-heading span {
-    color: #527173;
-    font-size: 0.9rem;
-    font-weight: 800;
-}
-
-.table-scroll {
-    overflow-x: auto;
-}
-
-.schedule-table {
-    width: 100%;
-    min-width: 960px;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-.schedule-table th,
-.schedule-table td {
-    border: 1px solid rgba(29, 105, 101, 0.12);
-    padding: 0.8rem 0.45rem;
-    text-align: center;
-    vertical-align: middle;
-}
-
-.schedule-table thead th {
-    background: #e5f0e2;
-}
-
-.schedule-table thead span,
-.schedule-table thead strong {
-    display: block;
-}
-
-.schedule-table thead span {
-    color: #69964a;
-    font-size: 0.76rem;
-}
-
-.schedule-table thead strong {
-    color: #285d60;
-    font-size: 0.95rem;
-}
-
-.period-heading,
-.period {
-    width: 62px;
-}
-
-.period {
-    background: #f3f8f1;
-    color: #285d60;
-    font-weight: 900;
-}
-
-.doctor {
-    color: #006b70;
-    font-size: 0.88rem;
-    font-weight: 800;
-    line-height: 1.55;
-    white-space: normal;
-}
-
-.doctor:has(.leave-time) {
-    width: fit-content;
-    padding: 0 0.3rem;
-    border-radius: 0.25rem;
-    background: #fff3e6;
-    color: #99451f;
-}
-
-.schedule-table .doctor:has(.leave-time) {
-    margin: 0.15rem auto;
-}
-
-.leave-time {
-    display: block;
-    font-size: 0.78rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.closed {
-    background: #f7faf5;
-}
-
-.closed .doctor {
-    color: #7d948d;
-}
-
-.mobile-schedule {
-    display: none;
-}
-
-@media (max-width: 991px) {
-    .schedule-hero {
-        grid-template-columns: 1fr;
-        align-items: start;
-    }
-
-    .desktop-schedule {
-        display: none;
-    }
-
-    .mobile-schedule {
-        display: grid;
-        gap: 0.85rem;
-    }
-
-    .day-card {
-        padding: 1rem;
-        border: 1px solid rgba(29, 105, 101, 0.18);
-        border-radius: 0.45rem;
-        background: #ffffff;
-    }
-
-    .day-card header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid rgba(29, 105, 101, 0.12);
-    }
-
-    .day-card header p {
-        margin: 0;
-        color: #69964a;
-        font-size: 0.8rem;
-        font-weight: 900;
-    }
-
-    .day-card h2 {
-        margin: 0.15rem 0 0;
-        color: #006b70;
-        font-size: 1.2rem;
-        font-weight: 900;
-    }
-
-    .closed-badge {
-        padding: 0.35rem 0.65rem;
-        border-radius: 999px;
-        background: #edf3ec;
-        color: #6c807b;
-        font-size: 0.78rem;
-        font-weight: 900;
-    }
-
-    .shift-list {
-        display: grid;
-        gap: 0.55rem;
-        margin-top: 0.75rem;
-    }
-
-    .shift-row {
-        display: grid;
-        grid-template-columns: 52px minmax(0, 1fr);
-        gap: 0.7rem;
-        padding: 0.65rem 0.7rem;
-        border-radius: 0.35rem;
-        background: #f5f9f4;
-    }
-
-    .shift-row h3 {
-        margin: 0;
-        color: #527173;
-        font-size: 0.9rem;
-        font-weight: 900;
-    }
-
-    .shift-row div {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem 0.65rem;
-    }
-
-    .shift-row .doctor {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        column-gap: 0.3rem;
-        font-size: 0.9rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .schedule-page {
-        padding: 5.75rem 0 3.5rem;
-    }
-
-    .schedule-hero {
-        padding: 1.35rem;
-    }
-
-    .schedule-hero h1 {
-        font-size: 2.15rem;
-    }
-
-    .schedule-notice {
-        align-items: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .schedule-notice a {
-        width: 100%;
-        margin-left: 1.65rem;
-    }
-}
-</style>
+<style scoped src="./doctor-schedule.css"></style>

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
+import { routeLocationKey } from 'vue-router'
+import { doctors, firstColumn, initialDay } from './data/doctorSchedule.js'
 
 // Independently transcribed doctor rows from the supplied January 2027 sheet.
 // Blue and black stars both mean working; green 特 marks are not clinic shifts.
@@ -23,72 +25,98 @@ const leaveTimes = {
     '26-晚-陳品齊': '17:00–19:00',
 }
 
-let server, html, cards
-const text = value => value.replace(/<[^>]*>/g, '').trim()
-const names = value => [...value.matchAll(/<(span|div)\b[^>]*class="doctor"[^>]*>([\s\S]*?)<\/\1>/g)]
-    .map(match => text(match[2]).replace(/\s/g, ''))
+let server, Schedule
+const text = html => html.replace(/<[^>]+>|\s/g, '')
+
+async function render(day, doctor) {
+    const app = createSSRApp(Schedule)
+    app.provide(routeLocationKey, { query: { day: String(day), doctor } })
+    return renderToString(app)
+}
+
 before(async () => {
     server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
-    const { default: Schedule } = await server.ssrLoadModule('/src/components/DoctorSchedule.vue')
-    html = await renderToString(createSSRApp(Schedule))
-    cards = [...html.matchAll(/<article[^>]*class="day-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1])
+    Schedule = (await server.ssrLoadModule('/src/components/DoctorSchedule.vue')).default
 })
 after(async () => { await server?.close() })
 
-test('January schedule renders all 31 dates in order with the actual weekdays', () => {
-    assert.match(html, /<h1[^>]*>2027 年 1 月獸醫師班表<\/h1>/)
-    assert.equal(cards.length, 31)
-    cards.forEach((card, index) => {
-        assert.equal(text(card.match(/<h2[^>]*>(.*?)<\/h2>/)[1]), `1月${index + 1}日`)
-        const weekday = '日一二三四五六'[new Date(Date.UTC(2027, 0, index + 1)).getUTCDay()]
-        assert.match(card, new RegExp(`週${weekday}`))
-    })
-})
-
-test('shifts match the January roster with leave limited to the specified time ranges', () => {
-    assert.equal(cards.length, 31)
-    cards.forEach((card, index) => {
-        const shifts = [...card.matchAll(/<section[^>]*class="[^"]*\bshift-row\b[^"]*"[^>]*>([\s\S]*?)<\/section>/g)]
-        assert.equal(shifts.length, 3)
-        shifts.forEach((shift, periodIndex) => {
-            const period = '早午晚'[periodIndex]
-            const expected = Object.entries(roster).filter(([, days]) => days[index + 1]?.includes(period)).map(([doctor]) => {
-                const time = leaveTimes[`${index + 1}-${period}-${doctor}`]
-                return doctor + (time ? `${time}休診` : '')
-            }).sort()
-            assert.deepEqual(names(shift[1]).sort(), expected.length ? expected : ['休診'], `1/${index + 1} ${period}診`)
-        })
-    })
-})
-
-test('the notice and calendar distinguish full closures from the extra clinics on January 31', () => {
-    const closedDays = cards.flatMap((card, index) => card.includes('全日休診') ? [index + 1] : [])
-    assert.deepEqual(closedDays, [1, 3, 10, 17, 24])
-    assert.match(html, /週日<\/dt>[\s\S]*?休診（1\/31 早、午診除外）/)
+test('the date tab defaults to Taipei today within January and a clinic day outside it', async () => {
+    assert.equal(initialDay(new Date('2026-12-31T15:59Z')), 2)
+    assert.equal(initialDay(new Date('2026-12-31T16:00Z')), 1)
+    assert.equal(initialDay(new Date('2027-01-24T16:00Z')), 25)
+    const html = await render()
+    assert.match(html, /id="date-tab"[^>]+aria-selected="true"/)
+    assert.ok(text(html).includes('2027年1月獸醫師班表'))
     assert.match(html, /1\/1（元旦）、1\/3、1\/10、1\/17、1\/24 全日休診/)
     assert.match(html, /1\/31（日）補開早診及午診，晚診休診/)
     assert.match(html, /醫師姓名旁標示的時間為該醫師休診時段，其餘排班時間照常看診。/)
-    assert.doesNotMatch(html, /2026 年 12 月|班表待公告/)
+    assert.match(html, /休診（1\/31 早、午診除外）/)
+    assert.doesNotMatch(html, /請假|2026 年 12 月|班表待公告/)
 })
 
-test('desktop weeks follow calendar boundaries and expose the same roster as mobile', () => {
-    const tables = [...html.matchAll(/<table[^>]*class="schedule-table"[^>]*>([\s\S]*?)<\/table>/g)]
-    assert.equal(tables.length, 5)
-    const ranges = [[1, 3], [4, 10], [11, 17], [18, 24], [25, 31]]
-    tables.forEach((table, index) => {
-        const dates = [...table[1].matchAll(/<strong[^>]*>(.*?)<\/strong>/g)].map(match => text(match[1]))
-        const [first, last] = ranges[index]
-        assert.deepEqual(dates, Array.from({ length: last - first + 1 }, (_, offset) => `1月${first + offset}日`))
-        const rows = [...table[1].matchAll(/<tbody[^>]*>([\s\S]*?)<\/tbody>/g)][0][1]
-        const periods = [...rows.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
-        assert.equal(periods.length, 3)
-        periods.forEach((row, period) => {
-            const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)]
-            assert.equal(cells.length, dates.length)
-            cells.forEach((cell, offset) => {
-                const mobile = [...cards[first + offset - 1].matchAll(/<section[^>]*class="[^"]*\bshift-row\b[^"]*"[^>]*>([\s\S]*?)<\/section>/g)][period][1]
-                assert.deepEqual(names(cell[1]), names(mobile), `${dates[offset]} ${'早午晚'[period]}診`)
-            })
-        })
+test('the month calendar has all 31 dates, their correct weekdays and closures', async () => {
+    const html = await render(1)
+    const labels = [...html.matchAll(/aria-label="(1月\d+日週.[^"]*)"/g)].map(match => match[1])
+    assert.equal(labels.length, 31)
+    assert.equal(firstColumn, 4)
+    labels.forEach((label, index) => {
+        const day = index + 1
+        const weekday = '日一二三四五六'[new Date(Date.UTC(2027, 0, day)).getUTCDay()]
+        const status = [1, 3, 10, 17, 24].includes(day) ? '全日休診' : day === 31 ? '補診' : ''
+        assert.equal(label, `1月${day}日週${weekday}${status}`)
     })
+    assert.match(html, /<strong[^>]*>全日休診<\/strong>/)
+    assert.match(await render(31), /<strong[^>]*>補開早診及午診，晚診休診<\/strong>/)
+})
+
+test('all 93 daily sessions match the vet roster and only the indicated hours are marked closed', async () => {
+    for (let day = 1; day <= 31; day++) {
+        const html = await render(day)
+        const shifts = [...html.matchAll(/<div class="roster"[^>]*>([\s\S]*?)<\/div>/g)]
+        assert.equal(shifts.length, 3)
+        shifts.forEach((shift, i) => {
+            const period = '早午晚'[i]
+            const expected = Object.entries(roster).filter(([, dates]) => dates[day]?.includes(period)).map(([doctor]) => {
+                const time = leaveTimes[`${day}-${period}-${doctor}`]
+                return doctor + (time ? `${time}休診` : '')
+            })
+            assert.equal(text(shift[1]), expected.join('') || '休診', `1/${day} ${period}診`)
+        })
+    }
+})
+
+test('each doctor’s monthly table shows all scheduled dates, including partial closures, without week controls', async () => {
+    assert.deepEqual(doctors.map(name => name.replace(/\s/g, '')), Object.keys(roster))
+    for (const [doctor, dates] of Object.entries(roster)) {
+        const html = await render(11, doctor)
+        assert.match(html, /id="doctor-tab"[^>]+aria-selected="true"/)
+        assert.ok(text(html).includes('1/1–1/31'))
+        assert.doesNotMatch(html, /上一週|下一週|本週未排診/)
+        const expectedDays = Object.keys(dates).map(Number)
+        const columns = [...html.matchAll(/<tbody[^>]*>([\s\S]*?)<\/tbody>/g)].map(match => match[1])
+        const split = Math.floor(expectedDays.length / 2)
+        assert.deepEqual(columns.map(column => (column.match(/<tr\b/g) || []).length),
+            [split, expectedDays.length - split], doctor)
+        const body = columns.join('')
+        const rows = [...body.matchAll(/<tr[^>]*><th[^>]*>[\s\S]*?查看1月(\d+)日全部醫師([\s\S]*?)<\/tr>/g)]
+        assert.deepEqual(rows.map(row => Number(row[1])), expectedDays, `${doctor}, all dates`)
+        for (const [, day, row] of rows) {
+            const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)]
+            assert.equal(cells.length, 3)
+            cells.forEach((cell, i) => {
+                const period = '早午晚'[i]
+                const time = leaveTimes[`${day}-${period}-${doctor}`]
+                const status = dates[day].includes(period) ? '看診' : '未排診'
+                assert.equal(text(cell[1]), status + (time ? time + '休診' : ''), `${doctor} 1/${day} ${period}診`)
+            })
+        }
+    }
+})
+
+test('the day in a doctor link does not limit results to a single week', async () => {
+    const monthView = await render(1, '顏士容')
+    assert.equal(await render(25, '顏士容'), monthView)
+    assert.equal(await render(31, '顏士容'), monthView)
+    assert.match(monthView, /補診/)
+    assert.ok(text(monthView).includes('11:30–14:00休診'))
 })

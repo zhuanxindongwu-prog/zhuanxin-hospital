@@ -1,0 +1,420 @@
+.schedule-page {
+    --accent: #005e60;
+    --leaf: #476c33;
+    --pale: #eaf2e6;
+    --rule: #d3e0da;
+    --exception: #a63d0c;
+    --header-height: 89px;
+    padding: var(--header-height) 0 4rem;
+    font: 1rem/1.55 var(--ed-sans);
+    color: var(--brand-ink);
+    background: white;
+    font-variant-numeric: tabular-nums;
+}
+
+.schedule-page :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+.schedule-page :is(h1, h2) { font-family: var(--ed-serif); font-weight: 800; }
+.schedule-page button {
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    touch-action: manipulation;
+}
+.schedule-page button:disabled { opacity: .36; cursor: default; }
+.schedule-page :is(button, select, a):focus-visible { outline: 3px solid var(--brand-secondary); outline-offset: 1px; }
+.schedule-page .bi { line-height: 1; display: inline-grid; place-items: center; flex-shrink: 0; }
+.schedule-page .bi::before { vertical-align: 0; }
+.schedule-wrap { margin-inline: auto; width: min(93.8%, 1396px); }
+
+/* The title, contact and disclosure share a line above the two lookup modes. */
+.schedule-banner, .schedule-banner h1, .clinic-info, .clinic-phone,
+.clinic-info .hours-toggle, .lookup-bar .schedule-wrap, .lookup-tabs, .lookup-tabs button {
+    display: flex;
+    align-items: center;
+}
+.schedule-banner {
+    min-height: clamp(88px, 7.45vw, 111px);
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem .5rem;
+}
+.schedule-banner h1 {
+    gap: .63em;
+    font-size: clamp(1.9rem, 3.54vw, 3.3rem);
+    line-height: 1.13;
+    letter-spacing: .04em;
+}
+.schedule-banner h1 span {
+    font-size: .94em;
+    letter-spacing: .015em;
+    border-right: 1px solid #aab8b3;
+    padding-right: .75em;
+}
+.clinic-info { white-space: nowrap; font-size: clamp(1.05rem, 1.52vw, 1.42rem); gap: 1.48em; }
+.clinic-phone {
+    min-height: 44px;
+    gap: .63em;
+    color: var(--brand-secondary-dark);
+    font-size: 1.1em;
+    font-weight: 650;
+    text-decoration: none;
+}
+.clinic-phone .bi { font-size: 1.12em; }
+.clinic-phone:hover { text-decoration: underline; text-underline-offset: .2em; }
+.clinic-info .hours-toggle {
+    min-height: 40px;
+    padding-left: 1.55em;
+    gap: .5em;
+    color: var(--leaf);
+    font-weight: 700;
+    letter-spacing: .055em;
+    border-left: 1px solid #aab8b3;
+}
+.clinic-info .hours-toggle .bi { font-size: .88em; }
+#clinic-hours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-top: 1px solid var(--rule); padding: 1rem .5rem; }
+#clinic-hours dt { color: var(--leaf); }
+.lookup-bar { background: var(--pale); }
+.lookup-bar .schedule-wrap { min-height: clamp(80px, 6.4vw, 95px); }
+.lookup-tabs { gap: .55em; font-size: clamp(1.12rem, 1.7vw, 1.58rem); }
+.lookup-tabs button {
+    justify-content: center;
+    gap: .52em;
+    min-height: 3.1em;
+    border-bottom: .2em solid transparent;
+    padding: 0 1em;
+    letter-spacing: .05em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.lookup-tabs .bi { font-size: 1.2em; -webkit-text-stroke: .45px; }
+.lookup-tabs .bi-person { font-size: 1.42em; }
+.lookup-tabs button[aria-selected=true] {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+}
+.schedule-notice {
+    margin: .65em 0 .65em clamp(1.2rem, 2.35vw, 2.2rem);
+    padding-left: clamp(1.2rem, 2vw, 1.85rem);
+    border-left: 1px solid #a5b79e;
+    font-size: clamp(1rem, 1.45vw, 1.35rem);
+    line-height: 1.45;
+    letter-spacing: .035em;
+    text-wrap: pretty;
+}
+
+/* Picker and results */
+.lookup-layout {
+    display: grid;
+    grid-template-columns: 19.25% minmax(0, 1fr);
+    gap: 2.7%;
+    margin-top: clamp(1.4rem, 2.8vw, 2.6rem);
+    outline: none;
+    scroll-margin-top: 0;
+}
+.doctor-picker, .month-picker { border-right: 1px solid var(--rule); padding-right: min(1.75vw, 26px); }
+.doctor-picker h2 {
+    color: var(--leaf);
+    font-size: clamp(1.25rem, 2vw, 1.86rem);
+    line-height: 1.15;
+    letter-spacing: .06em;
+    padding-left: .44em;
+    margin-bottom: .48em;
+}
+.doctor-picker select { display: none; }
+.doctor-list button {
+    display: block;
+    width: 100%;
+    min-height: clamp(47px, 3.86vw, 57px);
+    border-bottom: 1px solid var(--rule);
+    padding: .4em 0 .4em 1.1em;
+    text-align: left;
+    font-size: clamp(1.1rem, 1.48vw, 1.38rem);
+    font-weight: 550;
+    letter-spacing: .08em;
+}
+.doctor-list button[aria-pressed=true] {
+    color: white;
+    font-weight: 700;
+    background: var(--ed-forest);
+}
+.result-title {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(1rem, 2.5vw, 2.4rem);
+    border-bottom: 2px solid var(--brand-secondary);
+    padding: 0 1.1rem .75rem .75rem;
+}
+.result-title h2 {
+    color: var(--accent);
+    font-size: clamp(2rem, 3.7vw, 3.45rem);
+    line-height: 1.08;
+    letter-spacing: .035em;
+}
+.result-title h2 span { color: var(--brand-ink); font: 700 .62em/1.3 var(--ed-sans); }
+.schedule-pets {
+    width: min(28%, 245px);
+    height: auto;
+    aspect-ratio: 3.5;
+    align-self: flex-end;
+    margin: -1rem 0 0 auto;
+}
+.month-range {
+    padding-left: 1.3em;
+    border-left: 1px solid #779990;
+    font-size: clamp(1.2rem, 1.87vw, 1.75rem);
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--brand-secondary-dark);
+}
+.schedule-footnote { font-size: .94rem; color: var(--ed-muted); text-align: center; margin-top: 3.5rem; }
+.leave-time { display: block; color: var(--exception); font-weight: 650; }
+
+/* Each table reads top to bottom. Let the shorter column fill the same height. */
+.month-columns {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 3.35%;
+    margin-top: clamp(1.3rem, 2.5vw, 2.35rem);
+}
+.month-table {
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: center;
+    font-size: clamp(1rem, 1.38vw, 1.28rem);
+}
+.month-table :is(th, td) {
+    height: 44px;
+    line-height: 1.3;
+    padding: 0;
+    vertical-align: middle;
+    border-bottom: 1px solid #d2d9d5;
+}
+.month-table tr > :first-child { width: 30%; text-align: left; padding-left: 1em; }
+.month-table thead th {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 1;
+    height: 48px;
+    background: var(--ed-forest);
+    color: white;
+    font-weight: 650;
+    letter-spacing: .045em;
+}
+.month-table thead th:first-child { border-radius: 5px 0 0 5px; }
+.month-table thead th:last-child { border-radius: 0 5px 5px 0; }
+.month-table thead .bi, .session .bi { vertical-align: middle; margin-right: .38em; font-size: 1.22em; }
+.month-table thead .bi-sunrise, .session .bi-sunrise { font-size: 1.5em; }
+.month-table th button {
+    min-height: 43px;
+    width: 100%;
+    text-align: left;
+    font-size: .92em;
+    font-weight: 500;
+    color: #374740;
+}
+.month-table th button span {
+    display: inline-block;
+    margin-right: .48em;
+    font-size: 1.18em;
+    font-weight: 650;
+    color: var(--brand-ink);
+}
+.month-table th small { color: var(--accent); font-size: .96em; font-weight: 700; margin-left: .25em; white-space: nowrap; }
+.month-table .leave-time { font-size: .78em; margin: .1em -.8em 0; }
+.month-table .leave-time span { white-space: nowrap; }
+.month-table td:has(.leave-time) { height: 63px; }
+.month-table tr .empty-month { text-align: center; height: 142px; padding: .85rem; color: var(--ed-muted); }
+.bi-check-lg, .bi-dash-lg { width: 1.62em; height: 1.62em; font-size: 1em; vertical-align: middle; }
+.bi-check-lg { background: #e6f1de; border-radius: 50%; color: var(--accent); }
+.bi-dash-lg { color: #858c88; font-size: 1.35em; }
+.bi-check-lg::before, .bi-dash-lg::before { -webkit-text-stroke: 1.4px currentColor; }
+.legend, .legend span { display: flex; align-items: center; }
+.legend {
+    font-size: clamp(1rem, 1.31vw, 1.22rem);
+    gap: 2rem;
+    margin-top: 1.4rem;
+    padding-bottom: .68rem;
+    border-bottom: 1px solid #c2cec8;
+}
+.legend span { gap: .5em; }
+
+/* Calendar and selected day */
+.date-view { grid-template-columns: 36% minmax(0, 1fr); }
+.month-picker { padding-right: 7%; }
+.month-picker h2 { margin-bottom: 1.4rem; font-size: clamp(1.9rem, 2.55vw, 2.5rem); letter-spacing: .04em; }
+.weekdays, .dates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+.weekdays { background: var(--pale); color: var(--leaf); font-size: 1.25rem; font-weight: 700; padding-block: .6rem; border-radius: 5px; }
+.dates { row-gap: .3rem; justify-items: center; margin-top: .6rem; }
+.dates button {
+    position: relative;
+    aspect-ratio: 1;
+    width: min(100%, 54px);
+    border-radius: 50%;
+    font: 600 1.44rem/1 var(--ed-serif);
+}
+.dates .bi { position: absolute; bottom: .24rem; left: calc(50% - 3px); font-size: 6px; color: var(--leaf); }
+.dates .closed { color: #757f7b; text-decoration: line-through; }
+.dates button[aria-pressed=true] { background: var(--brand-secondary); color: white; }
+.dates button[aria-pressed=true] .bi { color: white; }
+.day-toolbar, .day-nav, .day-nav button { display: flex; align-items: center; }
+.day-toolbar { gap: .5rem; justify-content: space-between; min-height: 76px; }
+.day-toolbar strong { color: var(--accent); font-size: 1.35rem; }
+.day-nav button { min-height: 44px; color: var(--accent); font-size: 1.12rem; gap: .5rem; font-weight: 600; white-space: nowrap; }
+.day-nav button + button { margin-left: 1.4rem; }
+.session { display: grid; grid-template-columns: 15% 1fr; align-items: center; min-height: 100px; border-top: 1px solid var(--rule); padding: 1rem 0; }
+.session:last-child { border-bottom: 1px solid var(--rule); }
+.session h3 { color: var(--leaf); font-size: 1.28rem; font-weight: 700; white-space: nowrap; }
+.roster { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem .25rem; text-align: center; border-left: 1px solid var(--rule); }
+.roster > span { color: var(--ed-muted); align-self: center; grid-column: 1/-1; padding: .45rem 0; }
+.roster button { min-height: 44px; font-weight: 600; font-size: 1.35rem; }
+.roster .leave-time { background: #fff2e4; width: fit-content; margin: .18rem auto 0; padding: .12rem .4rem; border-radius: 5px; font-size: .94rem; }
+
+@media (hover: hover) {
+    .lookup-tabs button:hover, .hours-toggle:hover, .month-table th button:hover, .roster button:hover { color: var(--brand-secondary); text-decoration: underline; text-underline-offset: .2em; }
+    .doctor-list button[aria-pressed=false]:hover, .dates button[aria-pressed=false]:hover { background: var(--pale); }
+    .month-table tbody tr:hover { background: #f8fbf7; }
+    .day-nav button:not(:disabled):hover { text-decoration: underline; text-underline-offset: .2em; }
+}
+
+@media (min-width: 1280px) {
+    .schedule-banner h1 span { font-size: .98em; }
+    .clinic-phone { font-size: 1.04em; }
+    .lookup-tabs button { padding-inline: .93em; }
+    .result-title { padding-bottom: .94rem; }
+    .result-title h2 { line-height: 1; }
+    .result-title h2 span { font-size: .65em; }
+    /* Leave enough space for the Sunday make-up clinic label on the right. */
+    .month-columns:has(table + table) { grid-template-columns: 47.15% minmax(0, 1fr); gap: 3.2%; }
+    .month-table + .month-table tr > :first-child { width: 31%; }
+}
+@media (max-width: 1279px) {
+    .schedule-page { --header-height: 81px; }
+    .month-table tr > :first-child { width: 31%; padding-left: .58em; }
+    .month-table th button span { margin-right: .32em; }
+    .month-table .leave-time { font-size: .79em; }
+    .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .session h3 { font-size: 1.1rem; }
+    .roster button { font-size: 1.18rem; }
+}
+@media (max-width: 1130px) {
+    .month-columns { gap: 2.6%; }
+    .month-table tr > :first-child { width: 32%; }
+    .month-table th button { font-size: .86em; }
+    .month-table .leave-time { margin-inline: -.35em; }
+    .month-table .leave-time span { display: block; }
+    .month-table thead .bi { margin-right: .22em; }
+    .month-table td:has(.leave-time) { height: 70px; }
+    .result-title { padding-inline: 0; }
+    .schedule-pets { margin-top: -.6rem; }
+    .doctor-list button { padding-left: .6em; }
+}
+@media (max-width: 1000px) {
+    .schedule-notice { letter-spacing: 0; font-size: .93rem; }
+    .lookup-tabs { gap: 0; }
+    .lookup-tabs button { padding-inline: .75em; }
+    .clinic-info { gap: 1em; }
+    .clinic-info .hours-toggle { padding-left: 1em; }
+    #clinic-hours { grid-template-columns: repeat(2, 1fr); }
+    .month-table tr > :first-child { padding-left: .32em; }
+    .month-table th small { display: block; margin-left: 0; }
+    .month-table thead .bi { font-size: 1.02em; }
+    .date-view { grid-template-columns: 41% minmax(0, 1fr); }
+    .month-picker { padding-right: 4%; }
+    .dates button { font-size: 1.2rem; }
+    .session { grid-template-columns: 22% 1fr; }
+    .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .day-toolbar strong { font-size: 1.05rem; }
+    .day-nav button { font-size: 1rem; gap: .25rem; }
+}
+@media (width < 53rem) {
+    .schedule-banner { padding: .7rem 0; min-height: 74px; }
+    .schedule-banner h1 { font-size: 1.65rem; gap: .45em; }
+    .schedule-banner h1 span { padding-right: .5em; }
+    .clinic-info { font-size: .95rem; }
+    .lookup-bar .schedule-wrap { flex-direction: column; align-items: stretch; min-height: 0; }
+    .lookup-tabs button { flex: 1; min-height: 48px; border-bottom-width: 3px; }
+    .schedule-notice { margin: 0; padding: .65rem 0; border-left: none; border-top: 1px solid #cddcc9; }
+    .lookup-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+    .doctor-picker, .month-picker { padding: 0; border: 0; }
+    .doctor-picker { display: flex; align-items: center; gap: 1rem; }
+    .doctor-picker h2 { margin: 0; padding: 0; font: 650 1.05rem var(--ed-sans); }
+    .doctor-list { display: none; }
+    .doctor-picker select { display: block; width: auto; flex: 1; min-height: 44px; color: var(--brand-ink); border-color: #a7c2b7; font-size: 1.05rem; }
+    .month-picker h2 { display: none; }
+    .dates { row-gap: 0; margin-top: .25rem; }
+    .dates button { width: min(100%, 44px); }
+    .weekdays { font-size: 1rem; padding-block: .3rem; }
+    .result-title { padding-bottom: .5rem; gap: 1.05rem; }
+    .schedule-pets { max-width: 164px; }
+    .month-range { padding-left: .92em; }
+    .month-columns { margin-top: .9rem; }
+    .month-table :is(th,td) { height: 48px; }
+    .month-table tr > :first-child { width: 28%; padding-left: .9em; }
+    .month-table th button { font-size: .95em; min-height: 46px; }
+    .month-table th small { display: inline; margin-left: .25em; }
+    .month-table .leave-time { margin-inline: 0; font-size: .9rem; }
+    .month-table .leave-time span { display: inline; }
+    .month-table thead .bi { font-size: 1.16em; margin-right: .36em; }
+    .session { grid-template-columns: 16% 1fr; min-height: 75px; padding: .55rem 0; }
+    .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+    .schedule-page { padding-bottom: 2rem; }
+    .schedule-wrap { width: calc(100% - 32px); }
+    .schedule-banner { display: block; padding: .85rem 0 .12rem; }
+    .schedule-banner h1 { font-size: clamp(1.35rem, 6.4vw, 1.95rem); justify-content: center; }
+    .clinic-info { font-size: clamp(.84rem, 3.65vw, 1rem); justify-content: center; gap: 1.2em; }
+    .clinic-info .hours-toggle { padding-left: 1.2em; border: none; position: relative; min-height: 44px; }
+    .clinic-info .hours-toggle::before { content: ""; position: absolute; left: 0; height: 1.2em; border-left: 1px solid #aab8b3; }
+    .clinic-phone { gap: .4em; }
+    .lookup-tabs { font-size: 1.05rem; }
+    .lookup-tabs button { gap: .36em; padding-inline: 0; }
+    .schedule-notice { font-size: .875rem; line-height: 1.5; }
+    #clinic-hours { gap: .35rem; font-size: .9rem; grid-template-columns: 1fr; padding: .55rem 0; }
+    #clinic-hours div { display: flex; justify-content: space-between; gap: .5rem; }
+    .result-title { gap: .62rem; }
+    .result-title h2 { font-size: clamp(1.32rem, 6.3vw, 2rem); letter-spacing: 0; white-space: nowrap; }
+    .result-title h2 span { font-size: .66em; }
+    .month-range { font-size: 1rem; padding-left: .62em; }
+    .schedule-pets { margin-top: 0; width: 25%; }
+    .month-table tr > :first-child { width: 27%; text-align: center; padding-left: 0; }
+    .month-table th button { text-align: center; font-size: .86rem; }
+    .month-table th button span { display: block; font-size: 1rem; margin: 0; }
+    .month-table thead .bi { font-size: 1.04rem; margin-right: .25rem; }
+    .month-table th small { font-size: .78rem; }
+    .month-table td:has(.leave-time) { height: 70px; }
+    .month-table .leave-time { font: 600 clamp(.75rem, 3.25vw, .92rem)/1.4 Arial, var(--ed-sans); }
+    .month-table .leave-time span { display: block; }
+    .bi-check-lg, .bi-dash-lg { width: 24px; height: 24px; font-size: 1rem; }
+    .bi-dash-lg { font-size: 1.3rem; }
+    .legend { gap: 1.25rem; margin-top: 1rem; }
+    .day-toolbar { min-height: 50px; }
+    .day-toolbar strong { font-size: 1rem; }
+    .day-nav button { font-size: .93rem; }
+    .day-nav button + button { margin-left: .75rem; }
+    .session { grid-template-columns: 60px 1fr; min-height: 65px; }
+    .session h3 { font-size: 1rem; text-align: center; padding-right: .55rem; }
+    .session h3 .bi { display: grid; margin: 0 0 .25rem; }
+    .roster { display: flex; flex-wrap: wrap; gap: .15rem .85rem; padding-left: .7rem; align-items: center; }
+    .roster button { font-size: 1rem; }
+    .roster .leave-time { padding: .05rem .25rem; font-size: .82rem; }
+    .schedule-page .schedule-footnote { margin-top: 1.5rem; font-size: .875rem; text-align: left; }
+}
+@media (max-width: 374px) {
+    .schedule-wrap { width: calc(100% - 24px); }
+    .clinic-info { gap: .72em; }
+    .clinic-info .hours-toggle { padding-left: .72em; }
+    .result-title { gap: .42rem; }
+    .month-range { font-size: .9rem; padding-left: .45em; }
+    .schedule-pets { width: 21%; }
+    .month-table thead th .bi { display: none; }
+    .month-table .leave-time { letter-spacing: -.05em; }
+    .roster { gap: .12rem .6rem; }
+}
