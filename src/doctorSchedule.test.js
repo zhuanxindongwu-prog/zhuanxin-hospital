@@ -4,26 +4,29 @@ import { createServer } from 'vite'
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 
-// Independently transcribed doctor rows from the supplied December 2026 sheet.
+// Independently transcribed doctor rows from the supplied January 2027 sheet.
 // Blue and black stars both mean working; green 特 marks are not clinic shifts.
 const roster = {
-    洪榮偉: { 1: '午晚', 4: '早午', 5: '早午', 8: '午晚', 11: '早午', 15: '午晚', 18: '早午', 19: '早午', 22: '午晚', 26: '早午', 29: '午晚' },
-    林正: { 3: '早午晚', 4: '早午', 5: '早午', 7: '早午晚', 10: '早午晚', 11: '早午', 14: '早午晚', 17: '早午晚', 18: '早午', 19: '早午', 21: '早午晚', 24: '早午晚', 28: '早午晚', 31: '早午晚' },
-    李繼忠: { 2: '早午', 9: '早午', 16: '早午', 23: '早午', 30: '早午' },
-    顏士容: { 1: '午晚', 4: '早午晚', 5: '早午', 7: '早午晚', 8: '午晚', 11: '早午晚', 14: '早午晚', 15: '午晚', 18: '早午晚', 21: '晚', 22: '午晚', 26: '早午', 28: '晚', 29: '午晚' },
-    吳冠勳: { 1: '午晚', 2: '早午', 5: '早午', 7: '早午晚', 8: '午晚', 9: '早午', 10: '早午晚', 14: '早午晚', 15: '午晚', 16: '早午', 17: '早午晚', 19: '早午', 21: '早午晚', 22: '午晚', 28: '早午晚', 29: '午晚' },
-    陳詩婷: { 1: '午', 2: '早午', 4: '早午晚', 7: '早午', 8: '午', 9: '早午', 10: '早午晚', 11: '早午晚', 14: '早午', 15: '午', 16: '早午', 17: '早午晚', 18: '早', 21: '早午', 22: '午', 23: '早午', 24: '早午晚', 28: '早午', 29: '午', 30: '早午', 31: '早午晚' },
-    陳炫甄: { 1: '午晚', 2: '早午', 4: '早午', 5: '早午', 8: '午晚', 9: '早午', 10: '早午', 11: '早午', 15: '午晚', 16: '早午', 17: '早午', 19: '早午', 22: '午晚', 23: '早午', 24: '午晚', 29: '午晚', 30: '早午', 31: '早午' },
-    陳品齊: { 1: '午晚', 2: '早午', 4: '早午', 5: '早午', 8: '午晚', 9: '早午', 10: '午晚', 11: '早午', 15: '午晚', 16: '早午', 17: '午晚', 18: '早午', 19: '早午', 22: '午晚', 23: '早午', 24: '早午', 26: '早午', 29: '午晚', 30: '早午', 31: '午晚' },
+    洪榮偉: { 2: '早午', 12: '午晚', 15: '早午', 16: '早午', 19: '午晚', 22: '早午', 23: '早午', 26: '午晚', 29: '早午', 30: '早午' },
+    林正: { 2: '早午', 4: '早午晚', 7: '早午晚', 8: '早午', 9: '早午', 11: '早午晚', 14: '早午晚', 15: '早午', 16: '早午', 18: '早午晚', 21: '早午晚', 22: '早午', 23: '早午', 25: '早午晚', 28: '早午晚', 29: '早午', 31: '早午' },
+    李繼忠: { 6: '早午', 13: '早午', 20: '早午', 27: '早午' },
+    顏士容: { 4: '早午晚', 5: '午晚', 8: '早午晚', 9: '早午', 11: '早午晚', 12: '午晚', 15: '早午晚', 16: '早午', 18: '早午晚', 19: '午晚', 22: '早午晚', 23: '早午', 25: '早午晚', 26: '午晚', 29: '早午晚', 30: '早午', 31: '早午' },
+    吳冠勳: { 6: '早午', 9: '早午', 11: '早午晚', 12: '午晚', 13: '早午', 14: '早午晚', 18: '早午晚', 19: '午晚', 20: '早午', 21: '早午晚', 25: '早午晚', 26: '午晚', 27: '早午', 28: '早午晚', 31: '早午' },
+    陳詩婷: { 4: '早午', 5: '午', 6: '早午', 8: '午晚', 11: '早午', 12: '午', 13: '早午', 14: '早午晚', 15: '早午晚', 21: '早午晚', 22: '早午晚', 25: '早午', 26: '午', 27: '早午', 28: '早午晚', 29: '早午晚', 31: '早午' },
+    陳炫甄: { 2: '早午', 5: '午晚', 6: '早午', 7: '午晚', 8: '早午', 9: '早午', 12: '午晚', 13: '早午', 14: '早午', 15: '早午', 16: '早午', 19: '午晚', 20: '早午', 21: '午晚', 22: '早午', 23: '早午', 26: '午晚', 27: '早午', 28: '早午', 29: '早午', 30: '早午', 31: '早午' },
+    陳品齊: { 2: '早午', 5: '午晚', 6: '早午', 7: '早午', 8: '早午', 9: '早午', 12: '午晚', 13: '早午', 14: '午晚', 15: '早午', 16: '早午', 19: '午晚', 20: '早午', 21: '早午', 22: '早午', 23: '早午', 26: '午晚', 27: '早午', 28: '午晚', 29: '早午', 30: '早午', 31: '早午' },
+    高啟聖: { 2: '早午', 6: '早午', 7: '早午晚', 8: '早午晚', 9: '早午', 13: '早午', 14: '早午晚', 15: '早午晚', 16: '早午', 20: '早午', 21: '早午晚', 22: '早午晚', 23: '早午', 27: '早午', 28: '早午晚', 29: '早午晚', 30: '早午', 31: '早午' },
 }
-const specialHours = {
-    ...Object.fromEntries([2, 7, 9, 14, 16, 21, 23, 28, 30].map(day => [`${day}-午-陳詩婷`, '14:00–16:00'])),
-    '24-早-陳詩婷': '12:00–14:00',
+const leaveTimes = {
+    ...Object.fromEntries([4, 6, 11, 13, 25, 27].map(day => [`${day}-午-陳詩婷`, '14:00–16:00'])),
+    '25-早-顏士容': '11:30–14:00',
+    '26-晚-陳品齊': '17:00–19:00',
 }
 
 let server, html, cards
 const text = value => value.replace(/<[^>]*>/g, '').trim()
-const names = value => [...value.matchAll(/<(?:span|div)[^>]*>([^<]+)<\/(?:span|div)>/g)].map(match => match[1].trim())
+const names = value => [...value.matchAll(/<(span|div)\b[^>]*class="doctor"[^>]*>([\s\S]*?)<\/\1>/g)]
+    .map(match => text(match[2]).replace(/\s/g, ''))
 before(async () => {
     server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
     const { default: Schedule } = await server.ssrLoadModule('/src/components/DoctorSchedule.vue')
@@ -32,17 +35,17 @@ before(async () => {
 })
 after(async () => { await server?.close() })
 
-test('December schedule renders all 31 dates in order with the actual weekdays', () => {
-    assert.match(html, /<h1[^>]*>2026 年 12 月獸醫師班表<\/h1>/)
+test('January schedule renders all 31 dates in order with the actual weekdays', () => {
+    assert.match(html, /<h1[^>]*>2027 年 1 月獸醫師班表<\/h1>/)
     assert.equal(cards.length, 31)
     cards.forEach((card, index) => {
-        assert.equal(text(card.match(/<h2[^>]*>(.*?)<\/h2>/)[1]), `12月${index + 1}日`)
-        const weekday = '日一二三四五六'[new Date(Date.UTC(2026, 11, index + 1)).getUTCDay()]
+        assert.equal(text(card.match(/<h2[^>]*>(.*?)<\/h2>/)[1]), `1月${index + 1}日`)
+        const weekday = '日一二三四五六'[new Date(Date.UTC(2027, 0, index + 1)).getUTCDay()]
         assert.match(card, new RegExp(`週${weekday}`))
     })
 })
 
-test('published shifts match the photographed December roster including custom hours', () => {
+test('shifts match the January roster with leave limited to the specified time ranges', () => {
     assert.equal(cards.length, 31)
     cards.forEach((card, index) => {
         const shifts = [...card.matchAll(/<section[^>]*class="[^"]*\bshift-row\b[^"]*"[^>]*>([\s\S]*?)<\/section>/g)]
@@ -50,32 +53,35 @@ test('published shifts match the photographed December roster including custom h
         shifts.forEach((shift, periodIndex) => {
             const period = '早午晚'[periodIndex]
             const expected = Object.entries(roster).filter(([, days]) => days[index + 1]?.includes(period)).map(([doctor]) => {
-                const time = specialHours[`${index + 1}-${period}-${doctor}`]
-                return doctor + (time ? `（${time}）` : '')
+                const time = leaveTimes[`${index + 1}-${period}-${doctor}`]
+                return doctor + (time ? `${time}休診` : '')
             }).sort()
-            assert.deepEqual(names(shift[1]).map(name => name.replace(/\s/g, '')).sort(), expected.length ? expected : ['休診'], `12/${index + 1} ${period}診`)
+            assert.deepEqual(names(shift[1]).sort(), expected.length ? expected : ['休診'], `1/${index + 1} ${period}診`)
         })
     })
 })
 
-test('the notice and calendar show full-day closures on Sundays, December 12 and December 25', () => {
+test('the notice and calendar distinguish full closures from the extra clinics on January 31', () => {
     const closedDays = cards.flatMap((card, index) => card.includes('全日休診') ? [index + 1] : [])
-    assert.deepEqual(closedDays, [6, 12, 13, 20, 25, 27])
-    assert.match(html, /週日[^<]*<\/dt>[\s\S]*?休診/)
-    assert.match(html, /12\/12（六）、12\/25（五）及每週日全日休診/)
-    assert.doesNotMatch(html, /2026 年 11 月|班表待公告/)
+    assert.deepEqual(closedDays, [1, 3, 10, 17, 24])
+    assert.match(html, /週日<\/dt>[\s\S]*?休診（1\/31 早、午診除外）/)
+    assert.match(html, /1\/1（元旦）、1\/3、1\/10、1\/17、1\/24 全日休診/)
+    assert.match(html, /1\/31（日）補開早診及午診，晚診休診/)
+    assert.match(html, /醫師姓名旁標示的時間為該醫師休診時段，其餘排班時間照常看診。/)
+    assert.doesNotMatch(html, /2026 年 12 月|班表待公告/)
 })
 
 test('desktop weeks follow calendar boundaries and expose the same roster as mobile', () => {
     const tables = [...html.matchAll(/<table[^>]*class="schedule-table"[^>]*>([\s\S]*?)<\/table>/g)]
     assert.equal(tables.length, 5)
-    const ranges = [[1, 6], [7, 13], [14, 20], [21, 27], [28, 31]]
+    const ranges = [[1, 3], [4, 10], [11, 17], [18, 24], [25, 31]]
     tables.forEach((table, index) => {
         const dates = [...table[1].matchAll(/<strong[^>]*>(.*?)<\/strong>/g)].map(match => text(match[1]))
         const [first, last] = ranges[index]
-        assert.deepEqual(dates, Array.from({ length: last - first + 1 }, (_, offset) => `12月${first + offset}日`))
+        assert.deepEqual(dates, Array.from({ length: last - first + 1 }, (_, offset) => `1月${first + offset}日`))
         const rows = [...table[1].matchAll(/<tbody[^>]*>([\s\S]*?)<\/tbody>/g)][0][1]
         const periods = [...rows.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
+        assert.equal(periods.length, 3)
         periods.forEach((row, period) => {
             const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)]
             assert.equal(cells.length, dates.length)
