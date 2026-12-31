@@ -205,9 +205,7 @@
   font-size: 3.45cqw;
   white-space: nowrap;
 }
-.poster-caption strong { font-size: 4.05cqw; color: #fff1a0; }
 .ohtrust-page .poster-caption p { margin: .7cqw 0 0; letter-spacing: .04em; }
-.poster-caption span { margin-left: 1em; }
 .poster-footer {
   position: relative;
   height: 34cqw;
@@ -305,6 +303,17 @@
   .ohtrust-page .poster-link { font-size: max(14px, 3.75cqw); }
 }
 
+.origin-intro {
+  display: grid;
+  gap: 4px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+  text-align: left;
+  font-size: clamp(14px, 4vw, 18px);
+  line-height: 1.55;
+  color: var(--lw-muted);
+}
+.origin-intro strong { font-size: clamp(15px, 4.75vw, 24px); font-weight: 700; color: var(--lw-green); }
+.origin-intro span { margin-left: 1em; }
 .origin .story-number {
   margin-bottom: 10px;
   color: #397d68;

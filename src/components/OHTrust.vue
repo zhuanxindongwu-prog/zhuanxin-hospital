@@ -31,8 +31,6 @@
             <strong>Like Water</strong>
           </div>
           <div class="poster-caption">
-            <strong>給需要清潔的孩子，最安全溫柔的呵護。</strong>
-            <p>像水一樣純淨無毒<span>滋潤清潔每一種需求</span></p>
             <p>讓毛孩清潔時不怕怕，愛上賴瓦特</p>
           </div>
           <div class="poster-footer">
@@ -76,6 +74,10 @@
 
       <section id="story" class="lw-wrap origin" aria-labelledby="story-title">
         <span id="origin" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="origin-intro">
+          <strong>給需要清潔的孩子，最安全溫柔的呵護。</strong>
+          <p>像水一樣純淨無毒<span>滋潤清潔每一種需求</span></p>
+        </div>
         <p class="section-kicker">01 / THE BEGINNING</p>
         <h2 id="story-title">為什麼是賴瓦特</h2>
         <div class="origin-layout split">
