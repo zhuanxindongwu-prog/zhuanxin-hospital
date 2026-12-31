@@ -13,7 +13,7 @@ import { extractVueStaticContent } from './extract-vue-static-content.mjs'
 import { renderPublicPages, pageStyles } from './render-public-pages.mjs'
 import { searchArticles, getSearchArticle, getArticleOverviewItems, getArticleOutline, createReferenceSchema, createArticleDirectorySchema } from '../src/data/searchArticles.js'
 import { homepageSummary, homepageFaqs, homepageSearchUpdatedDate, createHomepageSchema } from '../src/data/homepageSearch.js'
-import { createClinicSchema, clinicDescription } from '../src/data/siteIdentity.js'
+import { createClinicSchema, clinicDescription, siteName } from '../src/data/siteIdentity.js'
 import { articleFeedLinks, createArticleFeeds } from '../src/data/articleFeeds.js'
 import { createArticleByline } from '../src/data/articleBylines.js'
 import { createRobotsTxt } from '../src/data/crawlerAccess.js'
@@ -25,7 +25,6 @@ const root = path.resolve(__dirname, '..')
 const dist = path.join(root, 'dist')
 const publicDir = path.join(root, 'public')
 const siteUrl = (process.env.VITE_SITE_URL || 'https://cardiospecialvh.tw').replace(/\/$/, '')
-const siteName = '專心動物醫院'
 const localVetPath = '/taipei-zhongzheng-veterinary-hospital'
 const aiGeoPath = '/ai-search-veterinary-cardiology'
 const defaultDescription = clinicDescription
@@ -613,7 +612,7 @@ const routes = [
         { href: 'tel:0223633016', text: '電話洽詢 02-2363-3016' }
       ]
     },
-    schemas: [clinicSchema, breadcrumbSchema([{ name: '專心動物醫院', path: '/' }])]
+    schemas: [createClinicSchema(siteUrl, '/'), breadcrumbSchema([{ name: siteName, path: '/' }])]
   },
   {
     path: localVetPath,

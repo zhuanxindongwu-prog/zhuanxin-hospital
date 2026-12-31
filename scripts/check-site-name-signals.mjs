@@ -73,8 +73,8 @@ if (website.url !== 'https://cardiospecialvh.tw/') {
   fail('WebSite.url must match the canonical homepage URL including the trailing slash')
 }
 
-if ('alternateName' in website) {
-  fail('WebSite must not expose alternateName when the full hospital name is required')
+if (website.alternateName !== '專心動物醫院 CardioSpecial') {
+  fail('WebSite.alternateName must keep the full hospital name before CardioSpecial')
 }
 
 const organizationNodes = schemas
@@ -89,6 +89,10 @@ if (organizationNodes.length !== 1) {
 }
 
 const organization = organizationNodes[0]
+
+if (website.publisher?.['@id'] !== organization['@id'] || !organization['@id']) {
+  fail('WebSite.publisher must refer to the hospital')
+}
 
 if (organization.name !== '專心動物醫院') {
   fail('Organization.name must be 專心動物醫院')

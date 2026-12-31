@@ -1,5 +1,7 @@
 import { lineAddFriendUrl, mapsPlaceUrl } from '../siteContact.js'
 
+export const siteName = '專心動物醫院'
+
 export const hospitalIdentityLinks = [
   { label: 'Facebook 粉絲專頁', url: 'https://www.facebook.com/cardiospecial/' },
   { label: 'Google 地圖商家資訊', url: mapsPlaceUrl },
@@ -19,7 +21,7 @@ export const clinicWeeklyHours = [
   { label: '週日', day: 'Sunday', closed: true }
 ]
 
-export const createClinicSchema = siteUrl => {
+export const createClinicSchema = (siteUrl, pagePath) => {
   const origin = siteUrl.replace(/\/$/, '')
   const absolute = path => new URL(path, origin + '/').href
   return {
@@ -28,7 +30,7 @@ export const createClinicSchema = siteUrl => {
       {
         '@type': ['VeterinaryCare', 'LocalBusiness', 'MedicalBusiness', 'Organization'],
         '@id': `${origin}/#clinic`,
-        name: '專心動物醫院',
+        name: siteName,
         url: absolute('/'),
         image: absolute('/imgs/all.webp'),
         logo: absolute('/專心logo.JPEG'),
@@ -53,7 +55,10 @@ export const createClinicSchema = siteUrl => {
       },
       {
         '@type': 'WebSite', '@id': `${origin}/#website`, url: absolute('/'),
-        name: '專心動物醫院', inLanguage: 'zh-Hant-TW', publisher: { '@id': `${origin}/#clinic` }
+        name: siteName,
+        // Keep the full Chinese name even if Google selects the bilingual fallback.
+        ...(pagePath === '/' ? { alternateName: `${siteName} CardioSpecial` } : {}),
+        inLanguage: 'zh-Hant-TW', publisher: { '@id': `${origin}/#clinic` }
       }
     ]
   }

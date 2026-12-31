@@ -4,6 +4,8 @@ import { staticArticleSeo } from '../src/data/articleSeo.js'
 import { doctors } from '../src/data/doctors.js'
 
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const readSchemas = path => [...read(path).matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  .flatMap(match => { const schema = JSON.parse(match[1]); return schema['@graph'] || [schema] })
 
 const checks = [
   {
@@ -174,24 +176,23 @@ const checks = [
   },
   {
     name: 'Site name signals consistently use the hospital brand',
-    pass: () =>
-      read('index.html').includes('<meta property="og:site_name" content="專心動物醫院"') &&
-      read('index.html').includes('<meta name="application-name" content="專心動物醫院"') &&
-      read('src/seo.js').includes("const SITE_NAME = '專心動物醫院'") &&
-      read('scripts/generate-static-seo.mjs').includes("const siteName = '專心動物醫院'")
+    pass: () => ['index.html', 'dist/index.html'].every(path =>
+      read(path).includes('<meta property="og:site_name" content="專心動物醫院"') &&
+      read(path).includes('<meta name="application-name" content="專心動物醫院"')
+    )
   },
   {
-    name: 'WebSite schema exposes only the preferred hospital site name',
-    pass: () =>
-      !read('src/seo.js').includes('alternateName:') &&
-      !read('scripts/generate-static-seo.mjs').includes('alternateName:')
+    name: 'WebSite keeps the full hospital name and offers a bilingual fallback only on the homepage',
+    pass: () => ['dist/index.html', 'dist/services/veterinary-cardiology/index.html'].every(path => {
+      const sites = readSchemas(path).filter(schema => schema['@type'] === 'WebSite')
+      return sites.length === 1 && sites[0].name === '專心動物醫院' &&
+        sites[0].alternateName === (path === 'dist/index.html' ? '專心動物醫院 CardioSpecial' : undefined)
+    })
   },
   {
     name: 'Clinic schema exposes local business brand details',
     pass: () => ['dist/index.html', 'dist/services/veterinary-cardiology/index.html'].every(path => {
-      const schemas = [...read(path).matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
-        .flatMap(match => { const schema = JSON.parse(match[1]); return schema['@graph'] || [schema] })
-      const clinic = schemas.find(schema => schema['@id'] === 'https://cardiospecialvh.tw/#clinic')
+      const clinic = readSchemas(path).find(schema => schema['@id'] === 'https://cardiospecialvh.tw/#clinic')
       return ['VeterinaryCare', 'LocalBusiness', 'MedicalBusiness', 'Organization'].every(type => clinic?.['@type']?.includes(type)) &&
         clinic.name === '專心動物醫院' && clinic.telephone === '+886223633016' && clinic.openingHoursSpecification?.length === 6
     })

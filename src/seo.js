@@ -8,12 +8,11 @@ import { getStaticArticleSeo } from './data/articleSeo'
 import { getSeoContentPage } from './data/seoContentPages'
 import { getSearchArticle, createReferenceSchema, createArticleDirectorySchema } from './data/searchArticles.js'
 import { homepageSummary, homepageFaqs, createHomepageSchema } from './data/homepageSearch.js'
-import { createClinicSchema, clinicDescription } from './data/siteIdentity.js'
+import { createClinicSchema, clinicDescription, siteName as SITE_NAME } from './data/siteIdentity.js'
 import { articleFeedLinks } from './data/articleFeeds.js'
 import { createArticleByline } from './data/articleBylines.js'
 
 const DEFAULT_SITE_URL = 'https://cardiospecialvh.tw'
-const SITE_NAME = '專心動物醫院'
 const DEFAULT_DESCRIPTION = clinicDescription
 const LOCAL_VET_PATH = '/taipei-zhongzheng-veterinary-hospital'
 const AI_GEO_PATH = '/ai-search-veterinary-cardiology'
@@ -545,8 +544,6 @@ const getArticleSeo = (route, mediaArticle, contentPage) => {
   return getStaticArticleSeo(route.path)
 }
 
-const clinicSchema = createClinicSchema(siteUrl)
-
 export const useSeo = () => {
   const route = useRoute()
 
@@ -619,7 +616,7 @@ export const useSeo = () => {
     computed(() => {
       const canonical = absoluteUrl(route.path)
       const image = absoluteUrl(seo.value.image)
-      const schemas = seo.value.noindex ? [] : [clinicSchema, ...createProductSchemas(route.path)]
+      const schemas = seo.value.noindex ? [] : [createClinicSchema(siteUrl, route.path), ...createProductSchemas(route.path)]
 
       if (route.path === '/') {
         schemas.push(createHomepageSchema(siteUrl, seo.value.title), createFaqSchema(homepageFaqs, '/'))

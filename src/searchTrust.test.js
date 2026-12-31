@@ -20,6 +20,22 @@ test('clinic search facts include all six open days and contact facts with absol
   assert.ok(identity.clinicWeeklyHours.some(hours => hours.day === 'Sunday' && hours.closed))
 })
 
+test('only the homepage offers a site name fallback and both choices keep the full hospital name', () => {
+  const origin = 'https://cardiospecialvh.tw/'
+  const home = identity.createClinicSchema(origin, '/')['@graph']
+  const inner = identity.createClinicSchema(origin, '/ohtrust')['@graph']
+  const sites = home.filter(item => item['@type'] === 'WebSite')
+  assert.equal(sites.length, 1)
+  const [site] = sites
+  assert.equal(site.name, '專心動物醫院')
+  assert.equal(site.alternateName, '專心動物醫院 CardioSpecial')
+  assert.equal(site.url, origin)
+  assert.equal(site.publisher['@id'], origin + '#clinic')
+  assert.equal(home.find(item => item['@id'] === site.publisher['@id']).alternateName, undefined)
+  assert.deepEqual(inner, identity.createClinicSchema(origin)['@graph'])
+  assert.ok(inner.every(item => !('alternateName' in item)))
+})
+
 test('homepage credit identifies the institution that arranges its information without assigning a medical reviewer', () => {
   const schema = createHomepageSchema('https://example.org', '專心動物醫院')
   assert.equal(schema.author?.['@type'], 'Organization')
